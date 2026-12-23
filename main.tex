@@ -76,17 +76,19 @@ With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from
 
 \section{Main Result}
 
+For a vertex $\bv$ of the $h$-th hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\}$, let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be its sign, which flips for each $b_m$ taken from the lower end.
+
 \begin{theorem}
   \label{thm:main}
   For every $M \geq 1$,
   \begin{equation}
     \begin{split}
-      & \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv} \pm \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
+      & \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \, \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
       & \quad \Bigl[ e^{\tv^\top (\bv - \muv) + \frac{1}{2} \tv^\top \Sigma \tv} \, \Phi(\bv - \muv + \Sigma \tv; \Sigma) \Bigr]_{\tv = \zerov},
     \end{split}
     \label{eq:main}
   \end{equation}
-  where $\bv$ runs over the finite vertices of the $h$-th hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\}$, and the sign is negative if and only if an odd number of the elements of $\bv$ come from $\blow_h$.
+  where $\bv$ runs over the finite vertices of the $h$-th hyperrectangle.
 \end{theorem}
 
 The derivative in Eq.~\eqref{eq:main} is explicit because
@@ -138,8 +140,8 @@ The proof uses the moment generating function of the truncated Gaussian distribu
     \label{eq:boxes}
   \end{equation}
   where $\relu(\blowm - f_m) = 0$ if $\blowm = -\infty$.
-  Expanding the product gives the term $\pm \E_{\fv}[\prod_{m=1}^M \relu(b_m - f_m)]$ for each finite vertex $\bv$.
-  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this term is $\pm \E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:mgf}.
+  Expanding the product gives $\E_{\fv}[\prod_{m=1}^M \relu(b_m - f_m)]$ with the sign $s_h(\bv)$ for each finite vertex $\bv$.
+  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:mgf}.
 \end{proof}
 
 The same derivation covers the batch extension of EHVI for $q$ candidates \citep{daulton2020qehvi}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
@@ -149,20 +151,21 @@ The same derivation covers the batch extension of EHVI for $q$ candidates \citep
   If the joint posterior of $\fv_1, \dots, \fv_q$ is a non-degenerate $qM$-dimensional Gaussian,
   \begin{equation}
     \begin{split}
-      & \aqEHVI(\xv_1, \dots, \xv_q) = \sum_{h=1}^H \sum_{\bv} \pm \sum_{\emptyset \neq Q \subseteq \{1, \dots, q\}} (-1)^{|Q| + 1} \\
-      & \quad \times \sum_{i_1, \dots, i_M \in Q} \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \Bigl[ e^{\tv^\top \E[\zv] + \frac{1}{2} \tv^\top \mathrm{Cov}[\zv] \tv} \\
+      & \aqEHVI(\xv_1, \dots, \xv_q) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \\
+      & \quad \times \sum_{\emptyset \neq Q \subseteq \{1, \dots, q\}} (-1)^{|Q| + 1} \sum_{i_1, \dots, i_M \in Q} \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
+      & \quad \Bigl[ e^{\tv^\top \E[\zv] + \frac{1}{2} \tv^\top \mathrm{Cov}[\zv] \tv} \\
       & \qquad \qquad \times \Phi(\E[\zv] + \mathrm{Cov}[\zv] \tv; \mathrm{Cov}[\zv]) \Bigr]_{\tv = \zerov},
     \end{split}
     \label{eq:qehvi}
   \end{equation}
-  where $\bv$ and the sign are the same as in Theorem~\ref{thm:main}, and $\zv$ consists of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \in Q \setminus \{i_m\}$.
+  where $\bv$ is the same as in Theorem~\ref{thm:main}, and $\zv$ consists of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \in Q \setminus \{i_m\}$.
 \end{corollary}
 
 \begin{proof}
   By the inclusion-exclusion principle, the hypervolume improvement is the sum over $Q$ of $(-1)^{|Q| + 1}$ times the volume of the part of the non-dominated space that every $\fv_i$ with $i \in Q$ dominates.
-  This part is the one that $\max_{i \in Q} \fv_i$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the terms $\pm \E[\prod_{m=1}^M \relu(b_m - \max_{i \in Q} f_{i,m})]$.
+  This part is the one that $\max_{i \in Q} \fv_i$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in Q} f_{i,m})]$.
   We split each expectation by the maximizer $i_m \in Q$ of $f_{i,m}$ for each $m$.
-  Then, each case contributes $\pm \E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
+  Then, each case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
   As $\zv$ is an invertible affine transformation of $\{\fv_i\}_{i \in Q}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:mgf} completes the proof.
 \end{proof}
 
