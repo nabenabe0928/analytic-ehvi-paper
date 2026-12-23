@@ -1,0 +1,32 @@
+name: Build PDF
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile paper
+        uses: xu-cheng/texlive-action@v2
+        with:
+          run: |
+            bash compile.sh
+
+      - name: Upload PDF artifact
+        id: upload-pdf
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper
+          path: out/main.pdf
+          if-no-files-found: error
+
+      - name: Add PDF link to workflow summary
+        run: |
+          echo "## Compiled paper" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Download PDF artifact](${{ steps.upload-pdf.outputs.artifact-url }})" >> "$GITHUB_STEP_SUMMARY"
