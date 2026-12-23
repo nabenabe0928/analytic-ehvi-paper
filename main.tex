@@ -139,7 +139,7 @@ The proof relies on the fact that each operator multiplies the integrand of $\Ph
   With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:operator}.
 \end{proof}
 
-The same derivation covers the batch extension of EHVI for $q$ candidates \citep{daulton2020qehvi}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
+The same derivation covers the batch extension of EHVI for $q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
 
 \begin{corollary}
   \label{cor:qehvi}
