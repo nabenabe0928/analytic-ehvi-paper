@@ -21,6 +21,8 @@
 \newcommand{\muv}{\bm{\mu}}
 \newcommand{\bv}{\bm{b}}
 \newcommand{\zv}{\bm{z}}
+\newcommand{\tv}{\bm{t}}
+\newcommand{\vv}{\bm{v}}
 \newcommand{\zerov}{\bm{0}}
 \newcommand{\blow}{\bm{b}^{\mathrm{low}}}
 \newcommand{\bup}{\bm{b}^{\mathrm{up}}}
@@ -56,7 +58,8 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-  We prove that the expected hypervolume improvement (EHVI) under an arbitrary non-degenerate Gaussian posterior over $M$ objectives, including correlated ones, can be computed by finitely many arithmetic operations and evaluations of Gaussian probability density functions (PDFs) and cumulative distribution functions (CDFs) of dimension at most $M$.
+  We derive a closed-form expression of the expected hypervolume improvement (EHVI) under an arbitrary non-degenerate Gaussian posterior over $M$ objectives, including correlated ones, in terms of Gaussian probability density functions (PDFs) and cumulative distribution functions (CDFs).
+  The same derivation yields a closed-form expression for the batch extension of EHVI.
 \end{abstract}
 
 \section{Setting}
@@ -68,47 +71,60 @@ EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[V(Y \cup \{\fv\}) - V(Y)]$, where $V(Y)$
 The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$, up to a null set, into $H < \infty$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$.
 The $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
 
-We write $\relu(\cdot) \coloneqq \max(0, \cdot)$, $\I[\cdot]$ for the indicator function, $\N(\cdot \mid \muv, \Sigma)$ for the Gaussian PDF, and $\Phi(\cdot; \Sigma)$ for the CDF of $\N(\zerov, \Sigma)$.
+We write $\relu(\cdot) \coloneqq \max(0, \cdot)$, $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
+With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
 
 \section{Main Result}
 
 \begin{theorem}
   \label{thm:main}
-  For every $M \geq 1$, $\aEHVI(\xv)$ is obtained from $\muv$, $\Sigma$, and $\{\blow_h, \bup_h\}_{h=1}^H$ by finitely many arithmetic operations and evaluations of the univariate Gaussian PDF and the Gaussian CDF $\Phi$ of dimension at most $M$.
-\end{theorem}
-
-The proof reduces EHVI to truncated Gaussian moments, and the following recursion removes the factors $z_1, \dots, z_m$ from these moments until only $\Phi$ remains.
-Such recursions are known for truncated Gaussian moments \citep{kan2017moments}; we include a proof for completeness.
-
-\begin{lemma}
-  \label{lem:recursion}
-  Let $\zv \sim \N(\muv, \Sigma)$ be an $M$-dimensional Gaussian vector with a positive definite $\Sigma$.
-  Then, for every $m \in \{1, \dots, M\}$,
+  For every $M \geq 1$,
   \begin{equation}
     \begin{split}
-      & \E\Bigl[\I[\zerov \preceq \zv] \prod_{j \leq m} z_j\Bigr]
-      = \mu_m \, \E\Bigl[\I[\zerov \preceq \zv] \prod_{j < m} z_j\Bigr] \\
-      & \quad + \sum_{i < m} \Sigma_{mi} \, \E\Bigl[\I[\zerov \preceq \zv] \prod_{j < m, \, j \neq i} z_j\Bigr] \\
-      & \quad + \sum_{i \geq m} \Sigma_{mi} \, \N(0 \mid \mu_i, \Sigma_{ii}) \\
-      & \qquad \qquad \times \E\Bigl[\I[\zerov \preceq \zv] \prod_{j < m} z_j \Bigm| z_i = 0\Bigr].
+      & \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv} \pm \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
+      & \quad \Bigl[ e^{\tv^\top (\bv - \muv) + \frac{1}{2} \tv^\top \Sigma \tv} \, \Phi(\bv - \muv + \Sigma \tv; \Sigma) \Bigr]_{\tv = \zerov},
     \end{split}
-    \label{eq:recursion}
+    \label{eq:main}
+  \end{equation}
+  where $\bv$ runs over the finite vertices of the $h$-th hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\}$, and the sign is negative if and only if an odd number of the elements of $\bv$ come from $\blow_h$.
+\end{theorem}
+
+The derivative in Eq.~\eqref{eq:main} is explicit because
+\begin{equation}
+  \frac{\partial \Phi(\vv; \Sigma)}{\partial v_i} = \phi(v_i; \Sigma_{ii}) \, \Phi(\vv_{-i \mid i}; \Sigma_{-i \mid i}),
+  \label{eq:dcdf}
+\end{equation}
+where $\vv_{-i \mid i}$ has the elements $v_{j \mid i} \coloneqq v_j - \Sigma_{ji} v_i / \Sigma_{ii}$ and $\Sigma_{-i \mid i}$ has the elements $\Sigma_{jk} - \Sigma_{ji} \Sigma_{ik} / \Sigma_{ii}$ for $j, k \neq i$.
+For example, with $\vv \coloneqq \bv - \muv$, the derivative is $v_1 \Phi(v_1; \Sigma) + \Sigma \phi(v_1; \Sigma)$ for $M = 1$, and
+\begin{equation}
+  \begin{split}
+    & (v_1 v_2 + \Sigma_{12}) \, \Phi(\vv; \Sigma) + \det(\Sigma) \, \phi(\vv; \Sigma) \\
+    & + v_2 \Sigma_{11} \, \phi(v_1; \Sigma_{11}) \, \Phi(v_{2 \mid 1}; \Sigma_{2 \mid 1}) \\
+    & + v_1 \Sigma_{22} \, \phi(v_2; \Sigma_{22}) \, \Phi(v_{1 \mid 2}; \Sigma_{1 \mid 2})
+  \end{split}
+  \label{eq:two}
+\end{equation}
+for $M = 2$, where $\Sigma_{j \mid i} \coloneqq \Sigma_{jj} - \Sigma_{ji}^2 / \Sigma_{ii}$.
+For larger $M$, recursions for truncated Gaussian moments \citep{kan2017moments} avoid the symbolic expansion.
+
+The proof uses the moment generating function of the truncated Gaussian distribution \citep{tallis1961mgf}.
+
+\begin{lemma}
+  \label{lem:mgf}
+  For a non-degenerate Gaussian vector $\zv \sim \N(\muv, \Sigma)$ with at least $M$ elements,
+  \begin{equation}
+    \begin{split}
+      & \E\Biggl[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m\Biggr]
+      = \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
+      & \quad \Bigl[ e^{\tv^\top \muv + \frac{1}{2} \tv^\top \Sigma \tv} \, \Phi(\muv + \Sigma \tv; \Sigma) \Bigr]_{\tv = \zerov}.
+    \end{split}
+    \label{eq:mgf}
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  Let $\phi(\zv) \coloneqq \N(\zv \mid \muv, \Sigma)$.
-  From $\nabla \phi(\zv) = -\Sigma^{-1}(\zv - \muv) \phi(\zv)$, we have $z_m \phi = \mu_m \phi - \sum_{i=1}^M \Sigma_{mi} \, \partial \phi / \partial z_i$.
-  Multiplying both sides by $\prod_{j < m} z_j$ and integrating over $\zerov \preceq \zv$, the first term gives the first term of Eq.~\eqref{eq:recursion}.
-  For each $i$, integration by parts with respect to $z_i$ gives
-  \begin{multline*}
-    -\int_{\zerov \preceq \zv} \Bigl(\prod_{j < m} z_j\Bigr) \frac{\partial \phi}{\partial z_i} \, d\zv
-    = \int_{\zerov \preceq \zv} \frac{\partial \prod_{j < m} z_j}{\partial z_i} \, \phi \, d\zv \\
-    + \int_{\zerov \preceq \zv_{-i}} \Bigl(\phi \prod_{j < m} z_j\Bigr)\Big|_{z_i = 0} \, d\zv_{-i},
-  \end{multline*}
-  where $\zv_{-i}$ is $\zv$ without $z_i$, as $\phi \prod_{j < m} z_j$ vanishes at infinity.
-  If $i < m$, the first integral is the expectation in the second line of Eq.~\eqref{eq:recursion}, and the second is zero because the product contains $z_i = 0$.
-  If $i \geq m$, the first is zero because the product does not contain $z_i$, and the second gives the last term of Eq.~\eqref{eq:recursion} because $\phi|_{z_i = 0} = \N(0 \mid \mu_i, \Sigma_{ii}) \, \phi(\zv_{-i} \mid z_i = 0)$.
+  Completing the square gives $e^{\tv^\top \zv} \phi(\zv - \muv; \Sigma) = e^{\tv^\top \muv + \frac{1}{2} \tv^\top \Sigma \tv} \phi(\zv - \muv - \Sigma \tv; \Sigma)$.
+  Integrating both sides over $\zerov \preceq \zv$ shows that $\E[\I[\zerov \preceq \zv] e^{\tv^\top \zv}]$ equals the expression in the brackets of Eq.~\eqref{eq:mgf}, and differentiating it at $\tv = \zerov$ yields the lemma.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -122,37 +138,32 @@ Such recursions are known for truncated Gaussian moments \citep{kan2017moments};
     \label{eq:boxes}
   \end{equation}
   where $\relu(\blowm - f_m) = 0$ if $\blowm = -\infty$.
-  Expanding the product turns each expectation in Eq.~\eqref{eq:boxes} into a sum of at most $2^M$ terms, one for each finite vertex $\bv$ of the hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\}$.
-  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, the term for $\bv$ is
-  \begin{equation}
-    \pm \E_{\fv}\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr]
-    = \pm \E\Biggl[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m\Biggr],
-    \label{eq:vertex}
-  \end{equation}
-  where the sign is negative if and only if an odd number of the elements of $\bv$ come from $\blow_h$.
-
-  The right-hand side of Eq.~\eqref{eq:vertex} is the left-hand side of Eq.~\eqref{eq:recursion} for $m = M$, where the mean in Lemma~\ref{lem:recursion} is $\bv - \muv$ instead of $\muv$.
-  Every expectation on the right-hand side of Eq.~\eqref{eq:recursion} has fewer factors $z_j$ than the left-hand side.
-  Moreover, Lemma~\ref{lem:recursion} applies to each of them again after reordering the variables, because $\zv_{-i}$ conditioned on $z_i = 0$ is, in the notation of Lemma~\ref{lem:recursion}, also Gaussian with the mean $\mu_j - \Sigma_{ji} \mu_i / \Sigma_{ii}$ and the positive definite covariance $\Sigma_{jk} - \Sigma_{ji} \Sigma_{ik} / \Sigma_{ii}$ for $j, k \neq i$.
-  Hence, at most $M$ nested applications remove all the factors and leave only $\E[\I[\zerov \preceq \zv]] = \Phi(\E[\zv]; \mathrm{Cov}[\zv])$ for Gaussian vectors $\zv$ of dimension at most $M$ (or $1$ if no variable is left).
-  The equality holds because $\zerov \preceq \zv$ is equivalent to $\E[\zv] - \zv \preceq \E[\zv]$ and $\E[\zv] - \zv \sim \N(\zerov, \mathrm{Cov}[\zv])$.
+  Expanding the product gives the term $\pm \E_{\fv}[\prod_{m=1}^M \relu(b_m - f_m)]$ for each finite vertex $\bv$.
+  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this term is $\pm \E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:mgf}.
 \end{proof}
 
-The same recursion covers the batch extension of EHVI for $q$ candidates \citep{daulton2020qehvi}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
+The same derivation covers the batch extension of EHVI for $q$ candidates \citep{daulton2020qehvi}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
 
 \begin{corollary}
   \label{cor:qehvi}
-  If the joint posterior of $\fv_1, \dots, \fv_q$ is a non-degenerate $qM$-dimensional Gaussian, Theorem~\ref{thm:main} also holds for $\aqEHVI$ with $\Phi$ of dimension at most $qM$.
+  If the joint posterior of $\fv_1, \dots, \fv_q$ is a non-degenerate $qM$-dimensional Gaussian,
+  \begin{equation}
+    \begin{split}
+      & \aqEHVI(\xv_1, \dots, \xv_q) = \sum_{h=1}^H \sum_{\bv} \pm \sum_{\emptyset \neq Q \subseteq \{1, \dots, q\}} (-1)^{|Q| + 1} \\
+      & \quad \times \sum_{i_1, \dots, i_M \in Q} \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \Bigl[ e^{\tv^\top \E[\zv] + \frac{1}{2} \tv^\top \mathrm{Cov}[\zv] \tv} \\
+      & \qquad \qquad \times \Phi(\E[\zv] + \mathrm{Cov}[\zv] \tv; \mathrm{Cov}[\zv]) \Bigr]_{\tv = \zerov},
+    \end{split}
+    \label{eq:qehvi}
+  \end{equation}
+  where $\bv$ and the sign are the same as in Theorem~\ref{thm:main}, and $\zv$ consists of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \in Q \setminus \{i_m\}$.
 \end{corollary}
 
 \begin{proof}
-  By the inclusion-exclusion principle, the hypervolume improvement is a signed sum, over the non-empty subsets of the candidates, of the volume of the part of the non-dominated space that every candidate in the subset dominates.
-  It suffices to consider the subset of all $q$ candidates, as the others are the same with a smaller $q$.
-  Since $\fv_i \preceq \yv$ for all $i$ is equivalent to $\max_i f_{i,m} \leq y_m$ for all $m$, Eq.~\eqref{eq:boxes} and the left-hand side of Eq.~\eqref{eq:vertex} hold with $f_m$ replaced by $\max_i f_{i,m}$.
-  We split each expectation into $q^M$ cases by the maximizer $i_m$ of $f_{i,m}$ for each $m$.
-  In each case, let $\zv$ consist of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \neq i_m$.
-  Then, the case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
-  As $\zv$ is an invertible affine transformation of the $qM$ objective values, it is a non-degenerate $qM$-dimensional Gaussian vector, and Lemma~\ref{lem:recursion} applies as in the proof of Theorem~\ref{thm:main}.
+  By the inclusion-exclusion principle, the hypervolume improvement is the sum over $Q$ of $(-1)^{|Q| + 1}$ times the volume of the part of the non-dominated space that every $\fv_i$ with $i \in Q$ dominates.
+  This part is the one that $\max_{i \in Q} \fv_i$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the terms $\pm \E[\prod_{m=1}^M \relu(b_m - \max_{i \in Q} f_{i,m})]$.
+  We split each expectation by the maximizer $i_m \in Q$ of $f_{i,m}$ for each $m$.
+  Then, each case contributes $\pm \E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
+  As $\zv$ is an invertible affine transformation of $\{\fv_i\}_{i \in Q}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:mgf} completes the proof.
 \end{proof}
 
 \section*{Impact Statement}
