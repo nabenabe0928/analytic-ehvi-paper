@@ -27,9 +27,11 @@
 \newcommand{\blowm}{b^{\mathrm{low}}_{h,m}}
 \newcommand{\bupm}{b^{\mathrm{up}}_{h,m}}
 \newcommand{\aEHVI}{\alpha^{\mathtt{EHVI}}}
+\newcommand{\aqEHVI}{\alpha^{q\mathtt{EHVI}}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 
 \icmltitlerunning{Closed-Form EHVI under Correlated Gaussian Posteriors}
 
@@ -134,6 +136,23 @@ Such recursions are known for truncated Gaussian moments \citep{kan2017moments};
   Moreover, Lemma~\ref{lem:recursion} applies to each of them again after reordering the variables, because $\zv_{-i}$ conditioned on $z_i = 0$ is, in the notation of Lemma~\ref{lem:recursion}, also Gaussian with the mean $\mu_j - \Sigma_{ji} \mu_i / \Sigma_{ii}$ and the positive definite covariance $\Sigma_{jk} - \Sigma_{ji} \Sigma_{ik} / \Sigma_{ii}$ for $j, k \neq i$.
   Hence, at most $M$ nested applications remove all the factors and leave only $\E[\I[\zerov \preceq \zv]] = \Phi(\E[\zv]; \mathrm{Cov}[\zv])$ for Gaussian vectors $\zv$ of dimension at most $M$ (or $1$ if no variable is left).
   The equality holds because $\zerov \preceq \zv$ is equivalent to $\E[\zv] - \zv \preceq \E[\zv]$ and $\E[\zv] - \zv \sim \N(\zerov, \mathrm{Cov}[\zv])$.
+\end{proof}
+
+The same recursion covers the batch extension of EHVI for $q$ candidates \citep{daulton2020qehvi}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
+
+\begin{corollary}
+  \label{cor:qehvi}
+  If the joint posterior of $\fv_1, \dots, \fv_q$ is a non-degenerate $qM$-dimensional Gaussian, Theorem~\ref{thm:main} also holds for $\aqEHVI$ with $\Phi$ of dimension at most $qM$.
+\end{corollary}
+
+\begin{proof}
+  By the inclusion-exclusion principle, the hypervolume improvement is a signed sum, over the non-empty subsets of the candidates, of the volume of the part of the non-dominated space that every candidate in the subset dominates.
+  It suffices to consider the subset of all $q$ candidates, as the others are the same with a smaller $q$.
+  Since $\fv_i \preceq \yv$ for all $i$ is equivalent to $\max_i f_{i,m} \leq y_m$ for all $m$, Eq.~\eqref{eq:boxes} and the left-hand side of Eq.~\eqref{eq:vertex} hold with $f_m$ replaced by $\max_i f_{i,m}$.
+  We split each expectation into $q^M$ cases by the maximizer $i_m$ of $f_{i,m}$ for each $m$.
+  In each case, let $\zv$ consist of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \neq i_m$.
+  Then, the case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
+  As $\zv$ is an invertible affine transformation of the $qM$ objective values, it is a non-degenerate $qM$-dimensional Gaussian vector, and Lemma~\ref{lem:recursion} applies as in the proof of Theorem~\ref{thm:main}.
 \end{proof}
 
 \section*{Impact Statement}
