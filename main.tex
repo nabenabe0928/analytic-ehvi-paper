@@ -1,9 +1,15 @@
-\documentclass[11pt]{article}
+\documentclass{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Blind submission. Use [preprint] for arXiv and [accepted] for the camera-ready.
+\usepackage{icml2027}
+
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
-\usepackage[round]{natbib}
-\usepackage[colorlinks=true,allcolors=blue]{hyperref}
 
 % ---------------------------------------------------------------------------
 % Notation macros. They follow Watanabe et al. (2026), Section 2.1 and
@@ -49,12 +55,27 @@
 \newtheorem{remark}{Remark}
 \newtheorem{example}{Example}
 
-\title{Closed-Form Expected Hypervolume Improvement\\under Correlated Gaussian Posteriors}
-\author{}
-\date{}
+\icmltitlerunning{Closed-Form EHVI under Correlated Gaussian Posteriors}
 
 \begin{document}
-\maketitle
+
+\twocolumn[
+\icmltitle{Closed-Form Expected Hypervolume Improvement\texorpdfstring{\\}{ }under Correlated Gaussian Posteriors}
+
+% Authors are hidden in the blind submission; fill them in for [accepted] or [preprint].
+\begin{icmlauthorlist}
+\icmlauthor{Firstname Lastname}{inst}
+\end{icmlauthorlist}
+
+\icmlaffiliation{inst}{Affiliation, City, Country}
+\icmlcorrespondingauthor{Firstname Lastname}{first.last@example.com}
+
+\icmlkeywords{Bayesian optimization, multi-objective optimization, expected hypervolume improvement, Gaussian processes}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
   We prove that the expected hypervolume improvement (EHVI) of a candidate whose $M$ objectives follow an arbitrary non-degenerate Gaussian posterior is a finite closed-form expression in Gaussian densities and multivariate Gaussian cumulative distribution functions of dimension at most $M$, for every $M \geq 1$.
@@ -79,17 +100,21 @@ The utility of EHVI is the hypervolume improvement of a latent objective vector 
   \label{eq:hvi}
 \end{equation}
 The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv \in \Y \mid \PF \nprec \yv\}$ into $H$ disjoint hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$, which gives \citep[Eq.~(17)]{watanabe2026gpsampler}
-\begin{equation}
-  \uEHVI(\fv; Y_N, \rv) = \sum_{h=1}^H \prod_{m=1}^M \relu\bigl((\bup_h)_m - (\blow_h)_m - \relu(f_m - (\blow_h)_m)\bigr).
+\begin{multline}
+  \uEHVI(\fv; Y_N, \rv) \\
+  = \sum_{h=1}^H \prod_{m=1}^M \relu\bigl((\bup_h)_m - (\blow_h)_m \\
+  - \relu(f_m - (\blow_h)_m)\bigr).
   \label{eq:hvi-box}
-\end{equation}
+\end{multline}
 Since the non-dominated space is unbounded below, $(\blow_h)_m = -\infty$ is allowed, whereas $(\bup_h)_m \leq r_m$ is always finite.
 
 For a candidate $\xv$, $\muv(\xv) = [\mu_1(\xv), \dots, \mu_M(\xv)]^\T$ and $\Sigma(\xv)$ are the posterior mean and covariance matrix of $f(\xv) \mid Y_N$.
 The acquisition function \citep[Eq.~(12)]{watanabe2026gpsampler} with the utility in Eq.~\eqref{eq:hvi} is
 \begin{equation}
-  \aEHVI(\xv) \coloneqq \int \uEHVI(\fv; Y_N, \rv) \, d\Prob(f(\xv) \mid Y_N)
-  = \E_{\fv \sim \N(\muv(\xv), \Sigma(\xv))}\bigl[\uEHVI(\fv; Y_N, \rv)\bigr].
+  \begin{split}
+    \aEHVI(\xv) &\coloneqq \int \uEHVI(\fv; Y_N, \rv) \, d\Prob(f(\xv) \mid Y_N) \\
+    &= \E_{\fv \sim \N(\muv(\xv), \Sigma(\xv))}\bigl[\uEHVI(\fv; Y_N, \rv)\bigr].
+  \end{split}
   \label{eq:ehvi}
 \end{equation}
 We suppress the dependence on $\xv$ and write $\muv$ and $\Sigma$ hereafter.
@@ -130,18 +155,21 @@ It is also the sense in which the closed form of $q$EI by \citet{chevalier2013fa
   Under Assumption~\ref{asm:pd}, $\aEHVI(\xv)$ in Eq.~\eqref{eq:ehvi} is in closed form of order $M$ for every $M \geq 1$.
   Specifically,
   \begin{equation}
-    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)}
-    \sum_{S \subseteq [M]} \kappa_S(\cv - \muv) \sum_{T \subseteq [M], \, |T| \leq |S^\comp|} p_{S^\comp, T}(\cv - \muv) \, \psi_T(\cv - \muv),
+    \begin{split}
+      \aEHVI(\xv) = {} & \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)} \sum_{S \subseteq [M]} \kappa_S(\cv - \muv) \\
+      & \times \sum_{\substack{T \subseteq [M] \\ |T| \leq |S^\comp|}} p_{S^\comp, T}(\cv - \muv) \, \psi_T(\cv - \muv),
+    \end{split}
     \label{eq:main}
   \end{equation}
   where $\mathcal{C}_h$ and $s_h$ are defined in Lemma~\ref{lem:vertex}, the polynomials $\kappa_S$ in Lemma~\ref{lem:leibniz}, the polynomials $p_{R, T}$ in Lemma~\ref{lem:closure}, and
   \begin{equation}
-    \psi_T(\xv) \coloneqq \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) \;
-    \Phi_{M - |T|}\bigl(\xv_{T^\comp} - \Sigma_{T^\comp T} \Sigma_{TT}^{-1} \xv_T; \; \Sigma_{T^\comp \mid T}\bigr)
-    \qquad (T \subseteq [M])
+    \begin{split}
+      \psi_T(\xv) \coloneqq {} & \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) \\
+      & \times \Phi_{M - |T|}\bigl(\xv_{T^\comp} - \Sigma_{T^\comp T} \Sigma_{TT}^{-1} \xv_T; \; \Sigma_{T^\comp \mid T}\bigr)
+    \end{split}
     \label{eq:psi}
   \end{equation}
-  with $\psi_\emptyset(\xv) = \Phi_M(\xv; \Sigma)$ and $\psi_{[M]}(\xv) = \N(\xv \mid \zerov_M, \Sigma)$.
+  for $T \subseteq [M]$, with $\psi_\emptyset(\xv) = \Phi_M(\xv; \Sigma)$ and $\psi_{[M]}(\xv) = \N(\xv \mid \zerov_M, \Sigma)$.
 \end{theorem}
 
 The proof consists of four lemmas.
@@ -179,7 +207,8 @@ Lemma~\ref{lem:closure} shows that these derivatives are finite combinations of 
   For a finite $(\blow_h)_m$, Eq.~\eqref{eq:side} equals the $m$-th factor in Eq.~\eqref{eq:hvi-box}, which is verified separately for $f_m \leq (\blow_h)_m$, $(\blow_h)_m < f_m < (\bup_h)_m$, and $(\bup_h)_m \leq f_m$.
   Hence,
   \begin{align*}
-    \uEHVI(\fv; Y_N, \rv) &= \sum_{h=1}^H \prod_{m=1}^M \Bigl(\relu\bigl((\bup_h)_m - f_m\bigr) - \relu\bigl((\blow_h)_m - f_m\bigr)\Bigr) \\
+    &\uEHVI(\fv; Y_N, \rv) \\
+    &= \sum_{h=1}^H \prod_{m=1}^M [\relu((\bup_h)_m - f_m) - \relu((\blow_h)_m - f_m)] \\
     &= \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)} \prod_{m=1}^M \relu(c_m - f_m),
   \end{align*}
   where the second equality expands the product.
@@ -199,9 +228,10 @@ The rest of the proof computes $G(\cv)$ for a finite $\cv$.
   Define $L(\tv) \coloneqq \E\bigl[\exp(\tv^\T \zv) \, \I[\zerov_M \preceq \zv]\bigr]$ for $\tv \in \R^M$.
   Then, under Assumption~\ref{asm:pd},
   \begin{equation}
-    L(\tv) = \exp\Bigl(\tv^\T \av + \frac{1}{2} \tv^\T \Sigma \tv\Bigr) \, \Phi_M(\av + \Sigma \tv; \Sigma),
-    \qquad
-    G(\cv) = \frac{\partial^M L}{\partial t_1 \cdots \partial t_M}(\zerov_M).
+    \begin{gathered}
+      L(\tv) = \exp\Bigl(\tv^\T \av + \frac{1}{2} \tv^\T \Sigma \tv\Bigr) \, \Phi_M(\av + \Sigma \tv; \Sigma), \\
+      G(\cv) = \frac{\partial^M L}{\partial t_1 \cdots \partial t_M}(\zerov_M).
+    \end{gathered}
     \label{eq:mgf}
   \end{equation}
 \end{lemma}
@@ -252,7 +282,10 @@ The rest of the proof computes $G(\cv)$ for a finite $\cv$.
     \partial_k \psi_T(\xv) =
     \begin{cases}
       \psi_{T \cup \{k\}}(\xv) & (k \in T^\comp), \\[2pt]
-      \displaystyle -\bigl(\Sigma_{TT}^{-1} \xv_T\bigr)_k \, \psi_T(\xv) - \sum_{j \in T^\comp} B^{(T)}_{jk} \, \psi_{T \cup \{j\}}(\xv) & (k \in T).
+      \begin{aligned}[t]
+        & -\bigl(\Sigma_{TT}^{-1} \xv_T\bigr)_k \, \psi_T(\xv) \\
+        & \; - \textstyle\sum_{j \in T^\comp} B^{(T)}_{jk} \, \psi_{T \cup \{j\}}(\xv)
+      \end{aligned} & (k \in T).
     \end{cases}
     \label{eq:closure}
   \end{equation}
@@ -281,9 +314,10 @@ The rest of the proof computes $G(\cv)$ for a finite $\cv$.
   We differentiate the product form in Eq.~\eqref{eq:psi}.
   The density factor gives $\partial_k \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) = -(\Sigma_{TT}^{-1} \xv_T)_k \, \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT})$.
   With $\vv \coloneqq \xv_{T^\comp} - B^{(T)} \xv_T$, the chain rule gives
-  \begin{equation*}
-    \partial_k \Phi_{M - |T|}(\vv; \Sigma_{T^\comp \mid T}) = -\sum_{j \in T^\comp} B^{(T)}_{jk} \, \frac{\partial \Phi_{M - |T|}}{\partial v_j}(\vv; \Sigma_{T^\comp \mid T}).
-  \end{equation*}
+  \begin{multline*}
+    \partial_k \Phi_{M - |T|}(\vv; \Sigma_{T^\comp \mid T}) \\
+    = -\sum_{j \in T^\comp} B^{(T)}_{jk} \, \frac{\partial \Phi_{M - |T|}}{\partial v_j}(\vv; \Sigma_{T^\comp \mid T}).
+  \end{multline*}
   On the other hand, for $j \in T^\comp$, differentiating the product form in Eq.~\eqref{eq:psi} with respect to $x_j$ gives $\partial_j \psi_T(\xv) = \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) \, (\partial \Phi_{M - |T|} / \partial v_j)(\vv; \Sigma_{T^\comp \mid T})$, and the first case gives $\partial_j \psi_T = \psi_{T \cup \{j\}}$.
   Combining these three identities with the product rule yields the second case of Eq.~\eqref{eq:closure}.
 
@@ -301,7 +335,10 @@ The rest of the proof computes $G(\cv)$ for a finite $\cv$.
 \begin{proof}
   Substituting Eq.~\eqref{eq:DR} with $R = S^\comp$ and $\xv = \av = \cv - \muv$ into Eq.~\eqref{eq:leibniz} gives, for every finite $\cv$,
   \begin{equation}
-    G(\cv) = \sum_{S \subseteq [M]} \kappa_S(\cv - \muv) \sum_{T \subseteq [M], \, |T| \leq |S^\comp|} p_{S^\comp, T}(\cv - \muv) \, \psi_T(\cv - \muv).
+    \begin{split}
+      G(\cv) = {} & \sum_{S \subseteq [M]} \kappa_S(\cv - \muv) \\
+      & \times \sum_{\substack{T \subseteq [M] \\ |T| \leq |S^\comp|}} p_{S^\comp, T}(\cv - \muv) \, \psi_T(\cv - \muv).
+    \end{split}
     \label{eq:G-closed}
   \end{equation}
   Substituting Eq.~\eqref{eq:G-closed} into Eq.~\eqref{eq:vertex} yields Eq.~\eqref{eq:main}.
@@ -350,9 +387,10 @@ In particular, EHVI is not expressible with the univariate $\Phi$ alone unless $
   Let $\Sigma = \mathrm{diag}[\sigma_1^2, \dots, \sigma_M^2]$ as assumed by \citet{watanabe2026gpsampler}.
   The expectation of the product over $m$ in the proof of Lemma~\ref{lem:vertex} factorizes before the expansion.
   With $\E[\relu(c - f_m)] = \sigma_m \, \eta((c - \mu_m) / \sigma_m)$ where $\eta(z) \coloneqq \phi(z) + z \Phi(z)$ and $\eta(-\infty) \coloneqq 0$, we obtain
-  \begin{equation*}
-    \aEHVI(\xv) = \sum_{h=1}^H \prod_{m=1}^M \sigma_m \Biggl(\eta\biggl(\frac{(\bup_h)_m - \mu_m}{\sigma_m}\biggr) - \eta\biggl(\frac{(\blow_h)_m - \mu_m}{\sigma_m}\biggr)\Biggr).
-  \end{equation*}
+  \begin{multline*}
+    \aEHVI(\xv) = \sum_{h=1}^H \prod_{m=1}^M \sigma_m \Biggl(\eta\biggl(\frac{(\bup_h)_m - \mu_m}{\sigma_m}\biggr) \\
+    - \eta\biggl(\frac{(\blow_h)_m - \mu_m}{\sigma_m}\biggr)\Biggr).
+  \end{multline*}
   This is the known closed form with the univariate $\Phi$ only, where $\eta$ is the function that appears in $\mathtt{LogEI}$ \citep[Eq.~(15)]{watanabe2026gpsampler}.
   \citet{deng2025ehvi} further rewrite this case as a single hypervolume improvement.
 \end{example}
@@ -363,7 +401,10 @@ In particular, EHVI is not expressible with the univariate $\Phi$ alone unless $
   Lemma~\ref{lem:closure} gives $D_1 \Phi_2 = \Sigma_{11} \psi_{\{1\}} + \Sigma_{12} \psi_{\{2\}}$, $D_2 \Phi_2 = \Sigma_{12} \psi_{\{1\}} + \Sigma_{22} \psi_{\{2\}}$, and $D_1 D_2 \Phi_2 = -\Sigma_{12} a_1 \psi_{\{1\}} - \Sigma_{12} a_2 \psi_{\{2\}} + |\Sigma| \psi_{\{1, 2\}}$.
   Therefore,
   \begin{equation}
-    G(\cv) = (a_1 a_2 + \Sigma_{12}) \, \Phi_2(\av; \Sigma) + a_2 \Sigma_{11} \, \psi_{\{1\}}(\av) + a_1 \Sigma_{22} \, \psi_{\{2\}}(\av) + |\Sigma| \, \N(\av \mid \zerov_2, \Sigma),
+    \begin{split}
+      G(\cv) = {} & (a_1 a_2 + \Sigma_{12}) \, \Phi_2(\av; \Sigma) + a_2 \Sigma_{11} \, \psi_{\{1\}}(\av) \\
+      & + a_1 \Sigma_{22} \, \psi_{\{2\}}(\av) + |\Sigma| \, \N(\av \mid \zerov_2, \Sigma),
+    \end{split}
     \label{eq:m2}
   \end{equation}
   where
@@ -405,38 +446,16 @@ In particular, EHVI is not expressible with the univariate $\Phi$ alone unless $
   The explicit expansion of Eq.~\eqref{eq:G-closed} for $M \geq 3$ was not numerically tested and rests on the proof alone.
 \end{remark}
 
-\begin{thebibliography}{9}
+\section*{Impact Statement}
 
-\bibitem[Chevalier and Ginsbourger(2013)]{chevalier2013fast}
-C.~Chevalier and D.~Ginsbourger.
-\newblock Fast computation of the multi-points expected improvement with applications in batch selection.
-\newblock In \emph{Learning and Intelligent Optimization}, volume 7997 of \emph{Lecture Notes in Computer Science}, pages 59--69. Springer, 2013.
+This paper presents work that aims to advance the field of Machine Learning.
+There are many potential societal consequences of our work, none which we feel must be specifically highlighted here.
 
-\bibitem[Deng et~al.(2025)]{deng2025ehvi}
-J.~Deng, J.~Sun, Q.~Zhang, and H.~Li.
-\newblock Expected hypervolume improvement is a particular hypervolume improvement.
-\newblock In \emph{AAAI Conference on Artificial Intelligence}, pages 16217--16225, 2025.
+\section*{AI Disclosure Statement}
 
-\bibitem[Kan and Robotti(2017)]{kan2017moments}
-R.~Kan and C.~Robotti.
-\newblock On moments of folded and truncated multivariate normal distributions.
-\newblock \emph{Journal of Computational and Graphical Statistics}, 26:\penalty0 930--934, 2017.
+\textcolor{red}{TODO: describe any substantive use of generative AI tools in the research or in preparing this submission.}
 
-\bibitem[Lacour et~al.(2017)]{lacour2017box}
-R.~Lacour, K.~Klamroth, and C.~M. Fonseca.
-\newblock A box decomposition algorithm to compute the hypervolume indicator.
-\newblock \emph{Computers \& Operations Research}, 79:\penalty0 347--360, 2017.
-
-\bibitem[Tallis(1961)]{tallis1961mgf}
-G.~M. Tallis.
-\newblock The moment generating function of the truncated multi-normal distribution.
-\newblock \emph{Journal of the Royal Statistical Society: Series B (Methodological)}, 23:\penalty0 223--229, 1961.
-
-\bibitem[Watanabe et~al.(2026)]{watanabe2026gpsampler}
-S.~Watanabe, K.~Baba, E.~Sawada, Y.~Wang, Y.~Ozaki, and M.~Shibata.
-\newblock Optuna {GPSampler}: Fast yet high-performing {G}aussian process-based {B}ayesian optimization.
-\newblock \emph{arXiv preprint arXiv:2612.21793}, 2026.
-
-\end{thebibliography}
+\bibliography{refs}
+\bibliographystyle{icml2027}
 
 \end{document}
