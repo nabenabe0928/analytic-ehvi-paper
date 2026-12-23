@@ -21,7 +21,6 @@
 \newcommand{\muv}{\bm{\mu}}
 \newcommand{\bv}{\bm{b}}
 \newcommand{\zv}{\bm{z}}
-\newcommand{\tv}{\bm{t}}
 \newcommand{\vv}{\bm{v}}
 \newcommand{\zerov}{\bm{0}}
 \newcommand{\blow}{\bm{b}^{\mathrm{low}}}
@@ -83,21 +82,21 @@ For a vertex $\bv$ of the $h$-th hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\
   For every $M \geq 1$,
   \begin{equation}
     \begin{split}
-      & \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \, \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
-      & \quad \Bigl[ e^{\tv^\top (\bv - \muv) + \frac{1}{2} \tv^\top \Sigma \tv} \, \Phi(\bv - \muv + \Sigma \tv; \Sigma) \Bigr]_{\tv = \zerov},
+      & \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \\
+      & \qquad \Biggl[\prod_{m=1}^M \bigl(b_m - \mu_m + \Sigma_m^\top \nabla_{\bv}\bigr)\Biggr] \Phi(\bv - \muv; \Sigma),
     \end{split}
     \label{eq:main}
   \end{equation}
-  where $\bv$ runs over the finite vertices of the $h$-th hyperrectangle.
+  where $\bv$ runs over the finite vertices of the $h$-th hyperrectangle and $\Sigma_m$ is the $m$-th column of $\Sigma$.
 \end{theorem}
 
-The derivative in Eq.~\eqref{eq:main} is explicit because
+The derivatives in Eq.~\eqref{eq:main} are explicit because
 \begin{equation}
   \frac{\partial \Phi(\vv; \Sigma)}{\partial v_i} = \phi(v_i; \Sigma_{ii}) \, \Phi(\vv_{-i \mid i}; \Sigma_{-i \mid i}),
   \label{eq:dcdf}
 \end{equation}
 where $\vv_{-i \mid i}$ has the elements $v_{j \mid i} \coloneqq v_j - \Sigma_{ji} v_i / \Sigma_{ii}$ and $\Sigma_{-i \mid i}$ has the elements $\Sigma_{jk} - \Sigma_{ji} \Sigma_{ik} / \Sigma_{ii}$ for $j, k \neq i$.
-For example, with $\vv \coloneqq \bv - \muv$, the derivative is $v_1 \Phi(v_1; \Sigma) + \Sigma \phi(v_1; \Sigma)$ for $M = 1$, and
+For example, with $\vv \coloneqq \bv - \muv$, the term for $\bv$ without the sign is $v_1 \Phi(v_1; \Sigma) + \Sigma \phi(v_1; \Sigma)$ for $M = 1$, and
 \begin{equation}
   \begin{split}
     & (v_1 v_2 + \Sigma_{12}) \, \Phi(\vv; \Sigma) + \det(\Sigma) \, \phi(\vv; \Sigma) \\
@@ -109,24 +108,20 @@ For example, with $\vv \coloneqq \bv - \muv$, the derivative is $v_1 \Phi(v_1; \
 for $M = 2$, where $\Sigma_{j \mid i} \coloneqq \Sigma_{jj} - \Sigma_{ji}^2 / \Sigma_{ii}$.
 For larger $M$, recursions for truncated Gaussian moments \citep{kan2017moments} avoid the symbolic expansion.
 
-The proof uses the moment generating function of the truncated Gaussian distribution \citep{tallis1961mgf}.
+The proof relies on the fact that each operator multiplies the integrand of $\Phi$ by one factor.
 
 \begin{lemma}
-  \label{lem:mgf}
-  For a non-degenerate Gaussian vector $\zv \sim \N(\muv, \Sigma)$ with at least $M$ elements,
-  \begin{equation}
-    \begin{split}
-      & \E\Biggl[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m\Biggr]
-      = \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
-      & \quad \Bigl[ e^{\tv^\top \muv + \frac{1}{2} \tv^\top \Sigma \tv} \, \Phi(\muv + \Sigma \tv; \Sigma) \Bigr]_{\tv = \zerov}.
-    \end{split}
-    \label{eq:mgf}
-  \end{equation}
+  \label{lem:operator}
+  For a non-degenerate Gaussian vector $\zv \sim \N(\vv, \Sigma)$ with at least $M$ elements,
+  \begin{equation*}
+    \E\Biggl[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m\Biggr]
+    = \Biggl[\prod_{m=1}^M \bigl(v_m + \Sigma_m^\top \nabla_{\vv}\bigr)\Biggr] \Phi(\vv; \Sigma).
+  \end{equation*}
 \end{lemma}
 
 \begin{proof}
-  Completing the square gives $e^{\tv^\top \zv} \phi(\zv - \muv; \Sigma) = e^{\tv^\top \muv + \frac{1}{2} \tv^\top \Sigma \tv} \phi(\zv - \muv - \Sigma \tv; \Sigma)$.
-  Integrating both sides over $\zerov \preceq \zv$ shows that $\E[\I[\zerov \preceq \zv] e^{\tv^\top \zv}]$ equals the expression in the brackets of Eq.~\eqref{eq:mgf}, and differentiating it at $\tv = \zerov$ yields the lemma.
+  Since $\nabla_{\vv} \phi(\zv - \vv; \Sigma) = \Sigma^{-1} (\zv - \vv) \phi(\zv - \vv; \Sigma)$, we have $(v_m + \Sigma_m^\top \nabla_{\vv}) \phi(\zv - \vv; \Sigma) = z_m \phi(\zv - \vv; \Sigma)$.
+  Applying this for $m = 1, \dots, M$ and integrating over $\zerov \preceq \zv$ yield the lemma because $\int_{\zerov \preceq \zv} \phi(\zv - \vv; \Sigma) \, d\zv = \Phi(\vv; \Sigma)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -141,7 +136,7 @@ The proof uses the moment generating function of the truncated Gaussian distribu
   \end{equation}
   where $\relu(\blowm - f_m) = 0$ if $\blowm = -\infty$.
   Expanding the product gives $\E_{\fv}[\prod_{m=1}^M \relu(b_m - f_m)]$ with the sign $s_h(\bv)$ for each finite vertex $\bv$.
-  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:mgf}.
+  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:operator}.
 \end{proof}
 
 The same derivation covers the batch extension of EHVI for $q$ candidates \citep{daulton2020qehvi}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
@@ -151,14 +146,12 @@ The same derivation covers the batch extension of EHVI for $q$ candidates \citep
   If the joint posterior of $\fv_1, \dots, \fv_q$ is a non-degenerate $qM$-dimensional Gaussian,
   \begin{equation}
     \begin{split}
-      & \aqEHVI(\xv_1, \dots, \xv_q) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \\
-      & \quad \times \sum_{\emptyset \neq Q \subseteq \{1, \dots, q\}} (-1)^{|Q| + 1} \sum_{i_1, \dots, i_M \in Q} \frac{\partial^M}{\partial t_1 \cdots \partial t_M} \\
-      & \quad \Bigl[ e^{\tv^\top \E[\zv] + \frac{1}{2} \tv^\top \mathrm{Cov}[\zv] \tv} \\
-      & \qquad \qquad \times \Phi(\E[\zv] + \mathrm{Cov}[\zv] \tv; \mathrm{Cov}[\zv]) \Bigr]_{\tv = \zerov},
+      & \aqEHVI(\xv_1, \dots, \xv_q) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \sum_{\emptyset \neq Q \subseteq \{1, \dots, q\}} \\
+      & \quad (-1)^{|Q| + 1} \sum_{i_1, \dots, i_M \in Q} \Biggl[\prod_{m=1}^M \bigl(v_m + \Sigma_m^\top \nabla_{\vv}\bigr)\Biggr] \Phi(\vv; \Sigma),
     \end{split}
     \label{eq:qehvi}
   \end{equation}
-  where $\bv$ is the same as in Theorem~\ref{thm:main}, and $\zv$ consists of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \in Q \setminus \{i_m\}$.
+  where $\bv$ is the same as in Theorem~\ref{thm:main}, and $\vv$ and $\Sigma$ are here the mean and covariance matrix of $\zv$ that consists of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \in Q \setminus \{i_m\}$.
 \end{corollary}
 
 \begin{proof}
@@ -166,7 +159,7 @@ The same derivation covers the batch extension of EHVI for $q$ candidates \citep
   This part is the one that $\max_{i \in Q} \fv_i$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in Q} f_{i,m})]$.
   We split each expectation by the maximizer $i_m \in Q$ of $f_{i,m}$ for each $m$.
   Then, each case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
-  As $\zv$ is an invertible affine transformation of $\{\fv_i\}_{i \in Q}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:mgf} completes the proof.
+  As $\zv$ is an invertible affine transformation of $\{\fv_i\}_{i \in Q}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:operator} completes the proof.
 \end{proof}
 
 \section*{Impact Statement}
