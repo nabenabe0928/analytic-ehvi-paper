@@ -1,8 +1,6 @@
 \documentclass{article}
 
 \usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{booktabs}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
@@ -11,19 +9,12 @@
 
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
 
-% ---------------------------------------------------------------------------
-% Notation macros. They follow Watanabe et al. (2026), Section 2.1 and
-% Appendix B. Symbols that do not appear there are introduced in Section 1.2.
-% ---------------------------------------------------------------------------
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\I}{\mathbb{I}}
 \newcommand{\N}{\mathcal{N}}
-\newcommand{\Y}{\mathcal{Y}}
-\newcommand{\PF}{\mathcal{P}_N}
 \newcommand{\relu}{\mathtt{relu}}
-\newcommand{\EHVI}{\mathtt{EHVI}}
 \newcommand{\xv}{\bm{x}}
 \newcommand{\yv}{\bm{y}}
 \newcommand{\fv}{\bm{f}}
@@ -31,29 +22,16 @@
 \newcommand{\muv}{\bm{\mu}}
 \newcommand{\av}{\bm{a}}
 \newcommand{\cv}{\bm{c}}
-\newcommand{\tv}{\bm{t}}
 \newcommand{\vv}{\bm{v}}
 \newcommand{\wv}{\bm{w}}
 \newcommand{\zv}{\bm{z}}
-\newcommand{\xiv}{\bm{\xi}}
 \newcommand{\zerov}{\bm{0}}
 \newcommand{\blow}{\bm{b}^{\mathrm{low}}}
 \newcommand{\bup}{\bm{b}^{\mathrm{up}}}
-\newcommand{\uEHVI}{u^{\EHVI}}
-\newcommand{\aEHVI}{\alpha^{\EHVI}}
-\newcommand{\comp}{\mathrm{c}}
-\newcommand{\T}{\top}
+\newcommand{\aEHVI}{\alpha^{\mathtt{EHVI}}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\newtheorem{proposition}{Proposition}
-\newtheorem{corollary}{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\newtheorem{assumption}{Assumption}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
-\newtheorem{example}{Example}
 
 \icmltitlerunning{Closed-Form EHVI under Correlated Gaussian Posteriors}
 
@@ -78,373 +56,75 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-  We prove that the expected hypervolume improvement (EHVI) of a candidate whose $M$ objectives follow an arbitrary non-degenerate Gaussian posterior is a finite closed-form expression in Gaussian densities and multivariate Gaussian cumulative distribution functions of dimension at most $M$, for every $M \geq 1$.
-  We also prove the converse: the $M$-variate Gaussian cumulative distribution function is an $M$-th order mixed partial derivative of EHVI.
-  The notation follows \citet{watanabe2026gpsampler}.
+  We prove that the expected hypervolume improvement (EHVI) under an arbitrary non-degenerate Gaussian posterior over $M$ objectives, including correlated ones, can be computed by finitely many arithmetic operations and evaluations of Gaussian probability density functions (PDFs) and cumulative distribution functions (CDFs) of dimension at most $M$.
 \end{abstract}
 
 \section{Setting}
 
-\subsection{Notation taken from \texorpdfstring{\citet{watanabe2026gpsampler}}{Watanabe et al. (2026)}}
+All $M$ objectives are minimized, and $\preceq$ denotes the element-wise inequality.
+Let $Y_N \subset \R^M$ be the set of the $N$ observed objective vectors and $\rv \in \R^M$ a reference point.
+The posterior of the objective vector at a candidate $\xv$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite but not necessarily diagonal, unlike in \citet{watanabe2026gpsampler}.
+EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[V(Y_N \cup \{\fv\}) - V(Y_N)]$, where $V(Y)$ is the Lebesgue measure of $\{\yv \preceq \rv \mid \exists \yv' \in Y, \yv' \preceq \yv\}$.
+The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv \preceq \rv \mid \nexists \yv' \in Y_N, \yv' \preceq \yv\}$, up to a null set, into $H < \infty$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$, where $(\blow_h)_m$ can be $-\infty$ and $(\bup_h)_m$ is finite.
 
-All $M$ objectives are minimized.
-For $\yv, \yv' \in \R^M$, $\yv \preceq \yv'$ denotes the element-wise inequality, and $\yv \prec \yv'$ denotes Pareto dominance, i.e., $\yv \preceq \yv'$ and $\yv \neq \yv'$.
-We write $\relu(z) \coloneqq \max(0, z)$, $[M] \coloneqq \{1, \dots, M\}$, $\N(\muv, \Sigma)$ for the Gaussian distribution with the mean vector $\muv$ and the covariance matrix $\Sigma$, and $\N(\zv \mid \muv, \Sigma)$ for its probability density function.
-$\phi$ and $\Phi$ are the standard Gaussian PDF and CDF.
+We write $\relu(z) \coloneqq \max(0, z)$, $[K] \coloneqq \{1, \dots, K\}$, $\N(\cdot \mid \muv, \Sigma)$ for the Gaussian PDF, and $\Phi_K(\vv; C) \coloneqq \Prob(\wv \preceq \vv)$ with $\wv \sim \N(\zerov, C)$ for the $K$-variate Gaussian CDF, with $\Phi_0 \coloneqq 1$.
 
-Let $Y_N$ be the set of the $N$ observed objective vectors, $\rv \in \R^M$ a reference point, $\Y \coloneqq (-\infty, \rv)$, and $V(Y, \rv)$ the hypervolume of a set $Y \subseteq \Y$.
-$\PF \coloneqq \{\yv_n \in Y_N \mid \nexists \yv_i \in Y_N \text{ s.t. } \yv_i \prec \yv_n\}$ is the Pareto front of $Y_N$.
-The utility of EHVI is the hypervolume improvement of a latent objective vector $\fv \in \R^M$ \citep[Eq.~(16)]{watanabe2026gpsampler}:
-\begin{equation}
-  \uEHVI(\fv; Y_N, \rv) = V(Y_N \cup \{\fv\}, \rv) - V(Y_N, \rv).
-  \label{eq:hvi}
-\end{equation}
-The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv \in \Y \mid \PF \nprec \yv\}$ into $H$ disjoint hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$, which gives \citep[Eq.~(17)]{watanabe2026gpsampler}
-\begin{multline}
-  \uEHVI(\fv; Y_N, \rv) \\
-  = \sum_{h=1}^H \prod_{m=1}^M \relu\bigl((\bup_h)_m - (\blow_h)_m \\
-  - \relu(f_m - (\blow_h)_m)\bigr).
-  \label{eq:hvi-box}
-\end{multline}
-Since the non-dominated space is unbounded below, $(\blow_h)_m = -\infty$ is allowed, whereas $(\bup_h)_m \leq r_m$ is always finite.
-
-For a candidate $\xv$, $\muv(\xv) = [\mu_1(\xv), \dots, \mu_M(\xv)]^\T$ and $\Sigma(\xv)$ are the posterior mean and covariance matrix of $f(\xv) \mid Y_N$.
-The acquisition function \citep[Eq.~(12)]{watanabe2026gpsampler} with the utility in Eq.~\eqref{eq:hvi} is
-\begin{equation}
-  \begin{split}
-    \aEHVI(\xv) &\coloneqq \int \uEHVI(\fv; Y_N, \rv) \, d\Prob(f(\xv) \mid Y_N) \\
-    &= \E_{\fv \sim \N(\muv(\xv), \Sigma(\xv))}\bigl[\uEHVI(\fv; Y_N, \rv)\bigr].
-  \end{split}
-  \label{eq:ehvi}
-\end{equation}
-We suppress the dependence on $\xv$ and write $\muv$ and $\Sigma$ hereafter.
-
-\subsection{Departure from \texorpdfstring{\citet{watanabe2026gpsampler}}{Watanabe et al. (2026)} and additional notation}
-
-\citet{watanabe2026gpsampler} assume the independence between objectives, i.e., $\Sigma = \mathrm{diag}[\sigma_1^2, \dots, \sigma_M^2]$.
-We replace it with the following assumption.
-
-\begin{assumption}
-  \label{asm:pd}
-  $\Sigma \in \R^{M \times M}$ is symmetric positive definite.
-  It is not necessarily diagonal.
-\end{assumption}
-
-We additionally use the following notation.
-\begin{itemize}
-  \item For index sets $T, R \subseteq [M]$, $\xv_T$ is the subvector of $\xv$ indexed by $T$, $\Sigma_{RT}$ is the submatrix of $\Sigma$ with rows $R$ and columns $T$, and $T^\comp \coloneqq [M] \setminus T$.
-  \item $\Sigma_{R \mid T} \coloneqq \Sigma_{RR} - \Sigma_{RT} \Sigma_{TT}^{-1} \Sigma_{TR}$ is the conditional covariance matrix, with $\Sigma_{R \mid \emptyset} \coloneqq \Sigma_{RR}$.
-  \item For a symmetric positive definite $C \in \R^{K \times K}$, $\Phi_K(\vv; C) \coloneqq \Prob(\wv \preceq \vv)$ with $\wv \sim \N(\zerov_K, C)$ is the $K$-variate Gaussian CDF.
-        We set $\Phi_0 \coloneqq 1$. Note that $\Phi_1(v; \sigma^2) = \Phi(v / \sigma)$.
-  \item $\partial_k \coloneqq \partial / \partial x_k$.
-\end{itemize}
-
-\begin{definition}[Closed form]
-  \label{def:closed-form}
-  A quantity is in \emph{closed form of order $M$} if it is obtained from $\muv$, $\Sigma$, and the finite elements of $\{\blow_h, \bup_h\}_{h=1}^H$ by finitely many arithmetic operations, square roots, exponentials, and evaluations of $\Phi_K$ with $K \leq M$.
-\end{definition}
-
-\noindent
-Definition~\ref{def:closed-form} is the multivariate counterpart of the sense in which EI is analytically tractable, where $\Phi = \Phi_1$ is the only non-elementary function.
-It is also the sense in which the closed form of $q$EI by \citet{chevalier2013fast} is analytic.
-
-\section{Main result}
+\section{Main Result}
 
 \begin{theorem}
   \label{thm:main}
-  Under Assumption~\ref{asm:pd}, $\aEHVI(\xv)$ in Eq.~\eqref{eq:ehvi} is in closed form of order $M$ for every $M \geq 1$.
-  Specifically,
-  \begin{equation}
-    \begin{split}
-      \aEHVI(\xv) = {} & \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)} \sum_{S \subseteq [M]} \kappa_S(\cv - \muv) \\
-      & \times \sum_{\substack{T \subseteq [M] \\ |T| \leq |S^\comp|}} p_{S^\comp, T}(\cv - \muv) \, \psi_T(\cv - \muv),
-    \end{split}
-    \label{eq:main}
-  \end{equation}
-  where $\mathcal{C}_h$ and $s_h$ are defined in Lemma~\ref{lem:vertex}, the polynomials $\kappa_S$ in Lemma~\ref{lem:leibniz}, the polynomials $p_{R, T}$ in Lemma~\ref{lem:closure}, and
-  \begin{equation}
-    \begin{split}
-      \psi_T(\xv) \coloneqq {} & \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) \\
-      & \times \Phi_{M - |T|}\bigl(\xv_{T^\comp} - \Sigma_{T^\comp T} \Sigma_{TT}^{-1} \xv_T; \; \Sigma_{T^\comp \mid T}\bigr)
-    \end{split}
-    \label{eq:psi}
-  \end{equation}
-  for $T \subseteq [M]$, with $\psi_\emptyset(\xv) = \Phi_M(\xv; \Sigma)$ and $\psi_{[M]}(\xv) = \N(\xv \mid \zerov_M, \Sigma)$.
+  For every $M \geq 1$, $\aEHVI(\xv)$ is obtained from $\muv$, $\Sigma$, and $\{\blow_h, \bup_h\}_{h=1}^H$ by finitely many arithmetic operations and evaluations of the univariate Gaussian PDF and $\Phi_K$ with $K \leq M$.
 \end{theorem}
 
-The proof consists of four lemmas.
-Lemma~\ref{lem:vertex} reduces EHVI to a single function $G$.
-Lemmas~\ref{lem:mgf} and~\ref{lem:leibniz} express $G$ by derivatives of $\Phi_M$.
-Lemma~\ref{lem:closure} shows that these derivatives are finite combinations of $\psi_T$.
-
-\subsection{Reduction to orthant moments}
+The proof reduces EHVI to truncated Gaussian moments, which the following recursion reduces to $\Phi_K$.
+Such recursions are known for truncated Gaussian moments \citep{kan2017moments}; we include a proof for completeness.
 
 \begin{lemma}
-  \label{lem:vertex}
-  Let $\mathcal{C}_h \coloneqq \prod_{m=1}^M \{(\blow_h)_m, (\bup_h)_m\}$ be the vertex set of the $h$-th hyperrectangle and $s_h(\cv) \coloneqq |\{m \in [M] \mid c_m = (\blow_h)_m\}|$.
-  Define
+  \label{lem:recursion}
+  For $\av \in \R^K$, a positive definite $C \in \R^{K \times K}$, and $S \subseteq [K]$, let
+  \begin{equation*}
+    J_S(\av, C) \coloneqq \E_{\zv \sim \N(\av, C)}\Bigl[\I[\zerov \preceq \zv] \prod_{i \in S} z_i\Bigr].
+  \end{equation*}
+  Then $J_\emptyset(\av, C) = \Phi_K(\av; C)$, and for $m \in S$ and $R \coloneqq S \setminus \{m\}$,
   \begin{equation}
-    G(\cv) \coloneqq \E_{\fv \sim \N(\muv, \Sigma)}\Biggl[\prod_{m=1}^M \relu(c_m - f_m)\Biggr] \quad (\cv \in \R^M),
-    \label{eq:G}
+    \begin{split}
+      J_S(\av, C) = {} & a_m J_R(\av, C) + \sum_{k \in R} C_{mk} J_{R \setminus \{k\}}(\av, C) \\
+      & + \sum_{k \in [K] \setminus R} C_{mk} \, \N(0 \mid a_k, C_{kk}) \\
+      & \qquad \times J_R(\av^{(k)}, C^{(k)}),
+    \end{split}
+    \label{eq:recursion}
   \end{equation}
-  and $G(\cv) \coloneqq 0$ if $c_m = -\infty$ for some $m$.
-  Then
+  where $\av^{(k)}$ and $C^{(k)}$ are the mean and covariance matrix of $\zv_{-k} \coloneqq (z_i)_{i \neq k}$ conditioned on $z_k = 0$, i.e., $a^{(k)}_i = a_i - C_{ik} a_k / C_{kk}$ and $C^{(k)}_{ij} = C_{ij} - C_{ik} C_{kj} / C_{kk}$ for $i, j \neq k$, and $J_\emptyset \coloneqq 1$ for $K = 0$.
+\end{lemma}
+
+\begin{proof}
+  Since $\av - \zv \sim \N(\zerov, C)$, $J_\emptyset(\av, C) = \Prob(\av - \zv \preceq \av) = \Phi_K(\av; C)$.
+  Let $q(\zv) \coloneqq \N(\zv \mid \av, C)$ and $\pi(\zv) \coloneqq \prod_{i \in R} z_i$.
+  From $\nabla q(\zv) = -C^{-1}(\zv - \av) q(\zv)$, we have $z_m q = a_m q - \sum_{k=1}^K C_{mk} \, \partial q / \partial z_k$.
+  Multiplying both sides by $\pi$ and integrating over $\zerov \preceq \zv$, the first term gives $a_m J_R(\av, C)$.
+  For each $k$, integration by parts with respect to $z_k$ gives
+  \begin{multline*}
+    -\int_{\zerov \preceq \zv} \pi \frac{\partial q}{\partial z_k} d\zv \\
+    = \int_{\zerov \preceq \zv} \frac{\partial \pi}{\partial z_k} q \, d\zv + \int_{\zerov \preceq \zv_{-k}} (\pi q)\big|_{z_k = 0} \, d\zv_{-k},
+  \end{multline*}
+  as $\pi q$ vanishes at infinity.
+  If $k \in R$, the first integral is $J_{R \setminus \{k\}}(\av, C)$ and the second is zero because $\pi|_{z_k = 0} = 0$.
+  If $k \notin R$, the first is zero, and the second is $\N(0 \mid a_k, C_{kk}) \, J_R(\av^{(k)}, C^{(k)})$ because $q|_{z_k = 0} = \N(0 \mid a_k, C_{kk}) \, \N(\zv_{-k} \mid \av^{(k)}, C^{(k)})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+  The hypervolume improvement $V(Y_N \cup \{\fv\}) - V(Y_N)$ is the volume of the part of the non-dominated space that satisfies $\fv \preceq \yv$.
+  Its intersection with the $h$-th hyperrectangle has the side length $\relu((\bup_h)_m - f_m) - \relu((\blow_h)_m - f_m)$ in the $m$-th dimension, where the second term is zero if $(\blow_h)_m = -\infty$.
+  Expanding the product of the side lengths over $m$ and taking the expectation yield
   \begin{equation}
-    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)} G(\cv).
+    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)} \, \E_{\fv}\Biggl[\prod_{m=1}^M \relu(c_m - f_m)\Biggr],
     \label{eq:vertex}
   \end{equation}
-\end{lemma}
-
-\begin{proof}
-  By Eq.~\eqref{eq:hvi}, $\uEHVI(\fv; Y_N, \rv)$ is the Lebesgue measure of $\{\yv \in \Y \mid \fv \preceq \yv, \PF \nprec \yv\}$.
-  Since the hyperrectangles partition the non-dominated space up to a null set, this measure is the sum over $h$ of the volume of $[\blow_h, \bup_h] \cap \{\yv \mid \fv \preceq \yv\}$.
-  The $m$-th side of this intersection is $[\max\{(\blow_h)_m, f_m\}, (\bup_h)_m]$, and its length is
-  \begin{equation}
-    \relu\bigl((\bup_h)_m - f_m\bigr) - \relu\bigl((\blow_h)_m - f_m\bigr),
-    \label{eq:side}
-  \end{equation}
-  where the second term is zero if $(\blow_h)_m = -\infty$.
-  For a finite $(\blow_h)_m$, Eq.~\eqref{eq:side} equals the $m$-th factor in Eq.~\eqref{eq:hvi-box}, which is verified separately for $f_m \leq (\blow_h)_m$, $(\blow_h)_m < f_m < (\bup_h)_m$, and $(\bup_h)_m \leq f_m$.
-  Hence,
-  \begin{align*}
-    &\uEHVI(\fv; Y_N, \rv) \\
-    &= \sum_{h=1}^H \prod_{m=1}^M [\relu((\bup_h)_m - f_m) - \relu((\blow_h)_m - f_m)] \\
-    &= \sum_{h=1}^H \sum_{\cv \in \mathcal{C}_h} (-1)^{s_h(\cv)} \prod_{m=1}^M \relu(c_m - f_m),
-  \end{align*}
-  where the second equality expands the product.
-  Each summand is bounded by a polynomial of $\fv$ and thus integrable under $\N(\muv, \Sigma)$.
-  Taking the expectation in Eq.~\eqref{eq:ehvi} term by term yields Eq.~\eqref{eq:vertex}.
+  where $\mathcal{C}_h$ is the set of the finite vertices of the $h$-th hyperrectangle and $s_h(\cv)$ is the number of the elements of $\cv$ taken from $\blow_h$.
+  Since $\cv - \fv \sim \N(\cv - \muv, \Sigma)$, each expectation in Eq.~\eqref{eq:vertex} is $J_{[M]}(\cv - \muv, \Sigma)$.
+  Each application of Eq.~\eqref{eq:recursion} replaces $J_S$ with finitely many $J_{S'}$ with $|S'| < |S|$ in dimension at most $M$, where $C^{(k)}$ remains positive definite.
+  Hence, at most $M$ nested applications leave only $J_\emptyset$, i.e., $\Phi_K$ with $K \leq M$.
 \end{proof}
-
-\noindent
-Lemma~\ref{lem:vertex} does not use any property of $\Sigma$.
-The rest of the proof computes $G(\cv)$ for a finite $\cv$.
-
-\subsection{Moment generating function of the truncated Gaussian}
-
-\begin{lemma}
-  \label{lem:mgf}
-  Let $\cv \in \R^M$, $\av \coloneqq \cv - \muv$, and $\zv \coloneqq \cv - \fv \sim \N(\av, \Sigma)$.
-  Define $L(\tv) \coloneqq \E\bigl[\exp(\tv^\T \zv) \, \I[\zerov_M \preceq \zv]\bigr]$ for $\tv \in \R^M$.
-  Then, under Assumption~\ref{asm:pd},
-  \begin{equation}
-    \begin{gathered}
-      L(\tv) = \exp\Bigl(\tv^\T \av + \frac{1}{2} \tv^\T \Sigma \tv\Bigr) \, \Phi_M(\av + \Sigma \tv; \Sigma), \\
-      G(\cv) = \frac{\partial^M L}{\partial t_1 \cdots \partial t_M}(\zerov_M).
-    \end{gathered}
-    \label{eq:mgf}
-  \end{equation}
-\end{lemma}
-
-\begin{proof}
-  Completing the square gives $\exp(\tv^\T \zv) \, \N(\zv \mid \av, \Sigma) = \exp(\tv^\T \av + \frac{1}{2} \tv^\T \Sigma \tv) \, \N(\zv \mid \av + \Sigma \tv, \Sigma)$.
-  Therefore, $L(\tv) = \exp(\tv^\T \av + \frac{1}{2} \tv^\T \Sigma \tv) \, \Prob(\zerov_M \preceq \zv')$ with $\zv' \sim \N(\av + \Sigma \tv, \Sigma)$.
-  Since $\wv \coloneqq \av + \Sigma \tv - \zv' \sim \N(\zerov_M, \Sigma)$ and $\zerov_M \preceq \zv'$ is equivalent to $\wv \preceq \av + \Sigma \tv$, the probability is $\Phi_M(\av + \Sigma \tv; \Sigma)$.
-
-  For the second identity, $\prod_{m=1}^M \relu(z_m) = \I[\zerov_M \preceq \zv] \prod_{m=1}^M z_m$ gives $G(\cv) = \E[\I[\zerov_M \preceq \zv] \prod_{m=1}^M z_m]$.
-  For any $S \subseteq [M]$ and $\|\tv\|_\infty \leq 1$, the mixed partial derivative of the integrand of $L$ with respect to $\{t_m\}_{m \in S}$ is bounded in absolute value by $\exp(\|\zv\|_1) \prod_{m \in S} |z_m|$, which is integrable under $\N(\av, \Sigma)$.
-  The dominated convergence theorem thus allows differentiation under the expectation, and evaluating at $\tv = \zerov_M$ with $S = [M]$ completes the proof.
-\end{proof}
-
-\begin{lemma}
-  \label{lem:leibniz}
-  Define the differential operators $D_m \coloneqq \sum_{k=1}^M \Sigma_{mk} \partial_k$ and $D_R \coloneqq \prod_{m \in R} D_m$ for $R \subseteq [M]$ with $D_\emptyset$ being the identity.
-  Let $\kappa_S(\av) \coloneqq \E_{\xiv \sim \N(\av, \Sigma)}[\prod_{m \in S} \xi_m]$ for $S \subseteq [M]$ with $\kappa_\emptyset \coloneqq 1$.
-  Then $\kappa_S$ is a polynomial of $\av$ and the elements of $\Sigma$, and
-  \begin{equation}
-    G(\cv) = \sum_{S \subseteq [M]} \kappa_S(\av) \, \bigl(D_{S^\comp} \Phi_M\bigr)(\av; \Sigma),
-    \label{eq:leibniz}
-  \end{equation}
-  where $D_{S^\comp}$ acts on the first argument of $\Phi_M$.
-\end{lemma}
-
-\begin{proof}
-  Write $L(\tv) = E(\tv) F(\tv)$ with $E(\tv) \coloneqq \exp(\tv^\T \av + \frac{1}{2} \tv^\T \Sigma \tv)$ and $F(\tv) \coloneqq \Phi_M(\av + \Sigma \tv; \Sigma)$.
-  Both are infinitely differentiable; for $F$, this follows from $\Sigma \succ 0$.
-  Since each $t_m$ is differentiated exactly once, the product rule gives
-  \begin{equation*}
-    \frac{\partial^M L}{\partial t_1 \cdots \partial t_M} = \sum_{S \subseteq [M]} \Biggl(\prod_{m \in S} \frac{\partial}{\partial t_m}\Biggr) E \cdot \Biggl(\prod_{m \in S^\comp} \frac{\partial}{\partial t_m}\Biggr) F.
-  \end{equation*}
-  $E$ is the moment generating function of $\N(\av, \Sigma)$, so the first factor at $\tv = \zerov_M$ is $\kappa_S(\av)$.
-  It is a polynomial because every derivative of $E$ is a polynomial of $\tv$, $\av$, and $\Sigma$ times $E$, and $E(\zerov_M) = 1$.
-  By the chain rule, $\partial F / \partial t_m = \sum_{k=1}^M \Sigma_{km} (\partial_k \Phi_M)(\av + \Sigma \tv; \Sigma) = (D_m \Phi_M)(\av + \Sigma \tv; \Sigma)$ owing to the symmetry of $\Sigma$.
-  Since $D_m$ has constant coefficients, repeating this gives the second factor $(D_{S^\comp} \Phi_M)(\av; \Sigma)$ at $\tv = \zerov_M$.
-  Lemma~\ref{lem:mgf} completes the proof.
-\end{proof}
-
-\subsection{Derivatives of the multivariate Gaussian CDF}
-
-\begin{lemma}
-  \label{lem:closure}
-  Let $\psi_T$ be defined by Eq.~\eqref{eq:psi} and $B^{(T)} \coloneqq \Sigma_{T^\comp T} \Sigma_{TT}^{-1}$ with rows indexed by $T^\comp$ and columns by $T$.
-  Under Assumption~\ref{asm:pd}, for every $T \subseteq [M]$ and $k \in [M]$,
-  \begin{equation}
-    \partial_k \psi_T(\xv) =
-    \begin{cases}
-      \psi_{T \cup \{k\}}(\xv) & (k \in T^\comp), \\[2pt]
-      \begin{aligned}[t]
-        & -\bigl(\Sigma_{TT}^{-1} \xv_T\bigr)_k \, \psi_T(\xv) \\
-        & \; - \textstyle\sum_{j \in T^\comp} B^{(T)}_{jk} \, \psi_{T \cup \{j\}}(\xv)
-      \end{aligned} & (k \in T).
-    \end{cases}
-    \label{eq:closure}
-  \end{equation}
-  Consequently, for every $R \subseteq [M]$, there exist polynomials $\{p_{R, T}\}_{T \subseteq [M], |T| \leq |R|}$ of $\xv$ of degree at most $|R|$, whose coefficients are rational functions of the elements of $\Sigma$, such that
-  \begin{equation}
-    D_R \Phi_M(\xv; \Sigma) = \sum_{T \subseteq [M], \, |T| \leq |R|} p_{R, T}(\xv) \, \psi_T(\xv).
-    \label{eq:DR}
-  \end{equation}
-\end{lemma}
-
-\begin{proof}
-  Let $\wv \sim \N(\zerov_M, \Sigma)$.
-  The standard Gaussian conditioning identity \citep[Eq.~(4)]{watanabe2026gpsampler} gives $\wv_{T^\comp} \mid \wv_T = \xv_T \sim \N(B^{(T)} \xv_T, \Sigma_{T^\comp \mid T})$.
-  Hence, the second factor of Eq.~\eqref{eq:psi} is $\Prob(\wv_{T^\comp} \preceq \xv_{T^\comp} \mid \wv_T = \xv_T)$, and multiplying it by the marginal density $\N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT})$ yields the integral representation
-  \begin{equation}
-    \psi_T(\xv) = \int_{\wv_{T^\comp} \preceq \, \xv_{T^\comp}} \N\bigl((\xv_T, \wv_{T^\comp}) \mid \zerov_M, \Sigma\bigr) \, d\wv_{T^\comp},
-    \label{eq:psi-int}
-  \end{equation}
-  where $(\xv_T, \wv_{T^\comp})$ denotes the vector in $\R^M$ whose elements indexed by $T$ and $T^\comp$ are $\xv_T$ and $\wv_{T^\comp}$, respectively.
-
-  \emph{Case $k \in T^\comp$.}
-  In Eq.~\eqref{eq:psi-int}, $x_k$ appears only as the upper limit of the integral over $w_k$.
-  Since the integrand is continuous, the fundamental theorem of calculus replaces $w_k$ with $x_k$ and removes the integral over $w_k$, which is Eq.~\eqref{eq:psi-int} for $T \cup \{k\}$.
-
-  \emph{Case $k \in T$.}
-  We differentiate the product form in Eq.~\eqref{eq:psi}.
-  The density factor gives $\partial_k \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) = -(\Sigma_{TT}^{-1} \xv_T)_k \, \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT})$.
-  With $\vv \coloneqq \xv_{T^\comp} - B^{(T)} \xv_T$, the chain rule gives
-  \begin{multline*}
-    \partial_k \Phi_{M - |T|}(\vv; \Sigma_{T^\comp \mid T}) \\
-    = -\sum_{j \in T^\comp} B^{(T)}_{jk} \, \frac{\partial \Phi_{M - |T|}}{\partial v_j}(\vv; \Sigma_{T^\comp \mid T}).
-  \end{multline*}
-  On the other hand, for $j \in T^\comp$, differentiating the product form in Eq.~\eqref{eq:psi} with respect to $x_j$ gives $\partial_j \psi_T(\xv) = \N(\xv_T \mid \zerov_{|T|}, \Sigma_{TT}) \, (\partial \Phi_{M - |T|} / \partial v_j)(\vv; \Sigma_{T^\comp \mid T})$, and the first case gives $\partial_j \psi_T = \psi_{T \cup \{j\}}$.
-  Combining these three identities with the product rule yields the second case of Eq.~\eqref{eq:closure}.
-
-  \emph{Eq.~\eqref{eq:DR}.}
-  We use induction on $|R|$.
-  For $R = \emptyset$, $D_\emptyset \Phi_M = \psi_\emptyset$.
-  Suppose that Eq.~\eqref{eq:DR} holds for $R$, and let $m \notin R$.
-  By Eq.~\eqref{eq:closure}, applying $\partial_k$ to $p_{R, T} \psi_T$ gives $(\partial_k p_{R, T}) \psi_T$ plus $p_{R, T}$ times a combination of $\psi_T$ and $\{\psi_{T \cup \{j\}}\}_{j \in T^\comp}$, whose coefficients are polynomials of degree at most one with coefficients rational in the elements of $\Sigma$.
-  The degree and $|T|$ thus increase by at most one, and so does $|R|$.
-  Since $D_m$ is a linear combination of $\{\partial_k\}_{k=1}^M$ with coefficients $\Sigma_{mk}$, Eq.~\eqref{eq:DR} holds for $R \cup \{m\}$.
-\end{proof}
-
-\subsection{Proof of Theorem~\ref{thm:main}}
-
-\begin{proof}
-  Substituting Eq.~\eqref{eq:DR} with $R = S^\comp$ and $\xv = \av = \cv - \muv$ into Eq.~\eqref{eq:leibniz} gives, for every finite $\cv$,
-  \begin{equation}
-    \begin{split}
-      G(\cv) = {} & \sum_{S \subseteq [M]} \kappa_S(\cv - \muv) \\
-      & \times \sum_{\substack{T \subseteq [M] \\ |T| \leq |S^\comp|}} p_{S^\comp, T}(\cv - \muv) \, \psi_T(\cv - \muv).
-    \end{split}
-    \label{eq:G-closed}
-  \end{equation}
-  Substituting Eq.~\eqref{eq:G-closed} into Eq.~\eqref{eq:vertex} yields Eq.~\eqref{eq:main}.
-  The sum has at most $H \cdot 2^M \cdot 2^M \cdot 2^M$ terms.
-  Each $\kappa_S$ and $p_{S^\comp, T}$ is a polynomial whose coefficients are rational in the elements of $\Sigma$.
-  Each $\psi_T$ is the product of a Gaussian density, which requires arithmetic operations, a square root, and an exponential, and $\Phi_{M - |T|}$ with $M - |T| \leq M$.
-  Therefore, $\aEHVI(\xv)$ is in closed form of order $M$ in the sense of Definition~\ref{def:closed-form}.
-  No step depends on the value of $M$.
-\end{proof}
-
-\section{Converse: EHVI is as hard as the \texorpdfstring{$M$}{M}-variate Gaussian CDF}
-
-\begin{proposition}
-  \label{prop:converse}
-  Suppose that $\PF = \emptyset$.
-  Then $\aEHVI(\xv) = G(\rv)$, and under Assumption~\ref{asm:pd},
-  \begin{equation}
-    \frac{\partial^M G}{\partial r_1 \cdots \partial r_M}(\rv) = \Phi_M(\rv - \muv; \Sigma).
-    \label{eq:converse}
-  \end{equation}
-\end{proposition}
-
-\begin{proof}
-  If $\PF = \emptyset$, the non-dominated space is $\Y$ itself, so $H = 1$, $\bup_1 = \rv$, and all elements of $\blow_1$ are $-\infty$.
-  Eq.~\eqref{eq:vertex} then reduces to $\aEHVI(\xv) = G(\rv)$.
-  Since $\prod_{m=1}^M \relu(r_m - f_m) = \int_{\yv \preceq \rv} \I[\fv \preceq \yv] \, d\yv$, Fubini's theorem for non-negative integrands gives
-  \begin{equation*}
-    G(\rv) = \int_{\yv \preceq \rv} \Prob(\fv \preceq \yv) \, d\yv = \int_{\yv \preceq \rv} \Phi_M(\yv - \muv; \Sigma) \, d\yv.
-  \end{equation*}
-  The integrand is continuous, so the fundamental theorem of calculus applied to each coordinate yields Eq.~\eqref{eq:converse}.
-\end{proof}
-
-\begin{corollary}
-  \label{cor:converse}
-  Let $\mathfrak{F}$ be any class of functions that is closed under partial differentiation.
-  If $\aEHVI$, as a function of $(\muv, \Sigma, \rv)$, belongs to $\mathfrak{F}$ for all $Y_N$, then so does $\Phi_M$.
-\end{corollary}
-
-\noindent
-Theorem~\ref{thm:main} and Corollary~\ref{cor:converse} together state that EHVI under a correlated Gaussian posterior is analytically tractable exactly to the extent that $\Phi_M$ is.
-In particular, EHVI is not expressible with the univariate $\Phi$ alone unless $\Phi_M$ is.
-
-\section{Examples}
-
-\begin{example}[Independent objectives]
-  Let $\Sigma = \mathrm{diag}[\sigma_1^2, \dots, \sigma_M^2]$ as assumed by \citet{watanabe2026gpsampler}.
-  The expectation of the product over $m$ in the proof of Lemma~\ref{lem:vertex} factorizes before the expansion.
-  With $\E[\relu(c - f_m)] = \sigma_m \, \eta((c - \mu_m) / \sigma_m)$ where $\eta(z) \coloneqq \phi(z) + z \Phi(z)$ and $\eta(-\infty) \coloneqq 0$, we obtain
-  \begin{multline*}
-    \aEHVI(\xv) = \sum_{h=1}^H \prod_{m=1}^M \sigma_m \Biggl(\eta\biggl(\frac{(\bup_h)_m - \mu_m}{\sigma_m}\biggr) \\
-    - \eta\biggl(\frac{(\blow_h)_m - \mu_m}{\sigma_m}\biggr)\Biggr).
-  \end{multline*}
-  This is the known closed form with the univariate $\Phi$ only, where $\eta$ is the function that appears in $\mathtt{LogEI}$ \citep[Eq.~(15)]{watanabe2026gpsampler}.
-  \citet{deng2025ehvi} further rewrite this case as a single hypervolume improvement.
-\end{example}
-
-\begin{example}[$M = 2$]
-  Let $\av = \cv - \muv$.
-  Lemma~\ref{lem:leibniz} gives $G(\cv) = (a_1 a_2 + \Sigma_{12}) \Phi_2 + a_1 D_2 \Phi_2 + a_2 D_1 \Phi_2 + D_1 D_2 \Phi_2$ evaluated at $\av$.
-  Lemma~\ref{lem:closure} gives $D_1 \Phi_2 = \Sigma_{11} \psi_{\{1\}} + \Sigma_{12} \psi_{\{2\}}$, $D_2 \Phi_2 = \Sigma_{12} \psi_{\{1\}} + \Sigma_{22} \psi_{\{2\}}$, and $D_1 D_2 \Phi_2 = -\Sigma_{12} a_1 \psi_{\{1\}} - \Sigma_{12} a_2 \psi_{\{2\}} + |\Sigma| \psi_{\{1, 2\}}$.
-  Therefore,
-  \begin{equation}
-    \begin{split}
-      G(\cv) = {} & (a_1 a_2 + \Sigma_{12}) \, \Phi_2(\av; \Sigma) + a_2 \Sigma_{11} \, \psi_{\{1\}}(\av) \\
-      & + a_1 \Sigma_{22} \, \psi_{\{2\}}(\av) + |\Sigma| \, \N(\av \mid \zerov_2, \Sigma),
-    \end{split}
-    \label{eq:m2}
-  \end{equation}
-  where
-  \begin{equation*}
-    \psi_{\{1\}}(\av) = \frac{1}{\sqrt{\Sigma_{11}}} \phi\biggl(\frac{a_1}{\sqrt{\Sigma_{11}}}\biggr) \Phi\Biggl(\frac{a_2 - \Sigma_{12} a_1 / \Sigma_{11}}{\sqrt{\Sigma_{22} - \Sigma_{12}^2 / \Sigma_{11}}}\Biggr)
-  \end{equation*}
-  and $\psi_{\{2\}}$ is obtained by swapping the indices.
-  For $\Sigma_{12} = 0$, Eq.~\eqref{eq:m2} factorizes into the product of $\sigma_m \eta(a_m / \sigma_m)$ over $m \in \{1, 2\}$ with $\sigma_m \coloneqq \sqrt{\Sigma_{mm}}$.
-\end{example}
-
-\section{Remarks}
-
-\begin{remark}[Relation to prior work]
-  Lemma~\ref{lem:mgf} is the moment generating function of the truncated multivariate Gaussian distribution by \citet{tallis1961mgf}.
-  \citet{kan2017moments} provide recurrence relations that compute the product moments of truncated multivariate Gaussian distributions, of which $G(\cv)$ is an instance, without symbolic differentiation.
-  We do not claim novelty for these ingredients.
-  We have not surveyed the literature on EHVI under correlated objectives, so we do not claim that Theorem~\ref{thm:main} is new either.
-\end{remark}
-
-\begin{remark}[Computational cost]
-  Theorem~\ref{thm:main} is a statement about the existence of a closed form, not about efficiency.
-  The number of hyperrectangles $H$ grows as $O(|\PF|^{\lfloor \frac{M+1}{2} \rfloor})$ \citep{lacour2017box}, each hyperrectangle has up to $2^M$ finite vertices, and each $G(\cv)$ has up to $4^M$ terms.
-  Moreover, $\Phi_K$ for $K \geq 2$ is itself evaluated by numerical integration in practice.
-  The single-hypervolume-improvement formulation by \citet{deng2025ehvi} relies on a coordinate-wise change of variables and does not carry over to a non-diagonal $\Sigma$.
-\end{remark}
-
-\begin{remark}[Degenerate posteriors]
-  Assumption~\ref{asm:pd} is used for the smoothness of $\Phi_M$ in Lemma~\ref{lem:leibniz} and for the conditional distributions in Lemma~\ref{lem:closure}.
-  A singular $\Sigma$, e.g., perfectly correlated objectives, is outside the scope of this note.
-\end{remark}
-
-\begin{remark}[Numerical verification]
-  We numerically verified the following.
-  (i) The expansion in the proof of Lemma~\ref{lem:vertex} for $M = 3$ on $2000$ random $\fv$: the maximum absolute error was $7 \times 10^{-14}$.
-  (ii) Eq.~\eqref{eq:m2} against numerical quadrature: the absolute difference was below $10^{-15}$.
-  (iii) Eq.~\eqref{eq:vertex} with Eq.~\eqref{eq:m2} for $M = 2$ with correlation $-0.67$ against Monte Carlo with $4 \times 10^6$ samples: $0.029027$ versus $0.028942 \pm 0.000058$.
-  (iv) Eq.~\eqref{eq:mgf} for $M = 3$ by finite differences against Monte Carlo with $8 \times 10^6$ samples: $0.12227$ versus $0.12250 \pm 0.00022$.
-  These checks were run in the maximization convention, which is equivalent up to the sign flip $\fv \mapsto -\fv$.
-  The explicit expansion of Eq.~\eqref{eq:G-closed} for $M \geq 3$ was not numerically tested and rests on the proof alone.
-\end{remark}
 
 \section*{Impact Statement}
 
