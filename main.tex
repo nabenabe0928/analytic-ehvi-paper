@@ -8,6 +8,8 @@
 \usepackage{icml2027}
 
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{pifont}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
@@ -32,6 +34,9 @@
 \newcommand{\aqCEHVI}{\alpha^{q\mathtt{CEHVI}}}
 \newcommand{\gv}{\bm{g}}
 \newcommand{\dv}{\bm{d}}
+\newcommand{\cmark}{\textcolor{green!60!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red}{\ding{55}}}
+\newcommand{\pmark}{\textcolor{blue}{$\triangle$}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -61,10 +66,9 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-  % emmerich2005single
-  The acquisition function (AF) is a critical component in Bayesian optimization (BO) for sample efficiency.
-  Expected hypervolume improvement (EHVI) has long been the de facto AF in the multi-objective (MO) regime where competing objectives need to be optimize jointly.
-  Since the first 
+  Expected hypervolume improvement (EHVI) is the de facto acquisition function (AF), a critical component in Bayesian optimization (BO), for multi-objective optimization (MO).
+  Since the first invention by \citet{emmerich2005single}, a body of work tackled its closed form derivation for a better computational complexity.
+  Despite the substantial efforts, 
   Multi-objective Baysian optimization (MOBO) is a sample-efficient approach for optimizing competing objectives simultaneously.
   The Expected Hypervolume Improvement (EHVI) is a commonly used acquisition func-
 tion for MOBO and shows a good performance. However, the
@@ -78,9 +82,15 @@ objective functions grows.
 \section{Introduction}
 
 \section{Background \& Related Work}
+\input{tables/2026-12-24-method-comparison}
+
 \paragraph{A.}
 
 \paragraph{B.}
+For correlated objectives, \citet{shah2016pareto} approximate EHVI by moment matching and \citet{rahat2022efficient} by Gauss--Hermite quadrature.
+The other results assume independent objectives, including the exact batch EHVI of \citet{deng2025expected}.
+As for gradients, \citet{shah2016pareto} suggest the chain rule without explicit formulas, \citet{yang2019multi} derive them for two objectives, and \citet{deng2025expected} for two or three objectives.
+Correlated objectives have also been studied for the probability of improvement, a different AF from EHVI: \citet{yang2023new} compute it for two correlated objectives using the bivariate Gaussian CDF.
 
 \section{Setting}
 
