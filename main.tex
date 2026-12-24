@@ -91,7 +91,17 @@ Additionally, we further show that such closed forms can be derived even for con
 \section{Background \& Related Work}
 \input{tables/method-comparison}
 
-\paragraph{A.}
+\subsection{Problem Setup}
+
+All $M$ objectives are minimized, and $\preceq$ denotes the element-wise inequality.
+Let $Y \subset \R^M$ be the finite set of the observed objective vectors and $\rv \in \R^M$ a reference point.
+The posterior of the objective vector at a candidate $\xv$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
+EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[V(Y \cup \{\fv\}) - V(Y)]$, where $V(Y)$ is the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
+The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$, up to a null set, into $H < \infty$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$.
+The $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
+
+We write $\relu(\cdot) \coloneqq \max(0, \cdot)$, $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
+With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
 
 \paragraph{B.}
 % ===== Origin and exact computation under independence =====
@@ -126,18 +136,6 @@ The effect of modeling the dependence between the objective and the constraints 
 
 % ===== Technical tools =====
 The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
-
-\section{Setting}
-
-All $M$ objectives are minimized, and $\preceq$ denotes the element-wise inequality.
-Let $Y \subset \R^M$ be the finite set of the observed objective vectors and $\rv \in \R^M$ a reference point.
-The posterior of the objective vector at a candidate $\xv$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite but not necessarily diagonal, unlike in \citet{watanabe2026gpsampler}.
-EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[V(Y \cup \{\fv\}) - V(Y)]$, where $V(Y)$ is the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
-The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$, up to a null set, into $H < \infty$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$.
-The $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
-
-We write $\relu(\cdot) \coloneqq \max(0, \cdot)$, $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
-With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
 
 \section{Main Result}
 
