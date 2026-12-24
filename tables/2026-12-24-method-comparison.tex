@@ -1,0 +1,25 @@
+\begin{table*}[t]
+  \caption{
+    Comparison of methods for expected hypervolume improvement (EHVI).
+    \pmark~denotes partial support.
+    For this work, constraint handling is exact even if objectives and constraints are correlated, and gradients are with respect to the posterior mean and full covariance for any number of objectives.
+  }
+  \label{tab:method-comparison}
+  \begin{center}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
+      \toprule
+      Method & Correlated Objectives & Exact $q$-Batch & Constraints & Gradients \\
+      \midrule
+      \begin{tabular}[c]{@{}l@{}}\citet{emmerich2011hypervolume,zhao2018fast}; \\ \citet{yang2019efficient}\end{tabular} & \xmark & \xmark & \xmark & \xmark \\
+      \citet{shah2016pareto} & \pmark & \xmark & \xmark & \pmark \\
+      \citet{yang2019multi} & \xmark & \xmark & \xmark & \pmark \\
+      \citet{rahat2022efficient} & \pmark & \xmark & \xmark & \xmark \\
+      \citet{deng2025expected} & \xmark & \pmark & \xmark & \pmark \\
+      \midrule
+      \textbf{This work} & \cmark & \cmark & \cmark & \cmark \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+\end{table*}

@@ -87,10 +87,38 @@ objective functions grows.
 \paragraph{A.}
 
 \paragraph{B.}
-For correlated objectives, \citet{shah2016pareto} approximate EHVI by moment matching and \citet{rahat2022efficient} by Gauss--Hermite quadrature.
-The other results assume independent objectives, including the exact batch EHVI of \citet{deng2025expected}.
-As for gradients, \citet{shah2016pareto} suggest the chain rule without explicit formulas, \citet{yang2019multi} derive them for two objectives, and \citet{deng2025expected} for two or three objectives.
-Correlated objectives have also been studied for the probability of improvement, a different AF from EHVI: \citet{yang2023new} compute it for two correlated objectives using the bivariate Gaussian CDF.
+% ===== Origin and exact computation under independence =====
+EHVI was introduced by \citet{emmerich2005single} as an extension of expected improvement to multiple objectives. % TODO: verify (thesis not read)
+It was also used in surrogate-assisted evolutionary optimization \citep{emmerich2006single}. % TODO: verify (paper not read)
+Under independent objectives, \citet{emmerich2011hypervolume} derive an exact computation by partitioning the objective space into cells and show monotonicity properties of EHVI.
+Subsequent work reduces the cost of this computation with box decompositions \citep{zhao2018fast,yang2019efficient}, reaching $O(n \log n)$ time for two and three objectives, where $n$ is the number of non-dominated points \citep{yang2019efficient}.
+\citet{deng2025expected} show that EHVI equals a particular hypervolume improvement, so that hypervolume algorithms apply to EHVI.
+Our box decomposition follows \citet{lacour2017box}. % TODO: verify (paper not read)
+
+% ===== Correlated objectives =====
+Under correlated objectives, the integral in EHVI no longer factorizes into one-dimensional integrals.
+\citet{shah2016pareto} call it intractable and approximate it by moment matching.
+\citet{rahat2022efficient} state that no closed-form expression exists for dependent predictive densities and use Gauss--Hermite quadrature, with Monte Carlo estimates as the reference.
+\citet{yang2023new} also state that no explicit formula computes EHVI or batch EHVI exactly under correlation, and they instead derive the probability of improvement for two correlated objectives using the bivariate Gaussian CDF.
+Multi-output Gaussian processes provide such correlated posteriors \citep{watanabe2025derivation}. % TODO: verify (paper not read)
+
+% ===== Batch extension =====
+For batch evaluation, \citet{daulton2020differentiable} estimate batch EHVI by (quasi-)Monte Carlo integration and differentiate the estimator. % TODO: verify gradient part
+\citet{deng2025expected} give the first analytic expression of batch EHVI for independent objectives, which requires $q$-variate Gaussian CDFs.
+This expression builds on the batch expected improvement, which is expressed by multivariate Gaussian CDFs \citep{chevalier2013fast}. % TODO: verify (paper not read)
+
+% ===== Gradients =====
+As for gradients, \citet{shah2016pareto} mention the chain rule through the posterior moments without explicit formulas.
+\citet{yang2019multi} derive the exact gradient of EHVI for two independent objectives and use it for gradient ascent and as a stopping criterion.
+\citet{deng2025expected} reduce the derivatives of EHVI and batch EHVI with respect to the posterior mean and covariance to those of hypervolume and batch expected improvement for two or three independent objectives.
+
+% ===== Constraints =====
+Constrained Bayesian optimization commonly weights an acquisition function by the probability of feasibility under independent constraint models \citep{gardner2014bayesian,gelbart2014bayesian}. % TODO: verify (papers not read)
+\citet{daulton2020differentiable} also handle constraints in their Monte Carlo estimator of batch EHVI. % TODO: verify (paper not read)
+The effect of modeling the dependence between the objective and the constraints has been studied in constrained Bayesian optimization \citep{zhang2023dependence}. % TODO: verify (paper not read)
+
+% ===== Technical tools =====
+The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
 
 \section{Setting}
 
