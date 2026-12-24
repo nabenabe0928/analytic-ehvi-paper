@@ -93,9 +93,16 @@ Additionally, we further show that such closed forms can be derived even for con
 
 \subsection{Problem Setup}
 
-All $M$ objectives are minimized, and $\preceq$ denotes the element-wise inequality.
-Let $Y \subset \R^M$ be the finite set of the observed objective vectors and $\rv \in \R^M$ a reference point.
-The posterior of the objective vector at a candidate $\xv$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
+We consider black-box optimization over a search space $\mathcal{X} \subseteq \R^D$ with expensive, noisy point evaluations of the objectives and no access to gradients.
+Let $f \colon \mathcal{X} \to \R^M$ be the objective function to be minimized, and $\gv \colon \mathcal{X} \to \R^L$ the outcome constraints that define the feasible region $\Omega \coloneqq \{\xv \in \mathcal{X} \mid \gv(\xv) \preceq \zerov_L\}$~\citep{gardner2014bayesian,gelbart2014bayesian}, where $L = 0$ if there is no constraint.
+Here, $\yv \preceq \yv'$ is the element-wise inequality, and $\yv \prec \yv'$ denotes Pareto dominance, i.e., $\yv \preceq \yv'$ and $\yv \neq \yv'$.
+For $M = 1$, we seek $\xv^\star \in \operatorname{argmin}_{\xv \in \Omega} f(\xv)$.
+For $M > 1$ conflicting objectives, no single $\xv \in \Omega$ generally minimizes every objective simultaneously, so we seek to approximate the Pareto set $\{\xv \in \Omega \mid \nexists \xv' \in \Omega \text{ s.t. } f(\xv') \prec f(\xv)\}$.
+
+Bayesian optimization iteratively fits a surrogate model to the history $\mathcal{D}_N \coloneqq \{(\xv_n, \yv_n, \bm{c}_n)\}_{n=1}^N$, where $\yv_n = f(\xv_n) + \bm{\epsilon}_y$ and $\bm{c}_n = \gv(\xv_n) + \bm{\epsilon}_c$ are noisy observations, and maximizes an acquisition function $\alpha(\xv \mid \mathcal{D}_N)$ to obtain the next candidate.
+For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \dots, \xv^{(Q)}]$ are suggested together using a $q$-batch acquisition function $\alpha(\xv^{(1:Q)} \mid \mathcal{D}_N) \colon \mathcal{X}^Q \to \R$.
+Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed with $\bm{c}_n \preceq \zerov_L$ and $\rv \in \R^M$ a reference point.
+The posterior of the objective vector at a candidate $\xv$ given $\mathcal{D}_N$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
 EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[V(Y \cup \{\fv\}) - V(Y)]$, where $V(Y)$ is the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
 The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$, up to a null set, into $H < \infty$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$.
 The $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
@@ -203,51 +210,51 @@ The proof relies on the fact that each operator multiplies the integrand of $\Ph
   With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:operator}.
 \end{proof}
 
-The same derivation covers the batch extension of EHVI for $q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_1, \dots, \fv_q\}) - V(Y)]$, where $\fv_i$ is the objective vector at $\xv_i$.
+The same derivation covers the batch extension of EHVI for $Q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[V(Y \cup \{\fv^{(1)}, \dots, \fv^{(Q)}\}) - V(Y)]$, where $\fv^{(i)}$ is the objective vector at $\xv^{(i)}$.
 
 \begin{corollary}
   \label{cor:qehvi}
-  If the joint posterior of $\fv_1, \dots, \fv_q$ is a non-degenerate $qM$-dimensional Gaussian,
+  If the joint posterior of $\fv^{(1)}, \dots, \fv^{(Q)}$ is a non-degenerate $QM$-dimensional Gaussian,
   \begin{equation}
     \begin{split}
-      & \aqEHVI(\xv_1, \dots, \xv_q) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \sum_{\emptyset \neq Q \subseteq \{1, \dots, q\}} \\
-      & \quad (-1)^{|Q| + 1} \sum_{i_1, \dots, i_M \in Q} \Biggl[\prod_{m=1}^M \bigl(v_m + \Sigma_m^\top \nabla_{\vv}\bigr)\Biggr] \Phi(\vv; \Sigma),
+      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv} s_h(\bv) \sum_{\emptyset \neq S \subseteq \{1, \dots, Q\}} \\
+      & \quad (-1)^{|S| + 1} \sum_{i_1, \dots, i_M \in S} \Biggl[\prod_{m=1}^M \bigl(v_m + \Sigma_m^\top \nabla_{\vv}\bigr)\Biggr] \Phi(\vv; \Sigma),
     \end{split}
     \label{eq:qehvi}
   \end{equation}
-  where $\bv$ is the same as in Theorem~\ref{thm:main}, and $\vv$ and $\Sigma$ are here the mean and covariance matrix of $\zv$ that consists of $z_m \coloneqq b_m - f_{i_m,m}$ for $m \leq M$, followed by $f_{i_m,m} - f_{i,m}$ for all $m$ and $i \in Q \setminus \{i_m\}$.
+  where $\bv$ is the same as in Theorem~\ref{thm:main}, and $\vv$ and $\Sigma$ are here the mean and covariance matrix of $\zv$ that consists of $z_m \coloneqq b_m - f^{(i_m)}_m$ for $m \leq M$, followed by $f^{(i_m)}_m - f^{(i)}_m$ for all $m$ and $i \in S \setminus \{i_m\}$.
 \end{corollary}
 
 \begin{proof}
-  By the inclusion-exclusion principle, the hypervolume improvement is the sum over $Q$ of $(-1)^{|Q| + 1}$ times the volume of the part of the non-dominated space that every $\fv_i$ with $i \in Q$ dominates.
-  This part is the one that $\max_{i \in Q} \fv_i$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in Q} f_{i,m})]$.
-  We split each expectation by the maximizer $i_m \in Q$ of $f_{i,m}$ for each $m$.
+  By the inclusion-exclusion principle, the hypervolume improvement is the sum over $S$ of $(-1)^{|S| + 1}$ times the volume of the part of the non-dominated space that every $\fv^{(i)}$ with $i \in S$ dominates.
+  This part is the one that $\max_{i \in S} \fv^{(i)}$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in S} f^{(i)}_m)]$.
+  We split each expectation by the maximizer $i_m \in S$ of $f^{(i)}_m$ for each $m$.
   Then, each case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
-  As $\zv$ is an invertible affine transformation of $\{\fv_i\}_{i \in Q}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:operator} completes the proof.
+  As $\zv$ is an invertible affine transformation of $\{\fv^{(i)}\}_{i \in S}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:operator} completes the proof.
 \end{proof}
 
 \subsection{Inequality Constraints}
 
-Consider $K$ constraints $c_k(\xv) \leq 0$ ($k = 1, \dots, K$)~\citep{gardner2014bayesian,gelbart2014bayesian}, and let $Y$ consist of the objective vectors of the feasible observations only.
+We now handle the $L$ outcome constraints.
 If $Y$ is empty, the box decomposition is the single hyperrectangle with $\blowm = -\infty$ and $\bupm = r_m$.
-The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\xv_1, \dots, \xv_q) \coloneqq \E[V(Y \cup \{\fv_i \mid c_{i,k} \leq 0 \text{ for all } k\}) - V(Y)]$, where $c_{i,k}$ is the value of the $k$-th constraint at $\xv_i$.
+The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\xv^{(1:Q)}) \coloneqq \E[V(Y \cup \{\fv^{(i)} \mid \gv^{(i)} \preceq \zerov_L\}) - V(Y)]$, where $\gv^{(i)}$ consists of the constraint values $g^{(i)}_l$ ($l = 1, \dots, L$) at $\xv^{(i)}$.
 
 \begin{corollary}
   \label{cor:qcehvi}
-  If the joint posterior of $\{\fv_i, c_{i,1}, \dots, c_{i,K}\}_{i=1}^q$ is a non-degenerate $q(M+K)$-dimensional Gaussian, $\aqCEHVI$ is given by the right-hand side of Eq.~\eqref{eq:qehvi}, where $\zv$ additionally has the elements $-c_{i,k}$ for all $i \in Q$ and $k = 1, \dots, K$.
+  If the joint posterior of $\{\fv^{(i)}, \gv^{(i)}\}_{i=1}^Q$ is a non-degenerate $Q(M+L)$-dimensional Gaussian, $\aqCEHVI$ is given by the right-hand side of Eq.~\eqref{eq:qehvi}, where $\zv$ additionally has the elements $-g^{(i)}_l$ for all $i \in S$ and $l = 1, \dots, L$.
 \end{corollary}
 
 \begin{proof}
-  The inclusion-exclusion principle in the proof of Corollary~\ref{cor:qehvi} holds with each term for $Q$ multiplied by $\prod_{i \in Q} \prod_{k=1}^K \I[-c_{i,k} \geq 0]$.
+  The inclusion-exclusion principle in the proof of Corollary~\ref{cor:qehvi} holds with each term for $S$ multiplied by $\prod_{i \in S} \prod_{l=1}^L \I[-g^{(i)}_l \geq 0]$.
   Each case therefore contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$ with the extended $\zv$, whose additional elements enter the indicator but not the product.
   Lemma~\ref{lem:operator} applies to this expectation.
 \end{proof}
 
-The objectives and the constraints may be correlated, and $K = 0$ recovers Corollary~\ref{cor:qehvi}.
+The objectives and the constraints may be correlated, and $L = 0$ recovers Corollary~\ref{cor:qehvi}.
 
 \section{Gradients}
 
-For $\zv \sim \N(\vv, \Sigma)$ with $D$ elements and $P \subseteq \{1, \dots, D\}$, let $F_P(\vv, \Sigma) \coloneqq \E[\I[\zerov \preceq \zv] \prod_{m \in P} z_m]$.
+For $\zv \sim \N(\vv, \Sigma)$ with $J$ elements and $P \subseteq \{1, \dots, J\}$, let $F_P(\vv, \Sigma) \coloneqq \E[\I[\zerov \preceq \zv] \prod_{m \in P} z_m]$.
 Every term in Theorem~\ref{thm:main} and Corollaries~\ref{cor:qehvi} and \ref{cor:qcehvi} is $F_P$ with $P = \{1, \dots, M\}$.
 
 \begin{proposition}
@@ -289,16 +296,16 @@ Finally, if $k \notin P$,
   \label{eq:diag}
 \end{equation}
 
-Let $\gv \in \R^{q(M+K)}$ stack the objective and constraint values of the $q$ candidates, and let $\gv \sim \N(\muv_{\gv}, \Sigma_{\gv})$.
-In each term, $\zv = \dv - A \gv$ holds for a constant vector $\dv$ and a constant matrix $A$, so $\vv = \dv - A \muv_{\gv}$ and $\Sigma = A \Sigma_{\gv} A^\top$.
+Let $\bm{u} \in \R^{Q(M+L)}$ stack the objective and constraint values of the $Q$ candidates, and let $\bm{u} \sim \N(\muv_{\bm{u}}, \Sigma_{\bm{u}})$.
+In each term, $\zv = \dv - A \bm{u}$ holds for a constant vector $\dv$ and a constant matrix $A$, so $\vv = \dv - A \muv_{\bm{u}}$ and $\Sigma = A \Sigma_{\bm{u}} A^\top$.
 Therefore,
 \begin{equation}
   \begin{split}
-    \nabla_{\muv_{\gv}} F_P & = -A^\top \nabla_{\vv} F_P, \\
-    \nabla_{\Sigma_{\gv}} F_P & = \frac{1}{2} A^\top (\nabla^2_{\vv} F_P) A.
+    \nabla_{\muv_{\bm{u}}} F_P & = -A^\top \nabla_{\vv} F_P, \\
+    \nabla_{\Sigma_{\bm{u}}} F_P & = \frac{1}{2} A^\top (\nabla^2_{\vv} F_P) A.
   \end{split}
 \end{equation}
-Summing these with the signs in Eq.~\eqref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\gv}$ and $\Sigma_{\gv}$ gives the gradient with respect to the candidates.
+Summing these with the signs in Eq.~\eqref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
 
 \section*{Software and Data}
 blahbla
