@@ -38,12 +38,12 @@
 \newtheorem{corollary}{Corollary}
 \newtheorem{proposition}{Proposition}
 
-\icmltitlerunning{Closed-Form EHVI under Correlated Gaussian Posteriors}
+\icmltitlerunning{A Unified Closed Form for Expected Hypervolume Improvement Family under Correlated Gaussian Posteriors}
 
 \begin{document}
 
 \twocolumn[
-\icmltitle{Closed-Form Expected Hypervolume Improvement\texorpdfstring{\\}{ }under Correlated Gaussian Posteriors}
+\icmltitle{A Unified Closed Form for Expected Hypervolume Improvement Family\texorpdfstring{\\}{ }under Correlated Gaussian Posteriors}
 
 % Authors are hidden in the blind submission; fill them in for [accepted] or [preprint].
 \begin{icmlauthorlist}
@@ -61,10 +61,26 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
+  % emmerich2005single
+  The acquisition function (AF) is a critical component in Bayesian optimization (BO) for sample efficiency.
+  Expected hypervolume improvement (EHVI) has long been the de facto AF in the multi-objective (MO) regime where competing objectives need to be optimize jointly.
+  Since the first 
+  Multi-objective Baysian optimization (MOBO) is a sample-efficient approach for optimizing competing objectives simultaneously.
+  The Expected Hypervolume Improvement (EHVI) is a commonly used acquisition func-
+tion for MOBO and shows a good performance. However, the
+computation of EHVI becomes challenging as the number of
+objective functions grows. 
   We derive a closed-form expression of the expected hypervolume improvement (EHVI) under an arbitrary non-degenerate Gaussian posterior over $M$ objectives, including correlated ones, in terms of Gaussian probability density functions (PDFs) and cumulative distribution functions (CDFs).
   The same derivation yields closed-form expressions for the batch extension of EHVI with and without inequality constraints.
   We further show that their gradients with respect to the posterior mean and covariance are expressed by the same functions.
 \end{abstract}
+
+\section{Introduction}
+
+\section{Background \& Related Work}
+\paragraph{A.}
+
+\paragraph{B.}
 
 \section{Setting}
 
