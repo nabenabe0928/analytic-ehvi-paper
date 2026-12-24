@@ -75,18 +75,16 @@
 
 \section{Introduction}
 
-Constrained multi-objective optimization (CMO) is pervasive in engineering design configurations.
-It arises whenever a configuration must satisfy various physical, performance, and manufacturing constraints while balancing competing objectives like safety versus efficiency and cost versus performance.
-Examples include structural design~\citep{coello2005multiobjective,ray2002swarm}, mechanical design~\citep{farhang2002entropy,deb2006innovization}, automotive and marine engineering~\citep{jain2013evolutionary,parsons2004formulation}, and civil infrastructure planning~\citep{ray2001multiobjective}.
-Since evaluating these configurations often requires costly simulations or physical tests, candidate configurations are typically evaluated in parallel as a batch.
-This motivates the need for an efficient batch suggestion strategy that quickly identifies feasible Pareto-optimal configurations.
+Real-world engineering often requires balancing multiple competing objectives such as safety versus efficiency and cost versus performance, e.g., structural design~\citep{coello2005multiobjective,ray2002swarm}, mechanical design~\citep{farhang2002entropy,deb2006innovization}, automotive and marine engineering~\citep{parsons2004formulation}, and civil infrastructure planning~\citep{ray2001multiobjective}.
+These applications mostly involve costly simulations or physical tests, necessitating a sample-efficient multi-objective optimization (MO) algorithm.
 
-% While CMO has historically been led by the evolutionary algorithm community~\citep{coello2002theoretical,liang2022survey,rahimi2023review}, recent studies claim that Bayesian optimization (BO) is more sample-efficient than evolutionary algorithms~\citep{shahriari2015taking,daulton2022multi,renganathan2023qpots}, driving the emerging adoption of BO in CMO~\citep{hernandez2015predictive,daulton2020differentiable,ament2023unexpected}.
-% BO generally quantifies the promise of each configuration choice using an acquisition function (AF).
-% Some of the most widely adopted AFs belong to the expected improvement family~\citep{ament2023unexpected}, such as constrained expected hypervolume improvement (CEHVI) for CMO, which computes the product of the probability of feasibility (PoF) and the expected hypervolume improvement (EHVI)~\citep{daulton2020differentiable}.
-% CEHVI can be extended to the batch suggestion scenario, where a batch of configurations, called a \emph{$q$-batch}, is run in parallel.
-% The resulting AF is referred to as \emph{$q$CEHVI}.
-% Despite its sample efficiency, the PoF term in $q$CEHVI is estimated using a combination of Monte Carlo (MC) over fantasy samples~\citep{wilson2017reparameterization,balandat2020botorch} and soft operators for differentiability~\citep{daulton2020differentiable}, thereby introducing bias and a tunable parameter.
+MO research has a relatively long history, originating from evolutionary computation~\citep{schaffer1985multiple,deb2002fast,zhang2007moea} and later expanding into Bayesian optimization (BO).
+Expected hypervolume improvement~\citep{emmerich2006single} is one of the oldest BO methods for MO along with ParEGO~\citep{knowles2006parego}, while being used most widely in practice now as found in Optuna GPSampler~\citep{watanabe2026gpsampler} and Ax/BoTorch~\citep{balandat2020botorch,olson2025ax}.
+A significant body of work has been conducted for EHVI since its proposal.
+One of the primary motivation 
+
+Owing to the widespread adoption, 
+
 
 \section{Background \& Related Work}
 \input{tables/method-comparison}
