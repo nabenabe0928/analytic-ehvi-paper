@@ -66,11 +66,11 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-  Expected hypervolume improvement (EHVI) is the de facto acquisition function (AF), a critical component in Bayesian optimization (BO), for multi-objective optimization (MO).
-  Since the first invention by \citet{emmerich2005single}, a body of work tackled its closed form derivation for a better computational complexity.
-  Despite the substantial efforts, a closed form expression under correlated Gaussian posterior among objectives has not been found so far.
+  Expected hypervolume improvement (EHVI) is the de facto acquisition function, a critical component in Bayesian optimization, for multi-objective optimization.
+  Since its introduction, a body of work has sought to its closed-form derivation for a better computational complexity.
+  Despite the substantial efforts, a closed form expression under a correlated Gaussian posterior across objectives has not been found so far.
   In this paper, we derive a closed-form expression of EHVI under such correlation in terms of Gaussian probability density functions and cumulative distribution functions.
-  We further show that our expression generalizes to $q$-batch constrained EHVI and provide their gradients with respect to the posterior mean and covariance along with their corresponding computational complexities.
+  Furthermore, we show that our formulation generalizes to $q$-batch and constrained EHVI, and we derive their gradients with respect to the posterior mean and covariance along with the corresponding computational complexities.
 \end{abstract}
 
 \section{Introduction}
