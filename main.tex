@@ -10,6 +10,9 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
 \usepackage{booktabs}
 \usepackage{pifont}
+\usepackage[capitalize]{cleveref} % \Cref
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
@@ -165,7 +168,7 @@ For a vertex $\bv$ of the $h$-th hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\
   where $\bv$ runs over the finite vertices of the $h$-th hyperrectangle and $\Sigma_m$ is the $m$-th column of $\Sigma$.
 \end{theorem}
 
-The derivatives in Eq.~\eqref{eq:main} are explicit because
+The derivatives in \Cref{eq:main} are explicit because
 \begin{equation}
   \frac{\partial \Phi(\vv; \Sigma)}{\partial v_i} = \phi(v_i; \Sigma_{ii}) \, \Phi(\vv_{-i \mid i}; \Sigma_{-i \mid i}),
   \label{eq:dcdf}
@@ -199,7 +202,7 @@ The proof relies on the fact that each operator multiplies the integrand of $\Ph
   Applying this for $m = 1, \dots, M$ and integrating over $\zerov \preceq \zv$ yield the lemma because $\int_{\zerov \preceq \zv} \phi(\zv - \vv; \Sigma) \, d\zv = \Phi(\vv; \Sigma)$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of \Cref{thm:main}]
   $\HVI(\{\fv\})$ is the volume of the part of the non-dominated space that $\fv$ dominates.
   Summing the volume of this part in each hyperrectangle yields
   \begin{equation}
@@ -211,7 +214,7 @@ The proof relies on the fact that each operator multiplies the integrand of $\Ph
   \end{equation}
   where $\relu(\blowm - f_m) = 0$ if $\blowm = -\infty$.
   Expanding the product gives $\E_{\fv}[\prod_{m=1}^M \relu(b_m - f_m)]$ with the sign $s_h(\bv)$ for each finite vertex $\bv$.
-  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:operator}.
+  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply \Cref{lem:operator}.
 \end{proof}
 
 The same derivation covers the batch extension of EHVI for $Q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})]$, where $\fv^{(i)}$ is the objective vector at $\xv^{(i)}$.
@@ -226,15 +229,15 @@ The same derivation covers the batch extension of EHVI for $Q$ candidates \citep
     \end{split}
     \label{eq:qehvi}
   \end{equation}
-  where $\bv$ is the same as in Theorem~\ref{thm:main}, and $\vv$ and $\Sigma$ are here the mean and covariance matrix of $\zv$ that consists of $z_m \coloneqq b_m - f^{(i_m)}_m$ for $m \leq M$, followed by $f^{(i_m)}_m - f^{(i)}_m$ for all $m$ and $i \in S \setminus \{i_m\}$.
+  where $\bv$ is the same as in \Cref{thm:main}, and $\vv$ and $\Sigma$ are here the mean and covariance matrix of $\zv$ that consists of $z_m \coloneqq b_m - f^{(i_m)}_m$ for $m \leq M$, followed by $f^{(i_m)}_m - f^{(i)}_m$ for all $m$ and $i \in S \setminus \{i_m\}$.
 \end{corollary}
 
 \begin{proof}
   By the inclusion-exclusion principle, $\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})$ is the sum over $S$ of $(-1)^{|S| + 1}$ times the volume of the part of the non-dominated space that every $\fv^{(i)}$ with $i \in S$ dominates.
-  This part is the one that $\max_{i \in S} \fv^{(i)}$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in S} f^{(i)}_m)]$.
+  This part is the one that $\max_{i \in S} \fv^{(i)}$, taken element-wise, dominates, so the proof of \Cref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in S} f^{(i)}_m)]$.
   We split each expectation by the maximizer $i_m \in S$ of $f^{(i)}_m$ for each $m$.
   Then, each case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
-  As $\zv$ is an invertible affine transformation of $\{\fv^{(i)}\}_{i \in S}$, it is non-degenerate Gaussian, and Lemma~\ref{lem:operator} completes the proof.
+  As $\zv$ is an invertible affine transformation of $\{\fv^{(i)}\}_{i \in S}$, it is non-degenerate Gaussian, and \Cref{lem:operator} completes the proof.
 \end{proof}
 
 \subsection{Inequality Constraints}
@@ -245,21 +248,21 @@ The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\
 
 \begin{corollary}
   \label{cor:qcehvi}
-  If the joint posterior of $\{\fv^{(i)}, \gv^{(i)}\}_{i=1}^Q$ is a non-degenerate $Q(M+L)$-dimensional Gaussian, $\aqCEHVI$ is given by the right-hand side of Eq.~\eqref{eq:qehvi}, where $\zv$ additionally has the elements $-g^{(i)}_l$ for all $i \in S$ and $l = 1, \dots, L$.
+  If the joint posterior of $\{\fv^{(i)}, \gv^{(i)}\}_{i=1}^Q$ is a non-degenerate $Q(M+L)$-dimensional Gaussian, $\aqCEHVI$ is given by the right-hand side of \Cref{eq:qehvi}, where $\zv$ additionally has the elements $-g^{(i)}_l$ for all $i \in S$ and $l = 1, \dots, L$.
 \end{corollary}
 
 \begin{proof}
-  The inclusion-exclusion principle in the proof of Corollary~\ref{cor:qehvi} holds with each term for $S$ multiplied by $\prod_{i \in S} \prod_{l=1}^L \I[-g^{(i)}_l \geq 0]$.
+  The inclusion-exclusion principle in the proof of \Cref{cor:qehvi} holds with each term for $S$ multiplied by $\prod_{i \in S} \prod_{l=1}^L \I[-g^{(i)}_l \geq 0]$.
   Each case therefore contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$ with the extended $\zv$, whose additional elements enter the indicator but not the product.
-  Lemma~\ref{lem:operator} applies to this expectation.
+  \Cref{lem:operator} applies to this expectation.
 \end{proof}
 
-The objectives and the constraints may be correlated, and $L = 0$ recovers Corollary~\ref{cor:qehvi}.
+The objectives and the constraints may be correlated, and $L = 0$ recovers \Cref{cor:qehvi}.
 
 \section{Gradients}
 
 For $\zv \sim \N(\vv, \Sigma)$ with $J$ elements and $P \subseteq \{1, \dots, J\}$, let $F_P(\vv, \Sigma) \coloneqq \E[\I[\zerov \preceq \zv] \prod_{m \in P} z_m]$.
-Every term in Theorem~\ref{thm:main} and Corollaries~\ref{cor:qehvi} and \ref{cor:qcehvi} is $F_P$ with $P = \{1, \dots, M\}$.
+Every term in \Cref{thm:main} and \Cref{cor:qehvi,cor:qcehvi} is $F_P$ with $P = \{1, \dots, M\}$.
 
 \begin{proposition}
   \label{prop:grad}
@@ -285,10 +288,10 @@ Every term in Theorem~\ref{thm:main} and Corollaries~\ref{cor:qehvi} and \ref{co
   If $j \in P$, the factor that depends on $v_j$ is $\relu(z_j)$, whose derivative is $\I[z_j \geq 0]$.
   If $j \notin P$, this factor is $\I[z_j \geq 0]$, whose derivative is the Dirac delta at $z_j = 0$.
   Hence, the derivative is the density of $z_j$ at zero times the expectation conditioned on $z_j = 0$, under which the other elements follow $\N(\vv_{-j \mid j}, \Sigma_{-j \mid j})$.
-  Eq.~\eqref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \vv; \Sigma) = \nabla^2_{\vv} \phi(\zv - \vv; \Sigma) / 2$ integrated over $\zv$.
+  \Cref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \vv; \Sigma) = \nabla^2_{\vv} \phi(\zv - \vv; \Sigma) / 2$ integrated over $\zv$.
 \end{proof}
 
-The Hessian in Eq.~\eqref{eq:dsigma} is obtained by applying Eq.~\eqref{eq:dv} twice.
+The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice.
 If $k \in P$, $\partial^2 F_P / \partial v_j \partial v_k = \partial F_{P \setminus \{k\}} / \partial v_j$.
 If $j, k \notin P$ and $j \neq k$, it is $\phi(v_k; \Sigma_{kk})$ times the derivative of $F_P(\vv_{-k \mid k}, \Sigma_{-k \mid k})$ with respect to the element $j$.
 Finally, if $k \notin P$,
@@ -309,7 +312,7 @@ Therefore,
     \nabla_{\Sigma_{\bm{u}}} F_P & = \frac{1}{2} A^\top (\nabla^2_{\vv} F_P) A.
   \end{split}
 \end{equation}
-Summing these with the signs in Eq.~\eqref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
+Summing these with the signs in \Cref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
 
 \section*{Software and Data}
 blahbla
