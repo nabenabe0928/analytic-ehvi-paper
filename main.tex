@@ -127,12 +127,11 @@ Later work~\citep{zhao2018fast,yang2019efficient} mainly improved computational 
 Most recently, \citet{deng2025expected} provided the first closed form of $q$EHVI for independent objectives and its gradients for $M=2,3$.
 
 \paragraph{EHVI under a Correlated Gaussian Posterior.}
-The closed form of EHVI under a correlated Gaussian posterior has not been proposed so far.
-while some approximation methods have been proposed: \citet{shah2016pareto} used moment matching and \citet{rahat2022efficient} used Gauss-Hermite quadrature.
+The closed form of EHVI under a correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} has not been proposed so far, motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
 
-\citet{yang2023new}
+\paragraph{EHVI under Constraints or $q$-Batch.}
 
-Multi-output Gaussian processes provide such correlated posteriors \citep{watanabe2025derivation}. % TODO: verify (paper not read)
+\paragraph{Practical Standard for EHVI.}
 
 % ===== Batch extension =====
 For batch evaluation, \citet{daulton2020differentiable} estimate batch EHVI by (quasi-)Monte Carlo integration and differentiate the estimator. % TODO: verify gradient part
@@ -144,12 +143,15 @@ Constrained Bayesian optimization commonly weights an acquisition function by th
 \citet{daulton2020differentiable} also handle constraints in their Monte Carlo estimator of batch EHVI. % TODO: verify (paper not read)
 The effect of modeling the dependence between the objective and the constraints has been studied in constrained Bayesian optimization \citep{zhang2023dependence}. % TODO: verify (paper not read)
 
-% ===== Technical tools =====
-The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
-
 For $q$-batch, \citet{daulton2020differentiable} proposed to apply the inclusion-exclusion principle
 We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
 With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
+
+\subsection{}
+% ===== Technical tools =====
+The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
+
+\Cref{tab:method-comparison}
 
 \section{Main Result}
 
@@ -314,9 +316,7 @@ Therefore,
 \end{equation}
 Summing these with the signs in \Cref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
 
-\section*{Software and Data}
-blahbla
-
+\newpage
 \section*{Impact Statement}
 
 This paper presents work that aims to advance the field of Machine Learning.
