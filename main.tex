@@ -101,7 +101,7 @@ MO minimizes every objective over a search space $\mathcal{X} \subseteq \R^D$ si
 BO iteratively fits a surrogate model to the history $\mathcal{D}_N \coloneqq \{(\xv_n, \yv_n, \bm{c}_n)\}_{n=1}^N$, where $\yv_n = f(\xv_n) + \bm{\epsilon}_y$ and $\bm{c}_n = g(\xv_n) + \bm{\epsilon}_c$ are noisy observations, and maximizes an acquisition function $\alpha(\xv | \mathcal{D}_N)$ to obtain the next candidate.
 For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \dots, \xv^{(Q)}]$ are suggested together using a $q$-batch acquisition function $\alpha(\xv^{(1:Q)} | \mathcal{D}_N) \colon \mathcal{X}^Q \to \R$.
 
-\subsection{Hypervolume}
+\subsection{Hypervolume \& Hypervolume Improvement}
 Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed with $\bm{c}_n \preceq \zerov_L$ and $\rv \in \R^M$ a reference point.
 The posterior of the objective vector at a candidate $\xv$ given $\mathcal{D}_N$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
 Let $V(Y)$ be the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
@@ -114,17 +114,11 @@ Given the hyperrectangles, HVI by an objective vector $\fv$ is computed as:
 where $\relu(\cdot) \coloneqq \max(0, \cdot)$, and the $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
 Although \citet{guerreiro2021hypervolume} extensively explain efficient hypervolume computation algorithms, EHVI mostly relies on box decomposition and an approximation algorithm is used for a large $M$ (e.g., $M > 4$) to cap $H$.
 
-\subsection{Expected Hypervolume Improvement}
-We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
-With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
-
-% ===== Origin and exact computation under independence =====
-EHVI was introduced by \citet{emmerich2005single} as an extension of expected improvement to multiple objectives. % TODO: verify (thesis not read)
-It was also used in surrogate-assisted evolutionary optimization \citep{emmerich2006single}. % TODO: verify (paper not read)
+\subsection{EHVI \& Its Closed Form}
+EHVI was introduced by \citet{emmerich2006single} as an extension of expected improvement to MO.
 Under independent objectives, \citet{emmerich2011hypervolume} derive an exact computation by partitioning the objective space into cells and show monotonicity properties of EHVI.
-Subsequent work reduces the cost of this computation with box decompositions \citep{zhao2018fast,yang2019efficient}, reaching $O(n \log n)$ time for two and three objectives, where $n$ is the number of non-dominated points \citep{yang2019efficient}.
+Subsequent work reduces the cost of this computation with box decompositions \citep{zhao2018fast,yang2019efficient}, reaching $O(n \log n)$ time for two and three objectives.
 \citet{deng2025expected} show that EHVI equals a particular hypervolume improvement, so that hypervolume algorithms apply to EHVI.
-Our box decomposition follows \citet{lacour2017box}. % TODO: verify (paper not read)
 
 % ===== Correlated objectives =====
 Under correlated objectives, the integral in EHVI no longer factorizes into one-dimensional integrals.
@@ -150,6 +144,10 @@ The effect of modeling the dependence between the objective and the constraints 
 
 % ===== Technical tools =====
 The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
+
+For $q$-batch, \citet{daulton2020differentiable} proposed to apply the inclusion-exclusion principle
+We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
+With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
 
 \section{Main Result}
 
