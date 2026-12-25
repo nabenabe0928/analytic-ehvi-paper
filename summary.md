@@ -1,10 +1,3 @@
-# Definitions
-- Exact: Equal to the target under the stated assumptions, with no approximation of the integral or integrand. Numerical evaluation of erf or normal CDFs is allowed.
-- Closed form: A finite expression in elementary functions and the univariate normal PDF/CDF. "Up to X" means X must be evaluated numerically.
-- Approximate closed form: A finite expression whose value differs from the target.
-- Numerical approximation: Sampling or quadrature.
-- EHVI: Expected hypervolume improvement of one candidate. qEHVI is its counterpart for q candidates.
-
 # 11_emmerich.pdf
 - Achievement: Exact closed-form EHVI as a sum over grid cells; monotonicity in the standard deviation proven for up to 2 objectives.
 - Key trick: In each grid cell, split the improvement into a part that factorizes over objectives and a constant volume correction.
@@ -12,7 +5,7 @@
 - Not addressed for analytical EHVI: Time complexity, q-batch, Constraints, Gradients, Correlated posterior.
 
 # 16_shah.pdf
-- Achievement: Approximate closed-form EHVI for correlated objectives (the exact independent case is restated from prior work).
+- Achievement: Approximate closed-form EHVI (in the math level) for correlated objectives; its formulas, including the independent case cited from prior work, integrate each cell only over y inside that cell and thus underestimate EHVI for 2 or more objectives.
 - Key trick: Moment-match each objective's factor of the integrand to a scaled Gaussian, so that its product with the correlated posterior integrates analytically.
 - Correlated posterior: Across objectives, approximate.
 - Gradients: Mentioned as available; no formulas provided.
