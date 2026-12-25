@@ -1,5 +1,12 @@
+# 08_emmerich.pdf
+- Achievement: First direct closed-form computation of EHVI for 2 or more objectives.
+- Key trick: In each grid cell, split the improvement into a part that factorizes over objectives and a constant volume correction.
+- Assumptions: Independent objectives.
+- Time complexity: n = Pareto points. At most quadratic in n for 2 objectives; not given for 3 or more.
+- Not addressed for analytical EHVI: q-batch, Constraints, Gradients, Correlated posterior.
+
 # 11_emmerich.pdf
-- Achievement: Exact closed-form EHVI as a sum over grid cells; monotonicity in the standard deviation proven for up to 2 objectives.
+- Achievement: Adds a proof of monotonicity in the standard deviation (up to 2 objectives) to the 2008 closed-form computation (08_emmerich).
 - Key trick: In each grid cell, split the improvement into a part that factorizes over objectives and a constant volume correction.
 - Assumptions: Independent objectives.
 - Not addressed for analytical EHVI: Time complexity, q-batch, Constraints, Gradients, Correlated posterior.
