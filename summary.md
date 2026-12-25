@@ -10,7 +10,7 @@
 - Key trick: In each grid cell, split the improvement into a part that factorizes over objectives and a constant volume correction.
 - Not addressed for analytical EHVI: Time complexity, q-batch, Constraints, Gradients, Correlated posterior.
 
-## 19_yang.pdf
+## 19_yang.pdf (yang2019efficient)
 - Achievement: Faster exact closed-form EHVI for any number of objectives.
 - Key trick: Partition the non-dominated region into few boxes (n+1 for m = 2, 2n+1 for m = 3, LKF17-based for m >= 4) instead of grid cells.
 - Time complexity: n = Pareto points, m = objectives. O(n log n) for m = 2, 3; O(2^(m-1) n^floor(m/2)) for m >= 4.
@@ -22,7 +22,7 @@
 - Time complexity: n = Pareto points, m = objectives. Grid O(m n^m); WFG-based worst case O(m 2^n); CLM-based Theta(n log n) for m = 3.
 - Not addressed for analytical EHVI: q-batch, Constraints, Gradients, Correlated posterior.
 
-## 19b_yang.pdf (M=2)
+## 19b_yang.pdf (M=2; yang2019multi)
 - Achievement: Exact closed-form gradient of 2-objective EHVI with respect to the candidate point.
 - Key trick: Differentiate each stripe's closed-form term and apply the chain rule through the GP mean and standard deviation.
 - Time complexity: O(n log n) for n Pareto points, excluding GP prediction.
