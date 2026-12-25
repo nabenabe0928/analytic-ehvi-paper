@@ -33,6 +33,7 @@
 \newcommand{\blowm}{b^{\mathrm{low}}_{h,m}}
 \newcommand{\bupm}{b^{\mathrm{up}}_{h,m}}
 \newcommand{\HVI}{\mathtt{HVI}}
+\newcommand{\HV}{\mathtt{HV}}
 \newcommand{\aEHVI}{\alpha^{\mathtt{EHVI}}}
 \newcommand{\aqEHVI}{\alpha^{q\mathtt{EHVI}}}
 \newcommand{\aqCEHVI}{\alpha^{q\mathtt{CEHVI}}}
@@ -107,9 +108,9 @@ For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \d
 \subsection{Hypervolume \& Hypervolume Improvement}
 Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed with $\bm{c}_n \preceq \zerov_L$ and $\rv \in \R^M$ a reference point.
 The posterior of the objective vector at a candidate $\xv$ given $\mathcal{D}_N$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
-Let $V(Y)$ be the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
-The hypervolume improvement (HVI) by a finite set $F \subset \R^M$ is $\HVI(F) \coloneqq V(Y \cup F) - V(Y)$, and EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[\HVI(\{\fv\})]$.
-The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(N_{\mathrm{nd}}^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $N_{\mathrm{nd}}$ in $Y$.
+Let $\HV(Y)$ be the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
+The hypervolume improvement (HVI) by a finite set $F \subset \R^M$ is $\HVI(F) \coloneqq \HV(Y \cup F) - \HV(Y)$, and EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[\HVI(\{\fv\})]$.
+The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(K^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $K$ in $Y$.
 Given the hyperrectangles, HVI by an objective vector $\fv$ is computed as:
 \begin{equation}
   \HVI(\{\fv\}) = \sum_{h=1}^{H} \prod_{m=1}^{M} \relu(\bupm - \max\{\blowm, f_m\}),
