@@ -29,6 +29,7 @@
 \newcommand{\bup}{\bm{b}^{\mathrm{up}}}
 \newcommand{\blowm}{b^{\mathrm{low}}_{h,m}}
 \newcommand{\bupm}{b^{\mathrm{up}}_{h,m}}
+\newcommand{\HVI}{\mathtt{HVI}}
 \newcommand{\aEHVI}{\alpha^{\mathtt{EHVI}}}
 \newcommand{\aqEHVI}{\alpha^{q\mathtt{EHVI}}}
 \newcommand{\aqCEHVI}{\alpha^{q\mathtt{CEHVI}}}
@@ -103,14 +104,18 @@ For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \d
 \subsection{Hypervolume}
 Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed with $\bm{c}_n \preceq \zerov_L$ and $\rv \in \R^M$ a reference point.
 The posterior of the objective vector at a candidate $\xv$ given $\mathcal{D}_N$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
-EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[V(Y \cup \{\fv\}) - V(Y)]$, where $V(Y)$ is the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
-The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$.
-The $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
-Although \citet{guerreiro2021hypervolume} extensively explain efficient hypervolume computation algorithms, EHVI relies on box decomposition in most cases.
-\citep{watanabe2025approximation}.
+Let $V(Y)$ be the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
+The hypervolume improvement (HVI) by a finite set $F \subset \R^M$ is $\HVI(F) \coloneqq V(Y \cup F) - V(Y)$, and EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[\HVI(\{\fv\})]$.
+The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(N_{\mathrm{nd}}^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $N_{\mathrm{nd}}$ in $Y$.
+Given the hyperrectangles, HVI by an objective vector $\fv$ is computed as:
+\begin{equation}
+  \HVI(\{\fv\}) = \sum_{h=1}^{H} \prod_{m=1}^{M} \relu(\bupm - \max\{\blowm, f_m\}),
+\end{equation}
+where $\relu(\cdot) \coloneqq \max(0, \cdot)$, and the $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
+Although \citet{guerreiro2021hypervolume} extensively explain efficient hypervolume computation algorithms, EHVI mostly relies on box decomposition and an approximation algorithm is used for a large $M$ (e.g., $M > 4$) to cap $H$.
 
 \subsection{Expected Hypervolume Improvement}
-We write $\relu(\cdot) \coloneqq \max(0, \cdot)$, $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
+We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
 With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
 
 % ===== Origin and exact computation under independence =====
@@ -198,7 +203,7 @@ The proof relies on the fact that each operator multiplies the integrand of $\Ph
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-  The hypervolume improvement $V(Y \cup \{\fv\}) - V(Y)$ is the volume of the part of the non-dominated space that $\fv$ dominates.
+  $\HVI(\{\fv\})$ is the volume of the part of the non-dominated space that $\fv$ dominates.
   Summing the volume of this part in each hyperrectangle yields
   \begin{equation}
     \begin{split}
@@ -212,7 +217,7 @@ The proof relies on the fact that each operator multiplies the integrand of $\Ph
   With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, to which we apply Lemma~\ref{lem:operator}.
 \end{proof}
 
-The same derivation covers the batch extension of EHVI for $Q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[V(Y \cup \{\fv^{(1)}, \dots, \fv^{(Q)}\}) - V(Y)]$, where $\fv^{(i)}$ is the objective vector at $\xv^{(i)}$.
+The same derivation covers the batch extension of EHVI for $Q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})]$, where $\fv^{(i)}$ is the objective vector at $\xv^{(i)}$.
 
 \begin{corollary}
   \label{cor:qehvi}
@@ -228,7 +233,7 @@ The same derivation covers the batch extension of EHVI for $Q$ candidates \citep
 \end{corollary}
 
 \begin{proof}
-  By the inclusion-exclusion principle, the hypervolume improvement is the sum over $S$ of $(-1)^{|S| + 1}$ times the volume of the part of the non-dominated space that every $\fv^{(i)}$ with $i \in S$ dominates.
+  By the inclusion-exclusion principle, $\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})$ is the sum over $S$ of $(-1)^{|S| + 1}$ times the volume of the part of the non-dominated space that every $\fv^{(i)}$ with $i \in S$ dominates.
   This part is the one that $\max_{i \in S} \fv^{(i)}$, taken element-wise, dominates, so the proof of Theorem~\ref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in S} f^{(i)}_m)]$.
   We split each expectation by the maximizer $i_m \in S$ of $f^{(i)}_m$ for each $m$.
   Then, each case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
@@ -239,7 +244,7 @@ The same derivation covers the batch extension of EHVI for $Q$ candidates \citep
 
 We now handle the $L$ outcome constraints.
 If $Y$ is empty, the box decomposition is the single hyperrectangle with $\blowm = -\infty$ and $\bupm = r_m$.
-The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\xv^{(1:Q)}) \coloneqq \E[V(Y \cup \{\fv^{(i)} \mid \gv^{(i)} \preceq \zerov_L\}) - V(Y)]$, where $\gv^{(i)}$ consists of the constraint values $g^{(i)}_l$ ($l = 1, \dots, L$) at $\xv^{(i)}$.
+The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(i)} \mid \gv^{(i)} \preceq \zerov_L\})]$, where $\gv^{(i)}$ consists of the constraint values $g^{(i)}_l$ ($l = 1, \dots, L$) at $\xv^{(i)}$.
 
 \begin{corollary}
   \label{cor:qcehvi}
