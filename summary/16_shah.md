@@ -1,8 +1,0 @@
-- Motivation: Multi-objective BO usually ignores correlation between objectives.
-- Achievement: Approximate closed-form EHVI for correlated objectives (the independent case is restated from prior work).
-- Assumptions: Gaussian posterior (independent or correlated).
-- Time complexity: Not stated.
-- q-batch: No.
-- Constraints: No.
-- Gradients: Available but no formulas provided.
-- Correlated posterior: Across objectives, approximate.

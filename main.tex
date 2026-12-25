@@ -115,6 +115,17 @@ where $\relu(\cdot) \coloneqq \max(0, \cdot)$, and the $m$-th elements of $\blow
 Although \citet{guerreiro2021hypervolume} extensively explain efficient hypervolume computation algorithms, EHVI mostly relies on box decomposition and an approximation algorithm is used for a large $M$ (e.g., $M > 4$) to cap $H$.
 
 \subsection{EHVI \& Its Closed Form}
+
+ Shah and Ghahramani (2016) credit the idea to Emmerich (2005). They also credit Emmerich et al. (2008) with showing that it is analytically computable when objectives follow independent Gaussian processes. Emmerich et al. (c. 2011) detailed an exact computation that partitions objective space into grid cells, but the number of cells grows rapidly with the numbers of Pareto points and objectives.
+
+Later work mainly improved efficiency and scope. Shah and Ghahramani (2016) proposed an approximate closed form for correlated objectives. In 2019, Yang et al. used box decompositions to obtain exact EHVI for any number of objectives, with O(n log n) time for two and three objectives, and separately derived the two-objective gradient. Zhao et al. (2019) gave a simple per-box formula costing O(m).
+
+Correlation remains the main gap. Rahat et al. (2022) approximated correlated EHVI using Gauss–Hermite quadrature, while Yang et al. (2023) treated correlation for probability of improvement, leaving exact correlated EHVI as future work. Deng et al. (2025) recast EHVI as a hypervolume improvement, enabling exact q-batch evaluation up to multivariate normal probabilities, although objectives must still be independent.
+
+*This history covers only the eight papers and the earlier work they cite. I haven't read the 2005 and 2008 sources, and the 2011 date comes from a later paper's reference list.*
+
+
+
 EHVI was introduced by \citet{emmerich2006single} as an extension of expected improvement to MO.
 Under independent objectives, \citet{emmerich2011hypervolume} derive an exact computation by partitioning the objective space into cells and show monotonicity properties of EHVI.
 Subsequent work reduces the cost of this computation with box decompositions \citep{zhao2018fast,yang2019efficient}, reaching $O(n \log n)$ time for two and three objectives.
