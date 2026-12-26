@@ -34,15 +34,9 @@ Most recently, \citet{deng2025expected} provided the first closed form of $q$EHV
 % \citep{chevalier2013fast}. qEI analytical.
 
 \paragraph{EHVI under a Correlated Gaussian Posterior.}
-Multi-task Gaussian processes (GPs)~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} model correlations across objectives (and constraints).
-
-
-A correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} is widely used for modeling correlation across objectives (and constraints), motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
-
-Multi-output GPs~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} model correlations across objectives (and constraints) via a correlated Gaussian posterior.
-Because the resulting EHVI integral does not factorize across objectives, prior work has relied on approximation methods such as moment matching~\citep{shah2016pareto} and Gauss-Hermite quadrature~\citep{rahat2022efficient}.
-
-Modeling correlations across objectives (and constraints) via  yields a correlated Gaussian posterior, which has motivated approximation methods based on moment matching~\citep{shah2016pareto} and Gauss-Hermite quadrature~\citep{rahat2022efficient}.
+Multi-output Gaussian processes (GPs)~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} model correlations across objectives (and constraints).
+As surveyed by \citet{sener2018multi,karl2023multi,morales2023survey}, multi-output GPs are advantageous when correlation between objectives presents or some objectives are sufficiently cheap to warm up the inference for the other objectives.
+This motivated approximation methods based on moment matching~\citep{shah2016pareto} and Gauss-Hermite quadrature~\citep{rahat2022efficient} under a correlated Gaussian posterior, but no closed form has been found so far.
 
 \paragraph{Practical Setups for EHVI.}
 For constrained setup, they simply multiply the probability of feasibility under independent Gaussian posteriors with EHVI~\citep{gardner2014bayesian,gelbart2014bayesian}.
