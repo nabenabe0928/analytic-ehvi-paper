@@ -36,14 +36,12 @@ Most recently, \citet{deng2025expected} provided the first closed form of $q$EHV
 \paragraph{EHVI under a Correlated Gaussian Posterior.}
 The closed form of EHVI under a correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} has not been proposed so far, motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
 
-\paragraph{Practical Standard for EHVI.}
-EHVI is widely used for constrained and $q$-batch settings as well.
-inclusion-exclusion principle
-For batch evaluation, \citet{daulton2020differentiable} estimate batch EHVI by (quasi-)Monte Carlo integration and differentiate the estimator. % TODO: verify gradient part
-Constrained Bayesian optimization commonly weights an acquisition function by the probability of feasibility under independent constraint models \citep{gardner2014bayesian,gelbart2014bayesian}. % TODO: verify (papers not read)
-\citet{daulton2020differentiable} also handle constraints in their Monte Carlo estimator of batch EHVI. % TODO: verify (paper not read)
-The effect of modeling the dependence between the objective and the constraints has been studied in constrained Bayesian optimization \citep{zhang2023dependence}. % TODO: verify (paper not read)
+\paragraph{Constrained \& $q$-Batch Setups for EHVI.}
+For constrained setup, they simply multiply the probability of feasibility under independent Gaussian posteriors with EHVI~\citep{gardner2014bayesian,gelbart2014bayesian}.
+For $q$-batch setup, $q$EHVI is calculated using the inclusion-exclusion principle for a small $Q$, while switching to sequential greedy batch selection~\citep{wilson2018maximizing,wada2019bayesian} for a large $Q$ to avoid the exponential time complexity at all.
+Major BO frameworks such as Ax/BoTorch~\citep{balandat2020botorch,olson2025ax} and Optuna~\citep{akiba2019optuna}~\footnote{
+  Note that although Optuna is best known for TPE~\citep{watanabe2023tree} and its MO~\citep{ozaki2020multiobjective,ozaki2022multiobjective} and constrained~\citep{watanabe2022c,watanabe2026optuna} variants, GPSampler~\citep{watanabe2026gpsampler} supports EHVI.
+} also adopt these extensions.
 
-\subsection{}
-% ===== Technical tools =====
+\subsection{Overlooked Piece\em{---}Moment of Truncated Multivariate Gaussian Distribution}
 The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
