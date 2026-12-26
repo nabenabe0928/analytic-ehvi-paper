@@ -25,14 +25,11 @@ Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\inft
   As $\relu(z_m) = \I[0 \leq z_m] z_m$, each expectation equals $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
   Applying \Cref{eq:operator} with the mean $\bv - \muv$ completes the proof.
 \end{proof}
-
-The derivatives in \Cref{eq:main} are explicit by \Cref{eq:dcdf}.
-
-The same derivation covers the batch extension of EHVI for $Q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})]$, where $\fv^{(i)}$ is the objective vector at $\xv^{(i)}$.
+The same derivation covers $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\fv^{(1:Q)})]$, where $\fv^{(1:Q)} \coloneqq \{\fv^{(1)}, \dots, \fv^{(Q)}\}$ and $\fv^{(q)}$ is the objective fantasy at $\xv^{(q)}$.
 
 \begin{corollary}
   \label{cor:qehvi}
-  If the joint posterior of $\fv^{(1)}, \dots, \fv^{(Q)}$ is a non-degenerate $QM$-dimensional Gaussian,
+  If the joint posterior of $\fv^{(1:Q)}$ is a non-degenerate $QM$-dimensional Gaussian,
   \begin{equation}
     \begin{split}
       & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \sum_{\emptyset \neq S \subseteq \{1, \dots, Q\}} \\
@@ -44,7 +41,7 @@ The same derivation covers the batch extension of EHVI for $Q$ candidates \citep
 \end{corollary}
 
 \begin{proof}
-  By the inclusion-exclusion principle, $\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})$ is the sum over $S$ of $(-1)^{|S| + 1}$ times the volume of the part of the non-dominated space that every $\fv^{(i)}$ with $i \in S$ dominates.
+  By the inclusion-exclusion principle, $\HVI(\fv^{(1:Q)})$ is the sum over $S$ of $(-1)^{|S| + 1}$ times the volume of the part of the non-dominated space that every $\fv^{(i)}$ with $i \in S$ dominates.
   This part is the one that $\max_{i \in S} \fv^{(i)}$, taken element-wise, dominates, so the proof of \Cref{thm:main} gives the expectations $\E[\prod_{m=1}^M \relu(b_m - \max_{i \in S} f^{(i)}_m)]$.
   We split each expectation by the maximizer $i_m \in S$ of $f^{(i)}_m$ for each $m$.
   Then, each case contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
