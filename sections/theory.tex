@@ -128,3 +128,44 @@ Therefore,
   \end{split}
 \end{equation}
 Summing these with the signs in \Cref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
+
+\section{Computational Complexity}
+
+Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a given numerical precision, where $T$ is non-decreasing and $T(J) = \Omega(J^2)$ as $\Sigma$ has $J^2$ elements.
+
+\begin{proposition}
+  \label{prop:complexity}
+  Given the box decomposition and the joint posterior of $\{\fv^{(i)}, \gv^{(i)}\}_{i=1}^Q$, $\aqCEHVI(\xv^{(1:Q)})$ in \Cref{cor:qcehvi} is computed for a fixed $M$ in
+  \begin{equation}
+    O\bigl(H \, 2^Q Q^{2M} (M+L)^M \, T(Q(M+L))\bigr),
+    \label{eq:complexity}
+  \end{equation}
+  where $H = O(K^{\lfloor M/2 \rfloor})$.
+\end{proposition}
+
+\begin{proof}
+  We first bound the cost of each term $F_P(\vv, \Sigma)$ with $|P| = M$ and $J$ elements in $\zv$.
+  By \Cref{eq:operator}, $F_P = (v_j + \Sigma_j^\top \nabla_{\vv}) F_{P \setminus \{j\}}$ holds for any $j \in P$, and substituting \Cref{eq:dv} yields
+  \begin{equation}
+    \begin{split}
+      F_P(\vv, \Sigma) & = v_j F_{P'}(\vv, \Sigma) + \sum_{k \in P'} \Sigma_{jk} F_{P' \setminus \{k\}}(\vv, \Sigma) \\
+      & \quad + \sum_{k \notin P'} \Sigma_{jk} \, \phi(v_k; \Sigma_{kk}) \, F_{P'}(\vv_{-k \mid k}, \Sigma_{-k \mid k}),
+    \end{split}
+    \label{eq:recursion}
+  \end{equation}
+  where $P' \coloneqq P \setminus \{j\}$.
+  We apply \Cref{eq:recursion} recursively until the product is empty, where $F_{\emptyset} = \Phi$.
+  Each conditioning on $z_k = 0$ comes with the removal of an element from the product, and the order of conditioning does not matter.
+  Hence, with memoization, $\Phi$ is evaluated at most once for each set $C \subseteq \{1, \dots, J\}$ of conditioned elements with $|C| \leq M$, i.e., $\sum_{c=0}^M \binom{J}{c} = O(J^M)$ times.
+  For each $C$, the conditional mean and covariance take $O(J^2)$, and \Cref{eq:recursion} takes $O(J)$ for each of the at most $2^M$ products, both of which are $O(T(J))$.
+  Therefore, each term takes $O(J^M T(J))$.
+
+  For each $S$ in \Cref{eq:qehvi}, $\zv$ has $J = |S|(M+L)$ elements: $|S| M$ from \Cref{cor:qehvi} and $|S| L$ from the constraints.
+  As there are at most $2^M$ vertices per hyperrectangle and $|S|^M$ choices of $i_1, \dots, i_M$, the total time is
+  \begin{equation*}
+    O\Biggl(H \, 2^M \sum_{s=1}^Q \binom{Q}{s} s^M \bigl(s(M+L)\bigr)^M T(s(M+L))\Biggr).
+  \end{equation*}
+  Bounding $s \leq Q$ in the summand and using $\sum_{s=1}^Q \binom{Q}{s} < 2^Q$ complete the proof.
+\end{proof}
+
+For $Q = 1$ and $L = 0$, \Cref{eq:complexity} reduces to $O(H)$ for a fixed $M$, i.e., linear in the number of hyperrectangles.
