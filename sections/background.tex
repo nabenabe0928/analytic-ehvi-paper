@@ -1,0 +1,60 @@
+\section{Background \& Related Work}
+\input{tables/method-comparison}
+
+\subsection{Problem Setup}
+
+Let $f \colon \mathcal{X} \to \R^M$ be the objective function to be minimized defined over a compact search space $\mathcal{X} \subseteq \mathbb{R}^D$, and $g \colon \mathcal{X} \to \R^L$ the outcome constraints that define the feasible region $\Omega \coloneqq \{\xv \in \mathcal{X} | g(\xv) \preceq \zerov_L\}$~\citep{gardner2014bayesian,gelbart2014bayesian}, where $L = 0$ if there is no constraint.
+Here, $\yv \preceq \yv'$ is the element-wise inequality, and $\yv \prec \yv'$ denotes Pareto dominance, i.e., $\yv \preceq \yv'$ and $\yv \neq \yv'$.
+MO minimizes every objective over a search space $\mathcal{X} \subseteq \R^D$ simultaneously, so we seek to approximate the Pareto set $\{\xv \in \Omega | \nexists \xv' \in \Omega \text{ s.t. } f(\xv') \prec f(\xv)\}$.
+
+BO iteratively fits a surrogate model to the history $\mathcal{D}_N \coloneqq \{(\xv_n, \yv_n, \bm{c}_n)\}_{n=1}^N$, where $\yv_n = f(\xv_n) + \bm{\epsilon}_y$ and $\bm{c}_n = g(\xv_n) + \bm{\epsilon}_c$ are noisy observations, and maximizes an acquisition function $\alpha(\xv | \mathcal{D}_N)$ to obtain the next candidate.
+For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \dots, \xv^{(Q)}]$ are suggested together using a $q$-batch acquisition function $\alpha(\xv^{(1:Q)} | \mathcal{D}_N) \colon \mathcal{X}^Q \to \R$.
+
+\subsection{Hypervolume \& Hypervolume Improvement}
+Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed with $\bm{c}_n \preceq \zerov_L$ and $\rv \in \R^M$ a reference point.
+The posterior of the objective vector at a candidate $\xv$ given $\mathcal{D}_N$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
+Let $\HV(Y)$ be the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
+The hypervolume improvement (HVI) by a finite set $F \subset \R^M$ is $\HVI(F) \coloneqq \HV(Y \cup F) - \HV(Y)$, and EHVI is $\aEHVI(\xv) \coloneqq \E_{\fv}[\HVI(\{\fv\})]$.
+The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(K^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $K$ in $Y$.
+Given the hyperrectangles, HVI by an objective vector $\fv$ is computed as:
+\begin{equation}
+  \HVI(\{\fv\}) = \sum_{h=1}^{H} \prod_{m=1}^{M} \relu(\bupm - \max\{\blowm, f_m\}),
+\end{equation}
+where $\relu(\cdot) \coloneqq \max(0, \cdot)$, and the $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm$, which can be $-\infty$, and $\bupm$, which is finite.
+Although \citet{guerreiro2021hypervolume} extensively explain efficient hypervolume computation algorithms, EHVI mostly relies on box decomposition and an approximation algorithm is used for a large $M$ (e.g., $M > 4$) to cap $H$.
+
+\subsection{Expected Hypervolume Improvement}
+
+\paragraph{Closed Form under Independent Objectives.}
+EHVI originates from \citet{emmerich2006single} as an extension of expected improvement to MO.
+\citet{emmerich2008computation} later showed that EHVI is analytically computable when objectives follow independent Gaussian processes (GPs).
+Later work~\citep{zhao2018fast,yang2019efficient} mainly improved computational efficiency under independence with box decompositions.
+\citet{yang2019multi} then derived the exact gradient of EHVI for two independent objectives.
+Most recently, \citet{deng2025expected} provided the first closed form of $q$EHVI for independent objectives and its gradients for $M=2,3$.
+
+\paragraph{EHVI under a Correlated Gaussian Posterior.}
+The closed form of EHVI under a correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} has not been proposed so far, motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
+
+\paragraph{EHVI under Constraints or $q$-Batch.}
+
+\paragraph{Practical Standard for EHVI.}
+
+% ===== Batch extension =====
+For batch evaluation, \citet{daulton2020differentiable} estimate batch EHVI by (quasi-)Monte Carlo integration and differentiate the estimator. % TODO: verify gradient part
+\citet{deng2025expected} give the first analytic expression of batch EHVI for independent objectives, which requires $q$-variate Gaussian CDFs.
+This expression builds on the batch expected improvement, which is expressed by multivariate Gaussian CDFs \citep{chevalier2013fast}. % TODO: verify (paper not read)
+
+% ===== Constraints =====
+Constrained Bayesian optimization commonly weights an acquisition function by the probability of feasibility under independent constraint models \citep{gardner2014bayesian,gelbart2014bayesian}. % TODO: verify (papers not read)
+\citet{daulton2020differentiable} also handle constraints in their Monte Carlo estimator of batch EHVI. % TODO: verify (paper not read)
+The effect of modeling the dependence between the objective and the constraints has been studied in constrained Bayesian optimization \citep{zhang2023dependence}. % TODO: verify (paper not read)
+
+For $q$-batch, \citet{daulton2020differentiable} proposed to apply the inclusion-exclusion principle
+We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
+With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
+
+\subsection{}
+% ===== Technical tools =====
+The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
+
+\Cref{tab:method-comparison}

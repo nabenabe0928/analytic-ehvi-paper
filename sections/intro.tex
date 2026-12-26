@@ -1,0 +1,22 @@
+\begin{abstract}
+  Expected hypervolume improvement (EHVI) is the de facto acquisition function, a critical component in Bayesian optimization, for multi-objective optimization.
+  Since its introduction, a body of work has sought to its closed-form derivation for a better computational complexity.
+  Despite the substantial efforts, a closed form expression under a correlated Gaussian posterior across objectives has not been found so far.
+  In this paper, we derive a closed-form expression of EHVI under such correlation in terms of Gaussian probability density functions and cumulative distribution functions.
+  Furthermore, we show that our formulation generalizes to $q$-batch and constrained EHVI, and we derive their gradients with respect to the posterior mean and covariance along with the corresponding computational complexities.
+\end{abstract}
+
+\section{Introduction}
+
+Real-world engineering often requires balancing multiple competing objectives such as safety versus efficiency and cost versus performance, e.g., structural design~\citep{coello2005multiobjective,ray2002swarm}, mechanical design~\citep{farhang2002entropy,deb2006innovization}, automotive and marine engineering~\citep{parsons2004formulation}, and civil infrastructure planning~\citep{ray2001multiobjective}.
+These applications mostly involve costly simulations or physical tests, necessitating a sample-efficient multi-objective optimization (MO) algorithm.
+
+MO research has a relatively long history, originating from evolutionary computation~\citep{schaffer1985multiple,deb2002fast,zhang2007moea} and later expanding into Bayesian optimization (BO).
+Expected hypervolume improvement~\citep{emmerich2006single} is one of the oldest BO methods for MO along with ParEGO~\citep{knowles2006parego}, while being used most widely in practice now as found in Optuna GPSampler~\citep{watanabe2026gpsampler} and Ax/BoTorch~\citep{balandat2020botorch,olson2025ax}.
+A significant body of work has been conducted for EHVI since its proposal.
+One direction is efficient hypervolume calculation algorithms as surveyed by \citet{guerreiro2021hypervolume}.
+The other direction is analytical expressions of EHVI and their computational methods.
+Despite the long research history, EHVI is believed to be analytically intractable under correlated Gaussian posteriors~\citep{shah2016pareto,rahat2022efficient,yang2023new}, making the Monte-Carlo based approximation the only choice~\citep{daulton2020differentiable,ament2023unexpected}.
+
+The main contribution of our work is to prove that a closed form of EHVI under correlated Gaussian posteriors is available in terms of Gaussian probability density functions (PDFs) $\phi$ and cumulative distribution functions (CDFs) $\Phi$.
+Additionally, we further show that such closed forms can be derived even for constrained optimization and $q$-batch setups.
