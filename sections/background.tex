@@ -23,36 +23,27 @@ For a large $M$ (e.g., $M > 4$) where $H$ can be extremely large, EHVI mostly em
 
 \subsection{Expected Hypervolume Improvement}
 
+\Cref{tab:method-comparison} summarizes the theoretical deltas of our framework compared to prior arts.
+
 \paragraph{Closed Form under Independent Objectives.}
 EHVI originates from \citet{emmerich2006single} as an extension of expected improvement to MO.
 \citet{emmerich2008computation} later showed that EHVI is analytically computable when objectives follow independent Gaussian processes (GPs).
-Later work~\citep{zhao2018fast,yang2019efficient} mainly improved computational efficiency under independence with box decompositions.
+Subsequent work~\citep{zhao2018fast,yang2019efficient} mainly improved computational efficiency under independence with box decompositions.
 \citet{yang2019multi} then derived the exact gradient of EHVI for two independent objectives.
 Most recently, \citet{deng2025expected} provided the first closed form of $q$EHVI for independent objectives and its gradients for $M=2,3$.
+% \citep{chevalier2013fast}. qEI analytical.
 
 \paragraph{EHVI under a Correlated Gaussian Posterior.}
 The closed form of EHVI under a correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} has not been proposed so far, motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
 
-\paragraph{EHVI under Constraints or $q$-Batch.}
-
 \paragraph{Practical Standard for EHVI.}
-
-% ===== Batch extension =====
+EHVI is widely used for constrained and $q$-batch settings as well.
+inclusion-exclusion principle
 For batch evaluation, \citet{daulton2020differentiable} estimate batch EHVI by (quasi-)Monte Carlo integration and differentiate the estimator. % TODO: verify gradient part
-\citet{deng2025expected} give the first analytic expression of batch EHVI for independent objectives, which requires $q$-variate Gaussian CDFs.
-This expression builds on the batch expected improvement, which is expressed by multivariate Gaussian CDFs \citep{chevalier2013fast}. % TODO: verify (paper not read)
-
-% ===== Constraints =====
 Constrained Bayesian optimization commonly weights an acquisition function by the probability of feasibility under independent constraint models \citep{gardner2014bayesian,gelbart2014bayesian}. % TODO: verify (papers not read)
 \citet{daulton2020differentiable} also handle constraints in their Monte Carlo estimator of batch EHVI. % TODO: verify (paper not read)
 The effect of modeling the dependence between the objective and the constraints has been studied in constrained Bayesian optimization \citep{zhang2023dependence}. % TODO: verify (paper not read)
 
-For $q$-batch, \citet{daulton2020differentiable} proposed to apply the inclusion-exclusion principle
-We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$, respectively.
-With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input, and $\Phi \coloneqq 1$ for an empty input.
-
 \subsection{}
 % ===== Technical tools =====
 The expectation in our lemma is a moment of a truncated multivariate Gaussian distribution, which has been studied via moment generating functions \citep{tallis1961moment} and recursions \citep{kan2017moments}. % TODO: verify (papers not read)
-
-\Cref{tab:method-comparison}
