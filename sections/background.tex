@@ -17,6 +17,7 @@ The hypervolume improvement (HVI) by a finite set $F \subset \R^M$ is $\HVI(F) \
 The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(K^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $K$ in $Y$.
 Given the hyperrectangles, HVI by an objective vector $\fv$ is computed as:
 \begin{equation}
+  \label{eq:hvi}
   \HVI(\{\fv\}) = \sum_{h=1}^{H} \prod_{m=1}^{M} \relu(\bupm - \max\{\blowm, f_m\}),
 \end{equation}
 where $\relu(\cdot) \coloneqq \max(0, \cdot)$, and the $m$-th elements of $\blow_h$ and $\bup_h$ are $\blowm \in [-\infty, r_m)$, and $\bupm \in (\blowm, r_m]$.

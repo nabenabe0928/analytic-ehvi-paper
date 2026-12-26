@@ -11,23 +11,20 @@ Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\inft
     \label{eq:main}
   \end{equation}
 \end{theorem}
+\begin{proof}
+  Each factor in \Cref{eq:hvi} equals $\relu(\bupm - f_m) - \relu(\blowm - f_m)$.
+  We expand the product over $m$ by choosing $b_m \in \{\blowm, \bupm\}$ for each $m$.
+  Each choice of $\blowm$ contributes a factor of $-1$, and the terms with $b_m = -\infty$ vanish.
+  Hence, the linearity of expectation gives
+  \begin{equation*}
+    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \E_{\fv}\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
+  \end{equation*}
+  Let $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$.
+  As $\relu(z_m) = \I[0 \leq z_m] z_m$, each expectation equals $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
+  Applying \Cref{eq:operator} with the mean $\vv = \bv - \muv$ completes the proof.
+\end{proof}
 
 The derivatives in \Cref{eq:main} are explicit by \Cref{eq:dcdf}.
-
-\begin{proof}
-  $\HVI(\{\fv\})$ is the volume of the part of the non-dominated space that $\fv$ dominates.
-  Summing the volume of this part in each hyperrectangle yields
-  \begin{equation}
-    \begin{split}
-      \aEHVI(\xv) = \sum_{h=1}^H \E_{\fv}\Biggl[\prod_{m=1}^M \Bigl( & \relu(\bupm - f_m) \\
-      & - \relu(\blowm - f_m)\Bigr)\Biggr],
-    \end{split}
-    \label{eq:boxes}
-  \end{equation}
-  where $\relu(\blowm - f_m) = 0$ if $\blowm = -\infty$.
-  Expanding the product gives $\E_{\fv}[\prod_{m=1}^M \relu(b_m - f_m)]$ with the sign $s_h(\bv)$ for each $\bv \in \mathcal{B}_h$.
-  With $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$, this expectation is $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$, which is given by \Cref{eq:operator}.
-\end{proof}
 
 The same derivation covers the batch extension of EHVI for $Q$ candidates \citep{daulton2020differentiable}, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(1)}, \dots, \fv^{(Q)}\})]$, where $\fv^{(i)}$ is the objective vector at $\xv^{(i)}$.
 
