@@ -23,8 +23,6 @@ For a large $M$ (e.g., $M > 4$) where $H$ can be extremely large, EHVI mostly em
 
 \subsection{Expected Hypervolume Improvement}
 
-\Cref{tab:method-comparison} summarizes the theoretical deltas of our framework compared to prior arts.
-
 \paragraph{Closed Form under Independent Objectives.}
 EHVI originates from \citet{emmerich2006single} as an extension of expected improvement to MO.
 \citet{emmerich2008computation} later showed that EHVI is analytically computable when objectives follow independent Gaussian processes (GPs).
@@ -32,6 +30,7 @@ Subsequent work~\citep{zhao2018fast,yang2019efficient} mainly improved computati
 \citet{yang2019multi} then derived the exact gradient of EHVI for two independent objectives.
 Most recently, \citet{deng2025expected} provided the first closed form of $q$EHVI for independent objectives and its gradients for $M=2,3$.
 % \citep{chevalier2013fast}. qEI analytical.
+\Cref{tab:method-comparison} summarizes the theoretical deltas of our framework.
 
 \paragraph{EHVI under a Correlated Gaussian Posterior.}
 Multi-output Gaussian processes (GPs)~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} model correlations across objectives (and constraints).
@@ -79,5 +78,4 @@ For example, $\E[\I[0 \leq z_1] z_1] = \mu_1 \Phi(\mu_1; \Sigma_{11}) + \Sigma_{
   \label{eq:two}
 \end{equation}
 where $\Sigma_{j \mid i}$ is the $(j,j)$-th element of $\Sigma_{-i \mid i}$.
-We can expand the formulation using recursions for higher orders as well.
-To our knowledge, these results have not been used to compute EHVI.
+For higher orders, recursions can expand in the similar fashion.
