@@ -34,7 +34,15 @@ Most recently, \citet{deng2025expected} provided the first closed form of $q$EHV
 % \citep{chevalier2013fast}. qEI analytical.
 
 \paragraph{EHVI under a Correlated Gaussian Posterior.}
-The closed form of EHVI under a correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} has not been proposed so far, motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
+Multi-task Gaussian processes (GPs)~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} model correlations across objectives (and constraints).
+
+
+A correlated Gaussian posterior~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} is widely used for modeling correlation across objectives (and constraints), motivating approximation methods such as by moment matching~\citep{shah2016pareto} and by Gauss-Hermite quadrature~\citep{rahat2022efficient}.
+
+Multi-output GPs~\citep{bonilla2007multi,swersky2013multi,watanabe2025derivation} model correlations across objectives (and constraints) via a correlated Gaussian posterior.
+Because the resulting EHVI integral does not factorize across objectives, prior work has relied on approximation methods such as moment matching~\citep{shah2016pareto} and Gauss-Hermite quadrature~\citep{rahat2022efficient}.
+
+Modeling correlations across objectives (and constraints) via  yields a correlated Gaussian posterior, which has motivated approximation methods based on moment matching~\citep{shah2016pareto} and Gauss-Hermite quadrature~\citep{rahat2022efficient}.
 
 \paragraph{Practical Setups for EHVI.}
 For constrained setup, they simply multiply the probability of feasibility under independent Gaussian posteriors with EHVI~\citep{gardner2014bayesian,gelbart2014bayesian}.
@@ -42,10 +50,10 @@ For $q$-batch setup, $q$EHVI is calculated using the inclusion-exclusion princip
 Major BO frameworks such as Ax/BoTorch~\citep{balandat2020botorch,olson2025ax} and Optuna~\citep{akiba2019optuna}~\footnote{
   Note that although Optuna is best known for TPE~\citep{watanabe2023tree} and its MO~\citep{ozaki2020multiobjective,ozaki2022multiobjective} and constrained~\citep{watanabe2022c,watanabe2026optuna} variants, GPSampler~\citep{watanabe2026gpsampler} supports EHVI.
 } also adopt these extensions.
-Importantly, 
-Recently, \citet{watanabe2026no}
+Importantly, practitioners need to implement the EHVI family using Monte-Carlo integration, necessitating soft operators such as softmax, softplus, and sigmoid that introduce inherent bias in exchange for differentiability.
+Recently, \citet{watanabe2026no} reported 
 
-\subsection{Overlooked Piece: Moment of Truncated Multivariate Gaussian Distribution}
+\subsection{Moment of Truncated Multivariate Gaussian Distribution}
 We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$ with a positive definite covariance $\Sigma$, respectively.
 With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input.
 Let $\zv \sim \N(\muv, \Sigma)$ be a Gaussian vector.
@@ -54,9 +62,28 @@ Let $\zv \sim \N(\muv, \Sigma)$ be a Gaussian vector.
   \E\bigl[\I[\zerov \preceq \zv] \exp(\bm{t}^\top \zv)\bigr] = \exp\Bigl(\bm{t}^\top \muv + \frac{1}{2} \bm{t}^\top \Sigma \bm{t}\Bigr) \Phi(\muv + \Sigma \bm{t}; \Sigma).
   \label{eq:mgf}
 \end{equation}
-Throughout this paper, we use the following derivative:
+Differentiating \Cref{eq:mgf} at $\bm{t} = \zerov$ yields
+\begin{equation}
+    \E\Biggl[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m\Biggr] = \Biggl[\prod_{m=1}^M \bigl(\mu_m + \Sigma_m^\top \nabla_{\muv}\bigr)\Biggr] \Phi(\muv; \Sigma),
+  \label{eq:operator}
+\end{equation}
+where $\Sigma_m$ is the $m$-th column of $\Sigma$.
+The derivatives in \Cref{eq:operator} only require $\phi$, $\Phi$, and
 \begin{equation}
   \frac{\partial \Phi(\muv; \Sigma)}{\partial \mu_i} = \phi(\mu_i; \Sigma_{ii}) \, \Phi(\muv_{-i \mid i}; \Sigma_{-i \mid i}),
   \label{eq:dcdf}
 \end{equation}
-where $\muv_{-i \mid i}$ has the elements $\mu_{j \mid i} \coloneqq \mu_j - \Sigma_{ji} \mu_i / \Sigma_{ii}$ and $\Sigma_{-i \mid i}$ has the elements $\Sigma_{jk} - \Sigma_{ji} \Sigma_{ik} / \Sigma_{ii}$ for $j, k \neq i$.
+where $\muv_{-i \mid i}$ has the $j$-th element $\mu_{j \mid i} \coloneqq \mu_j - \Sigma_{ji} \mu_i / \Sigma_{ii}$ and $\Sigma_{-i \mid i}$ has the $(j,k)$-th element $\Sigma_{jk} - \Sigma_{ji} \Sigma_{ik} / \Sigma_{ii}$ for $j, k \neq i$.
+For example, $\E[\I[0 \leq z_1] z_1] = \mu_1 \Phi(\mu_1; \Sigma_{11}) + \Sigma_{11} \phi(\mu_1; \Sigma_{11})$, and for a two-dimensional $\zv$,
+\begin{equation}
+  \begin{aligned}
+    \E\bigl[\I[\zerov \preceq \zv] z_1 z_2\bigr]
+    &= (\mu_1 \mu_2 + \Sigma_{12}) \, \Phi(\muv; \Sigma) + |\Sigma | \, \phi(\muv; \Sigma) \\
+    &  + \mu_2 \Sigma_{11} \, \phi(\mu_1; \Sigma_{11}) \, \Phi(\mu_{2 \mid 1}; \Sigma_{2 \mid 1}) \\
+    & + \mu_1 \Sigma_{22} \, \phi(\mu_2; \Sigma_{22}) \, \Phi(\mu_{1 \mid 2}; \Sigma_{1 \mid 2}),
+  \end{aligned}
+  \label{eq:two}
+\end{equation}
+where $\Sigma_{j \mid i}$ is the $(j,j)$-th element of $\Sigma_{-i \mid i}$.
+We can expand the formulation using recursions for higher orders as well.
+To our knowledge, these results have not been used to compute EHVI.
