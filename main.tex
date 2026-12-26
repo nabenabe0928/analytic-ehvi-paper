@@ -134,7 +134,7 @@ The same derivation covers the batch extension of EHVI for $Q$ candidates \citep
 
 We now handle the $L$ outcome constraints.
 If $Y$ is empty, the box decomposition is the single hyperrectangle with $\blowm = -\infty$ and $\bupm = r_m$.
-The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(i)} \mid \gv^{(i)} \preceq \zerov_L\})]$, where $\gv^{(i)}$ consists of the constraint values $g^{(i)}_l$ ($l = 1, \dots, L$) at $\xv^{(i)}$.
+The batch EHVI with constraints~\citep{daulton2020differentiable} is $\aqCEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(i)} \mid \gv^{(i)} \preceq \zerov\})]$, where $\gv^{(i)}$ consists of the constraint values $g^{(i)}_l$ ($l = 1, \dots, L$) at $\xv^{(i)}$.
 
 \begin{corollary}
   \label{cor:qcehvi}
