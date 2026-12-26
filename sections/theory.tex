@@ -13,9 +13,15 @@ Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\inft
 \end{theorem}
 \begin{proof}
   Each factor in \Cref{eq:hvi} equals $\relu(\bupm - f_m) - \relu(\blowm - f_m)$.
-  We expand the product over $m$ by choosing $b_m \in \{\blowm, \bupm\}$ for each $m$.
-  Each choice of $\blowm$ contributes a factor of $-1$, and the terms with $b_m = -\infty$ vanish.
-  Hence, the linearity of expectation gives
+  Expanding their product over $m$ amounts to choosing $b_m \in \{\blowm, \bupm\}$ for each $m$ with a factor of $-1$ per $\blowm$, where the terms with $b_m = -\infty$ vanish.
+  Therefore,
+  \begin{equation*}
+    \begin{split}
+      & \prod_{m=1}^M \bigl(\relu(\bupm - f_m) - \relu(\blowm - f_m)\bigr) \\
+      & \quad = \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \prod_{m=1}^M \relu(b_m - f_m).
+    \end{split}
+  \end{equation*}
+  Summing this over $h$ and taking the expectation, we have
   \begin{equation*}
     \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \E_{\fv}\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
   \end{equation*}
