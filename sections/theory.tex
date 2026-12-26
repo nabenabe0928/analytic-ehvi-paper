@@ -12,22 +12,18 @@ Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\inft
   \end{equation}
 \end{theorem}
 \begin{proof}
-  Each factor in \Cref{eq:hvi} equals $\relu(\bupm - f_m) - \relu(\blowm - f_m)$.
-  Expanding their product over $m$ amounts to choosing $b_m \in \{\blowm, \bupm\}$ for each $m$ with a factor of $-1$ per $\blowm$, where the terms with $b_m = -\infty$ vanish.
-  Therefore,
-  \begin{equation*}
-    \begin{split}
-      & \prod_{m=1}^M \bigl(\relu(\bupm - f_m) - \relu(\blowm - f_m)\bigr) \\
-      & \quad = \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \prod_{m=1}^M \relu(b_m - f_m).
-    \end{split}
-  \end{equation*}
+  Each factor in \Cref{eq:hvi} equals $\Delta_{h,m}\coloneqq \relu(\bupm - f_m) - \relu(\blowm - f_m)$.
+  Expanding their product yields
+  \begin{equation}
+      \prod_{m=1}^M \Delta_{h,m} = \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \prod_{m=1}^M \relu(b_m - f_m).
+  \end{equation}
   Summing this over $h$ and taking the expectation, we have
-  \begin{equation*}
+  \begin{equation}
     \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \E_{\fv}\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
-  \end{equation*}
+  \end{equation}
   Let $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$.
   As $\relu(z_m) = \I[0 \leq z_m] z_m$, each expectation equals $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$.
-  Applying \Cref{eq:operator} with the mean $\vv = \bv - \muv$ completes the proof.
+  Applying \Cref{eq:operator} with the mean $\bv - \muv$ completes the proof.
 \end{proof}
 
 The derivatives in \Cref{eq:main} are explicit by \Cref{eq:dcdf}.
@@ -162,9 +158,9 @@ Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a gi
 
   For each $S$ in \Cref{eq:qehvi}, $\zv$ has $J = |S|(M+L)$ elements: $|S| M$ from \Cref{cor:qehvi} and $|S| L$ from the constraints.
   As there are at most $2^M$ vertices per hyperrectangle and $|S|^M$ choices of $i_1, \dots, i_M$, the total time is
-  \begin{equation*}
+  \begin{equation}
     O\Biggl(H \, 2^M \sum_{s=1}^Q \binom{Q}{s} s^M \bigl(s(M+L)\bigr)^M T(s(M+L))\Biggr).
-  \end{equation*}
+  \end{equation}
   Bounding $s \leq Q$ in the summand and using $\sum_{s=1}^Q \binom{Q}{s} < 2^Q$ complete the proof.
 \end{proof}
 
