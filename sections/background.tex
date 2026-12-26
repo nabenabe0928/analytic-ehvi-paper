@@ -57,11 +57,11 @@ Let $\zv \sim \N(\muv, \Sigma)$ be a $J$-dimensional Gaussian vector.
   \E\bigl[\I[\zerov \preceq \zv] \exp(\bm{t}^\top \zv)\bigr] = \exp\Bigl(\bm{t}^\top \muv + \frac{1}{2} \bm{t}^\top \Sigma \bm{t}\Bigr) \Phi(\muv + \Sigma \bm{t}; \Sigma).
   \label{eq:mgf}
 \end{equation}
-For an index set $\calI \subseteq \{1, \dots, J\}$, differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calI$ at $\bm{t} = \zerov$ yields
+For an index set $\calJ \subseteq \{1, \dots, J\}$, differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calJ$ at $\bm{t} = \zerov$ yields
 \begin{equation}
   \begin{split}
-    \Psi_{\calI}(\muv; \Sigma) & \coloneqq \E\Biggl[\I[\zerov \preceq \zv] \prod_{m \in \calI} z_m\Biggr] \\
-    & = \Biggl[\prod_{m \in \calI} \bigl(\mu_m + \Sigma_m^\top \nabla_{\muv}\bigr)\Biggr] \Phi(\muv; \Sigma),
+    \Psi_{\calJ}(\muv; \Sigma) & \coloneqq \E\Biggl[\I[\zerov \preceq \zv] \prod_{m \in \calJ} z_m\Biggr] \\
+    & = \Biggl[\prod_{m \in \calJ} \bigl(\mu_m + \Sigma_m^\top \nabla_{\muv}\bigr)\Biggr] \Phi(\muv; \Sigma),
   \end{split}
   \label{eq:operator}
 \end{equation}

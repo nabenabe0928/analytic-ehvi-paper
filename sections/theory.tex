@@ -1,7 +1,8 @@
-\section{Closed Form of the EHVI Family}
+\section{Closed Forms of the EHVI Family}
 
 Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\infty\})$ be the set of the finite vertices of the $h$-th hyperrectangle, and let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be the sign of $\bv \in \mathcal{B}_h$.
 
+% Psi is orthant moment.
 \begin{theorem}
   \label{thm:main}
   Define $\Psi_{1:M} \coloneqq \Psi_{\{1,\dots,M\}}$. For every $M \geq 1$,
@@ -27,16 +28,22 @@ The same derivation covers $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HV
 
 \begin{corollary}
   \label{cor:qehvi}
-  If the joint posterior of $\fv^{(1:Q)}$ is a non-degenerate $QM$-dimensional Gaussian,
+  Given a non-degenerate Gaussian $\fv^{(1:Q)}$,
   \begin{equation}
     \begin{split}
-      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \sum_{\emptyset \neq S \subseteq \{1, \dots, Q\}} \\
-      & \quad (-1)^{|S| + 1} \sum_{\bm{i} \in S^M} \Psi_{1:M}\bigl(\vv_{\bv}^{(S, \bm{i})}; \Sigma^{(S, \bm{i})}\bigr),
+      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \sum_{\emptyset \neq \calI \subseteq [Q]} \\
+      & \quad (-1)^{|\calI| + 1} \sum_{\bm{q}^\star \in \calI^M} \Psi_{1:M}\bigl(\vv_{\bv}^{(\calI, \bm{q}^\star)}; \Sigma^{(\calI, \bm{q}^\star)}\bigr),
     \end{split}
     \label{eq:qehvi}
   \end{equation}
-  where $\vv_{\bv}^{(S, \bm{i})}$ and $\Sigma^{(S, \bm{i})}$ are the mean and covariance matrix of $\zv_{\bv}^{(S, \bm{i})}$ that consists of $b_m - f^{(i_m)}_m$ for $m \leq M$, followed by $f^{(i_m)}_m - f^{(i)}_m$ for all $m$ and $i \in S \setminus \{i_m\}$.
-  Here, $i_m$ is the index attaining $\max_{i \in S} f^{(i)}_m$.
+  where $[Q] \coloneqq \{1, \dots, Q\}$, $\bm{q}^\star = (q_1^\star, \dots, q_M^\star)$, and $\vv_{\bv}^{(\calI, \bm{q}^\star)}$ and $\Sigma^{(\calI, \bm{q}^\star)}$ are the mean and covariance of
+  \begin{equation}
+    \bigl(\zv_{\bv}^{(\calI, \bm{q}^\star)}\bigr)_{m, q} \coloneqq
+    \begin{cases}
+      b_m - f^{(q_m^\star)}_m & (q = q_m^\star), \\
+      f^{(q_m^\star)}_m - f^{(q)}_m & (q \neq q_m^\star).
+    \end{cases}
+  \end{equation}
 \end{corollary}
 
 \begin{proof}
@@ -72,39 +79,39 @@ Every term in \Cref{thm:main} and \Cref{cor:qehvi,cor:qcehvi} is the orthant mom
 
 \begin{proposition}
   \label{prop:grad}
-  For a positive definite $\Sigma$ and $\calI \subseteq \{1, \dots, J\}$,
+  For a positive definite $\Sigma$ and $\calJ \subseteq \{1, \dots, J\}$,
   \begin{equation}
-    \frac{\partial \Psi_{\calI}(\vv; \Sigma)}{\partial v_j} =
+    \frac{\partial \Psi_{\calJ}(\vv; \Sigma)}{\partial v_j} =
     \begin{cases}
-      \Psi_{\calI \setminus \{j\}}(\vv; \Sigma) & (j \in \calI), \\
-      \phi(v_j; \Sigma_{jj}) \, \Psi_{\calI}(\vv_{-j \mid j}; \Sigma_{-j \mid j}) & (j \notin \calI),
+      \Psi_{\calJ \setminus \{j\}}(\vv; \Sigma) & (j \in \calJ), \\
+      \phi(v_j; \Sigma_{jj}) \, \Psi_{\calJ}(\vv_{-j \mid j}; \Sigma_{-j \mid j}) & (j \notin \calJ),
     \end{cases}
     \label{eq:dv}
   \end{equation}
   where the elements in $\vv_{-j \mid j}$ keep their indices in $\vv$, and
   \begin{equation}
-    \nabla_{\Sigma} \Psi_{\calI}(\vv; \Sigma) = \frac{1}{2} \nabla^2_{\vv} \Psi_{\calI}(\vv; \Sigma),
+    \nabla_{\Sigma} \Psi_{\calJ}(\vv; \Sigma) = \frac{1}{2} \nabla^2_{\vv} \Psi_{\calJ}(\vv; \Sigma),
     \label{eq:dsigma}
   \end{equation}
-  where $\nabla_{\Sigma} \Psi_{\calI}$ is the symmetric matrix satisfying $d \Psi_{\calI} = \mathrm{tr}(\nabla_{\Sigma} \Psi_{\calI} \, d\Sigma)$ for symmetric $d\Sigma$.
+  where $\nabla_{\Sigma} \Psi_{\calJ}$ is the symmetric matrix satisfying $d \Psi_{\calJ} = \mathrm{tr}(\nabla_{\Sigma} \Psi_{\calJ} \, d\Sigma)$ for symmetric $d\Sigma$.
 \end{proposition}
 
 \begin{proof}
-  We have $\Psi_{\calI}(\vv; \Sigma) = \E[\I[\zerov \preceq \vv + \bm{\varepsilon}] \prod_{m \in \calI} (v_m + \varepsilon_m)]$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$.
-  If $j \in \calI$, the factor that depends on $v_j$ is $\relu(z_j)$, whose derivative is $\I[z_j \geq 0]$.
-  If $j \notin \calI$, this factor is $\I[z_j \geq 0]$, whose derivative is the Dirac delta at $z_j = 0$.
+  We have $\Psi_{\calJ}(\vv; \Sigma) = \E[\I[\zerov \preceq \vv + \bm{\varepsilon}] \prod_{m \in \calJ} (v_m + \varepsilon_m)]$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$.
+  If $j \in \calJ$, the factor that depends on $v_j$ is $\relu(z_j)$, whose derivative is $\I[z_j \geq 0]$.
+  If $j \notin \calJ$, this factor is $\I[z_j \geq 0]$, whose derivative is the Dirac delta at $z_j = 0$.
   Hence, the derivative is the density of $z_j$ at zero times the expectation conditioned on $z_j = 0$, under which the other elements follow $\N(\vv_{-j \mid j}, \Sigma_{-j \mid j})$.
   \Cref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \vv; \Sigma) = \nabla^2_{\vv} \phi(\zv - \vv; \Sigma) / 2$ integrated over $\zv$.
 \end{proof}
 
 The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice.
-If $k \in \calI$, $\partial^2 \Psi_{\calI} / \partial v_j \partial v_k = \partial \Psi_{\calI \setminus \{k\}} / \partial v_j$.
-If $j, k \notin \calI$ and $j \neq k$, it is $\phi(v_k; \Sigma_{kk})$ times the derivative of $\Psi_{\calI}(\vv_{-k \mid k}; \Sigma_{-k \mid k})$ with respect to the element $j$.
-Finally, if $k \notin \calI$,
+If $k \in \calJ$, $\partial^2 \Psi_{\calJ} / \partial v_j \partial v_k = \partial \Psi_{\calJ \setminus \{k\}} / \partial v_j$.
+If $j, k \notin \calJ$ and $j \neq k$, it is $\phi(v_k; \Sigma_{kk})$ times the derivative of $\Psi_{\calJ}(\vv_{-k \mid k}; \Sigma_{-k \mid k})$ with respect to the element $j$.
+Finally, if $k \notin \calJ$,
 \begin{equation}
   \begin{split}
-    \frac{\partial^2 \Psi_{\calI}}{\partial v_k^2} = - & \frac{\phi(v_k; \Sigma_{kk})}{\Sigma_{kk}} \Biggl[ v_k \Psi_{\calI}(\vv_{-k \mid k}; \Sigma_{-k \mid k}) \\
-    & + \sum_{i \neq k} \Sigma_{ik} \frac{\partial \Psi_{\calI}(\vv_{-k \mid k}; \Sigma_{-k \mid k})}{\partial v_{i \mid k}} \Biggr].
+    \frac{\partial^2 \Psi_{\calJ}}{\partial v_k^2} = - & \frac{\phi(v_k; \Sigma_{kk})}{\Sigma_{kk}} \Biggl[ v_k \Psi_{\calJ}(\vv_{-k \mid k}; \Sigma_{-k \mid k}) \\
+    & + \sum_{i \neq k} \Sigma_{ik} \frac{\partial \Psi_{\calJ}(\vv_{-k \mid k}; \Sigma_{-k \mid k})}{\partial v_{i \mid k}} \Biggr].
   \end{split}
   \label{eq:diag}
 \end{equation}
@@ -114,8 +121,8 @@ In each term, $\zv = \dv - A \bm{u}$ holds for a constant vector $\dv$ and a con
 Therefore,
 \begin{equation}
   \begin{split}
-    \nabla_{\muv_{\bm{u}}} \Psi_{\calI} & = -A^\top \nabla_{\vv} \Psi_{\calI}, \\
-    \nabla_{\Sigma_{\bm{u}}} \Psi_{\calI} & = \frac{1}{2} A^\top (\nabla^2_{\vv} \Psi_{\calI}) A.
+    \nabla_{\muv_{\bm{u}}} \Psi_{\calJ} & = -A^\top \nabla_{\vv} \Psi_{\calJ}, \\
+    \nabla_{\Sigma_{\bm{u}}} \Psi_{\calJ} & = \frac{1}{2} A^\top (\nabla^2_{\vv} \Psi_{\calJ}) A.
   \end{split}
 \end{equation}
 Summing these with the signs in \Cref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
@@ -135,16 +142,16 @@ Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a gi
 \end{proposition}
 
 \begin{proof}
-  We first bound the cost of each term $\Psi_{\calI}(\vv; \Sigma)$ with $\calI = 1{:}M$ and $J$ elements in $\zv$.
-  By \Cref{eq:operator}, $\Psi_{\calI} = (v_j + \Sigma_j^\top \nabla_{\vv}) \Psi_{\calI \setminus \{j\}}$ holds for any $j \in \calI$, and substituting \Cref{eq:dv} yields
+  We first bound the cost of each term $\Psi_{\calJ}(\vv; \Sigma)$ with $\calJ = 1{:}M$ and $J$ elements in $\zv$.
+  By \Cref{eq:operator}, $\Psi_{\calJ} = (v_j + \Sigma_j^\top \nabla_{\vv}) \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, and substituting \Cref{eq:dv} yields
   \begin{equation}
     \begin{split}
-      \Psi_{\calI}(\vv; \Sigma) & = v_j \Psi_{\calI'}(\vv; \Sigma) + \sum_{k \in \calI'} \Sigma_{jk} \Psi_{\calI' \setminus \{k\}}(\vv; \Sigma) \\
-      & \quad + \sum_{k \notin \calI'} \Sigma_{jk} \, \phi(v_k; \Sigma_{kk}) \, \Psi_{\calI'}(\vv_{-k \mid k}; \Sigma_{-k \mid k}),
+      \Psi_{\calJ}(\vv; \Sigma) & = v_j \Psi_{\calJ'}(\vv; \Sigma) + \sum_{k \in \calJ'} \Sigma_{jk} \Psi_{\calJ' \setminus \{k\}}(\vv; \Sigma) \\
+      & \quad + \sum_{k \notin \calJ'} \Sigma_{jk} \, \phi(v_k; \Sigma_{kk}) \, \Psi_{\calJ'}(\vv_{-k \mid k}; \Sigma_{-k \mid k}),
     \end{split}
     \label{eq:recursion}
   \end{equation}
-  where $\calI' \coloneqq \calI \setminus \{j\}$.
+  where $\calJ' \coloneqq \calJ \setminus \{j\}$.
   We apply \Cref{eq:recursion} recursively until the product is empty, where $\Psi_{\emptyset} = \Phi$.
   Each conditioning on $z_k = 0$ comes with the removal of an element from the product, and the order of conditioning does not matter.
   Hence, with memoization, $\Phi$ is evaluated at most once for each set $C \subseteq \{1, \dots, J\}$ of conditioned elements with $|C| \leq M$, i.e., $\sum_{c=0}^M \binom{J}{c} = O(J^M)$ times.
