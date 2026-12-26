@@ -4,20 +4,17 @@ Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\inft
 
 \begin{theorem}
   \label{thm:main}
-  For every $M \geq 1$,
+  Define $\vv \coloneqq \bv - \muv$. For every $M \geq 1$,
   \begin{equation}
-    \begin{split}
-      & \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \\
-      & \qquad \Biggl[\prod_{m=1}^M \bigl(b_m - \mu_m + \Sigma_m^\top \nabla_{\bv}\bigr)\Biggr] \Phi(\bv - \muv; \Sigma),
-    \end{split}
+    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) 
+    \Biggl[\prod_{m=1}^M \bigl(v_m + \Sigma_m^\top \nabla_{\bv}\bigr)\Biggr] \Phi(\vv; \Sigma).
     \label{eq:main}
   \end{equation}
-  where $\Sigma_m$ is the $m$-th column of $\Sigma$.
 \end{theorem}
 
-The derivatives in \Cref{eq:main} are explicit by \Cref{eq:dcdf}, and the terms in the square brackets for $M = 1, 2$ are the moments in \Cref{eq:two} and above it with $\vv \coloneqq \bv - \muv$.
+The derivatives in \Cref{eq:main} are explicit by \Cref{eq:dcdf}.
 
-\begin{proof}[Proof of \Cref{thm:main}]
+\begin{proof}
   $\HVI(\{\fv\})$ is the volume of the part of the non-dominated space that $\fv$ dominates.
   Summing the volume of this part in each hyperrectangle yields
   \begin{equation}

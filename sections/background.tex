@@ -6,7 +6,8 @@
 Let $f \colon \mathcal{X} \to \R^M$ be the objective function to be minimized defined over a compact search space $\mathcal{X} \subseteq \mathbb{R}^D$, and $g \colon \mathcal{X} \to \R^L$ the outcome constraints that define the feasible region $\Omega \coloneqq \{\xv \in \mathcal{X} | g(\xv) \preceq \zerov\}$~\citep{gardner2014bayesian,gelbart2014bayesian}, where $L = 0$ if there is no constraint.
 Here, $\yv \preceq \yv'$ is the element-wise inequality, and $\yv \prec \yv'$ denotes Pareto dominance, i.e., $\yv \preceq \yv'$ and $\yv \neq \yv'$.
 BO iteratively fits a surrogate model to the history $\mathcal{D}_N \coloneqq \{(\xv_n, \yv_n, \bm{c}_n)\}_{n=1}^N$, where $\yv_n = f(\xv_n) + \bm{\epsilon}_y$ and $\bm{c}_n = g(\xv_n) + \bm{\epsilon}_c$ are noisy observations, and maximizes an acquisition function $\alpha(\xv | \mathcal{D}_N)$ to obtain the next candidate.
-For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \dots, \xv^{(Q)}]$ are suggested together using a $q$-batch acquisition function $\alpha(\xv^{(1:Q)} | \mathcal{D}_N) \colon \mathcal{X}^Q \to \R$.
+For brevity, we omit the conditioning on $\mathcal{D}_N$ in acquisition functions hereafter.
+For concurrent evaluations, $Q$ candidates $\xv^{(1:Q)} \coloneqq [\xv^{(1)}, \dots, \xv^{(Q)}]$ are suggested together using a $q$-batch acquisition function $\alpha(\xv^{(1:Q)}) \colon \mathcal{X}^Q \to \R$.
 
 \subsection{Hypervolume \& Hypervolume Improvement}
 Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed with $\bm{c}_n \preceq \zerov$ and $\rv \in \R^M$ a reference point.
