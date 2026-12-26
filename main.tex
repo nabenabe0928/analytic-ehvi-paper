@@ -75,6 +75,27 @@
 
 \section{Main Result}
 
+For example, $\E[\I[0 \leq z_1] z_1] = \mu_1 \Phi(\mu_1; \Sigma_{11}) + \Sigma_{11} \phi(\mu_1; \Sigma_{11})$, and for a two-dimensional $\zv$,
+\begin{equation}
+  \begin{split}
+    & \E\bigl[\I[\zerov \preceq \zv] z_1 z_2\bigr] \\
+    & \quad = (\mu_1 \mu_2 + \Sigma_{12}) \, \Phi(\muv; \Sigma) + \det(\Sigma) \, \phi(\muv; \Sigma) \\
+    & \qquad + \mu_2 \Sigma_{11} \, \phi(\mu_1; \Sigma_{11}) \, \Phi(\mu_{2 \mid 1}; \Sigma_{2 \mid 1}) \\
+    & \qquad + \mu_1 \Sigma_{22} \, \phi(\mu_2; \Sigma_{22}) \, \Phi(\mu_{1 \mid 2}; \Sigma_{1 \mid 2}),
+  \end{split}
+  \label{eq:two}
+\end{equation}
+where $\Sigma_{j \mid i} \coloneqq \Sigma_{jj} - \Sigma_{ji}^2 / \Sigma_{ii}$.
+For higher orders, the recursions by \citet{kan2017moments} avoid the symbolic expansion.
+To our knowledge, these results have not been used to compute EHVI.
+
+The key trick we found Differentiating \Cref{eq:mgf} at $\bm{t} = \zerov$ yields
+\begin{equation}
+    \E\Biggl[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m\Biggr] = \Biggl[\prod_{m=1}^M \bigl(\mu_m + \Sigma_m^\top \nabla_{\muv}\bigr)\Biggr] \Phi(\muv; \Sigma),
+  \label{eq:operator}
+\end{equation}
+where $\Sigma_m$ is the $m$-th column of $\Sigma$.
+
 For a vertex $\bv$ of the $h$-th hyperrectangle, i.e., $b_m \in \{\blowm, \bupm\}$, let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be its sign, which flips for each $b_m$ taken from the lower end.
 
 \begin{theorem}
