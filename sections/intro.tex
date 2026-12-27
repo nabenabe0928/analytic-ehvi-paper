@@ -12,7 +12,7 @@ Real-world engineering often requires balancing multiple competing objectives su
 These applications mostly involve costly simulations or physical tests, necessitating a sample-efficient multi-objective optimization (MO) algorithm.
 
 MO research has a relatively long history, originating from evolutionary computation~\citep{schaffer1985multiple,deb2002fast,zhang2007moea} and later expanding into Bayesian optimization (BO).
-Expected hypervolume improvement~\citep{emmerich2006single} is one of the oldest BO methods for MO along with ParEGO~\citep{knowles2006parego}, while being used most widely in practice now as found in Optuna GPSampler~\citep{watanabe2026gpsampler} and Ax/BoTorch~\citep{balandat2020botorch,olson2025ax}.
+Expected hypervolume improvement (EHVI)~\citep{emmerich2006single} is one of the oldest BO methods for MO along with ParEGO~\citep{knowles2006parego}, while being used most widely in practice now as found in Optuna GPSampler~\citep{watanabe2026gpsampler} and Ax/BoTorch~\citep{balandat2020botorch,olson2025ax}.
 A significant body of work has been conducted for EHVI since its proposal.
 One direction is efficient hypervolume calculation algorithms as surveyed by \citet{guerreiro2021hypervolume}.
 The other direction is analytical expressions of EHVI and their computational methods.
