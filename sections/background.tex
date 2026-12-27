@@ -53,7 +53,7 @@ With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from
 Let $\zv \sim \N(\muv, \Sigma)$ be a $J$-dimensional Gaussian vector.
 \citet{tallis1961moment} derived the moment generating function of a truncated multivariate Gaussian:
 \begin{equation}
-  \E\bigl[\I[\zerov \preceq \zv] \exp(\bm{t}^\top \zv)\bigr] = \exp\Bigl(\bm{t}^\top \muv + \frac{1}{2} \bm{t}^\top \Sigma \bm{t}\Bigr) \Phi(\muv + \Sigma \bm{t}; \Sigma).
+  \E\bigl[\I[\zerov \preceq \zv] \exp(\bm{t}^\top \zv)\bigr] = \exp\Bigl(\bm{t}^\top \muv + \frac{\bm{t}^\top \Sigma \bm{t}}{2}\Bigr) \Phi(\muv + \Sigma \bm{t}; \Sigma).
   \label{eq:mgf}
 \end{equation}
 Differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calJ \subseteq \{1, \dots, J\}$ at $\bm{t} = \zerov$ yields the \emph{orthant moment} $\Psi_{\calJ}(\muv; \Sigma)$
