@@ -136,14 +136,9 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
 \end{proof}
 
 The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice.
-If $k \in \calJ$, $\partial^2 \Psi_{\calJ} / \partial v_j \partial v_k = \partial \Psi_{\calJ \setminus \{k\}} / \partial v_j$.
-If $j, k \notin \calJ$ and $j \neq k$, it is $\phi(v_k; \Sigma_{kk})$ times the derivative of $\Psi_{\calJ}(\vv_{-k \mid k}; \Sigma_{-k \mid k})$ with respect to the element $j$.
-Finally, if $k \notin \calJ$,
+For its diagonal elements with $k \notin \calJ$, differentiating $\Psi_{\calJ \cup \{k\}} = (v_k + \Sigma_k^\top \nabla_{\vv}) \Psi_{\calJ}$ from \Cref{eq:operator} with respect to $v_k$ avoids differentiating $\phi$ and the conditional moments:
 \begin{equation}
-  \begin{split}
-    \frac{\partial^2 \Psi_{\calJ}}{\partial v_k^2} = - & \frac{\phi(v_k; \Sigma_{kk})}{\Sigma_{kk}} \Biggl[ v_k \Psi_{\calJ}(\vv_{-k \mid k}; \Sigma_{-k \mid k}) \\
-    & + \sum_{i \neq k} \Sigma_{ik} \frac{\partial \Psi_{\calJ}(\vv_{-k \mid k}; \Sigma_{-k \mid k})}{\partial v_{i \mid k}} \Biggr].
-  \end{split}
+  \frac{\partial^2 \Psi_{\calJ}}{\partial v_k^2} = - \frac{1}{\Sigma_{kk}} \Biggl[ v_k \frac{\partial \Psi_{\calJ}}{\partial v_k} + \sum_{i \neq k} \Sigma_{ik} \frac{\partial^2 \Psi_{\calJ}}{\partial v_i \partial v_k} \Biggr].
   \label{eq:diag}
 \end{equation}
 
@@ -173,7 +168,7 @@ Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a gi
 \end{proposition}
 
 \begin{proof}
-  We first bound the cost of each term $\Psi_{\calJ}(\vv; \Sigma)$ with $|\calJ| = M$ and $J$ elements in $\zv$.
+  We first bound the cost of each term $\Psi_{\calJ}(\vv; \Sigma)$ with $J$ elements in $\zv$.
   By \Cref{eq:operator}, $\Psi_{\calJ} = (v_j + \Sigma_j^\top \nabla_{\vv}) \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, and substituting \Cref{eq:dv} yields
   \begin{equation}
     \begin{split}
@@ -189,12 +184,9 @@ Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a gi
   For each $C$, the conditional mean and covariance take $O(J^2)$, and \Cref{eq:recursion} takes $O(J)$ for each of the at most $2^M$ products, both of which are $O(T(J))$.
   Therefore, each term takes $O(J^M T(J))$.
 
-  For each $\calI$ in \Cref{cor:qcehvi}, $\zv = \zv_{\bv, \calI}^{(\qv^\star)}$ has $J = |\calI|(M+L)$ elements: $|\calI| M$ from \Cref{thm:qehvi} and $|\calI| L$ from the constraints.
-  As there are at most $2^M$ vertices per hyperrectangle and $|\calI|^M$ choices of $\qv^\star$, the total time is
-  \begin{equation}
-    O\Biggl(H \, 2^M \sum_{s=1}^Q \binom{Q}{s} s^M \bigl(s(M+L)\bigr)^M T(s(M+L))\Biggr).
-  \end{equation}
-  Bounding $s \leq Q$ in the summand and using $\sum_{s=1}^Q \binom{Q}{s} < 2^Q$ complete the proof.
+  In \Cref{cor:qcehvi}, $\zv = \zv_{\bv, \calI}^{(\qv^\star)}$ has $J = |\calI|(M+L) \leq Q(M+L)$ elements.
+  The number of terms is at most the product of $H$ hyperrectangles, $2^M$ vertices, $2^Q$ subsets $\calI$, and $Q^M$ choices of $\qv^\star$.
+  Multiplying this by the cost of each term for a fixed $M$ completes the proof.
 \end{proof}
 
 For $Q = 1$ and $L = 0$, \Cref{eq:complexity} reduces to $O(H)$ for a fixed $M$, i.e., linear in the number of hyperrectangles.

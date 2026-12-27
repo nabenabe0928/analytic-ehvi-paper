@@ -45,7 +45,7 @@ Major BO frameworks such as Ax/BoTorch~\citep{balandat2020botorch,olson2025ax} a
   Note that although Optuna is best known for TPE~\citep{watanabe2023tree} and its MO~\citep{ozaki2020multiobjective,ozaki2022multiobjective} and constrained~\citep{watanabe2022c,watanabe2026optuna} variants, GPSampler~\citep{watanabe2026gpsampler} supports EHVI.
 } also adopt these extensions.
 Importantly, practitioners need to implement the EHVI family using Monte-Carlo integration, necessitating soft operators such as softmax, softplus, and sigmoid that introduce inherent bias in exchange for differentiability.
-Recently, \citet{watanabe2026no} reported 
+% Recently, \citet{watanabe2026no} reported 
 
 \subsection{Moment of Truncated Multivariate Gaussian Distribution}
 We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$ with a positive definite covariance $\Sigma$, respectively.
