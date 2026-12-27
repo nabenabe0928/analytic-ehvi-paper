@@ -27,37 +27,36 @@ For a one-dimensional $\zv$, applying $\mathcal{A}_1$ to $\Phi$ yields
 \end{equation}
 
 \paragraph{Two-Dimensional Case.}
-For a two-dimensional $\zv$, we first have
+For a two-dimensional $\zv$, let $\Sigma_{j \mid i}$ be the $(j,j)$-th element of $\Sigma_{-i \mid i}$ for $(i, j) \in \{(1, 2), (2, 1)\}$.
+We also let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$ and $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
+By \Cref{eq:dcdf}, $\partial \Phi / \partial \mu_i = \phi_i \Phi_{j \mid i}$, so we have
 \begin{equation}
-  \Psi_{\{2\}} = \mathcal{A}_2 \Phi = \mu_2 \Phi + \Sigma_{12} \frac{\partial \Phi}{\partial \mu_1} + \Sigma_{22} \frac{\partial \Phi}{\partial \mu_2},
+  \Psi_{\{2\}} = \mathcal{A}_2 \Phi = \mu_2 \Phi + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2},
+  \label{eq:first-moment}
 \end{equation}
 where we omit the arguments $(\muv; \Sigma)$.
-Applying $\mathcal{A}_1$ to this, we have
+Applying $\mathcal{A}_1$ to each term gives
 \begin{equation}
-  \begin{split}
-    \Psi_{\{1, 2\}} = \mathcal{A}_1 \Psi_{\{2\}}
-    & = (\mu_1 \mu_2 + \Sigma_{12}) \Phi
-      + (\mu_1 \Sigma_{12} + \mu_2 \Sigma_{11}) \frac{\partial \Phi}{\partial \mu_1}
-      + (\mu_1 \Sigma_{22} + \mu_2 \Sigma_{12}) \frac{\partial \Phi}{\partial \mu_2} \\
-    & \quad + \Sigma_{11} \Sigma_{12} \frac{\partial^2 \Phi}{\partial \mu_1^2}
-      + (\Sigma_{11} \Sigma_{22} + \Sigma_{12}^2) \frac{\partial^2 \Phi}{\partial \mu_1 \partial \mu_2}
-      + \Sigma_{12} \Sigma_{22} \frac{\partial^2 \Phi}{\partial \mu_2^2}.
-  \end{split}
-  \label{eq:two-operator}
+  \mathcal{A}_1 (\mu_2 \Phi) = \mu_2 \mathcal{A}_1 \Phi + \Sigma_{12} \Phi = \mu_1 \mu_2 \Phi + \Sigma_{12} \Phi + \mu_2 (\Sigma_{11} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{12} \, \phi_2 \Phi_{1 \mid 2}).
 \end{equation}
-Let $\Sigma_{j \mid i}$ be the $(j,j)$-th element of $\Sigma_{-i \mid i}$.
-For $(i, j) \in \{(1, 2), (2, 1)\}$, \Cref{eq:dcdf} gives
+For the other terms, differentiating $\phi_i \Phi_{j \mid i}$ yields
 \begin{equation}
-  \frac{\partial \Phi}{\partial \mu_i} = \phi(\mu_i; \Sigma_{ii}) \, \Phi(\mu_{j \mid i}; \Sigma_{j \mid i}), \quad
-  \frac{\partial^2 \Phi}{\partial \mu_i \partial \mu_j} = \phi(\muv; \Sigma), \quad
-  \frac{\partial^2 \Phi}{\partial \mu_i^2} = - \frac{1}{\Sigma_{ii}} \Bigl(\mu_i \frac{\partial \Phi}{\partial \mu_i} + \Sigma_{12} \, \phi(\muv; \Sigma)\Bigr).
+  \frac{\partial (\phi_i \Phi_{j \mid i})}{\partial \mu_i} = - \frac{\mu_i \, \phi_i \Phi_{j \mid i} + \Sigma_{12} \, \phi(\muv; \Sigma)}{\Sigma_{ii}}, \quad
+  \frac{\partial (\phi_i \Phi_{j \mid i})}{\partial \mu_j} = \phi(\muv; \Sigma),
 \end{equation}
-Substituting these into \Cref{eq:two-operator} yields
+and hence we have
+\begin{equation}
+  \begin{aligned}
+    \mathcal{A}_1 (\phi_1 \Phi_{2 \mid 1}) & = 0, \\
+    \Sigma_{22} \mathcal{A}_1 (\phi_2 \Phi_{1 \mid 2}) & = (\mu_1 \Sigma_{22} - \mu_2 \Sigma_{12}) \, \phi_2 \Phi_{1 \mid 2} + |\Sigma| \, \phi(\muv; \Sigma).
+  \end{aligned}
+\end{equation}
+Summing up $\mathcal{A}_1$ applied to the three terms in \Cref{eq:first-moment}, we obtain
 \begin{equation}
   \begin{aligned}
     \Psi_{\{1, 2\}}(\muv; \Sigma)
     &= (\mu_1 \mu_2 + \Sigma_{12}) \, \Phi(\muv; \Sigma) + |\Sigma| \, \phi(\muv; \Sigma) \\
-    & \quad + \mu_2 \Sigma_{11} \, \phi(\mu_1; \Sigma_{11}) \, \Phi(\mu_{2 \mid 1}; \Sigma_{2 \mid 1}) + \mu_1 \Sigma_{22} \, \phi(\mu_2; \Sigma_{22}) \, \Phi(\mu_{1 \mid 2}; \Sigma_{1 \mid 2}).
+    & \quad + \mu_2 \Sigma_{11} \, \phi_1 \Phi_{2 \mid 1} + \mu_1 \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
   \end{aligned}
   \label{eq:two}
 \end{equation}
