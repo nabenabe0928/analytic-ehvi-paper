@@ -1,0 +1,68 @@
+\section{Expansion of Orthant Moments}
+\label{app:orthant}
+We restate \Cref{eq:operator}:
+\begin{equation*}
+  \Psi_{\calJ}(\muv; \Sigma) = \Biggl[\prod_{j \in \calJ} \Bigl(\mu_j + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial}{\partial \mu_i}\Bigr)\Biggr] \Phi(\muv; \Sigma).
+  \tag{\ref{eq:operator}}
+\end{equation*}
+Each factor in this equation is a differential operator $\mathcal{A}_j$ that maps a function $F$ of $\muv$ to
+\begin{equation}
+  \mathcal{A}_j F \coloneqq \mu_j F + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial F}{\partial \mu_i}.
+  \label{eq:single-operator}
+\end{equation}
+The product in \Cref{eq:operator} denotes the composition of these operators, so each derivative also acts on the factors $\mu_k$ introduced by the operators applied before.
+Since $\mathcal{A}_j \mathcal{A}_k F - \mathcal{A}_k \mathcal{A}_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the order of the operators does not matter.
+Therefore, $\Psi_{\calJ} = \mathcal{A}_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
+
+\paragraph{One-Dimensional Case.}
+For a one-dimensional $\zv$, applying $\mathcal{A}_1$ to $\Phi$ yields
+\begin{equation}
+  \Psi_{\{1\}}(\mu_1; \Sigma_{11}) = \mu_1 \Phi(\mu_1; \Sigma_{11}) + \Sigma_{11} \phi(\mu_1; \Sigma_{11}).
+\end{equation}
+
+\paragraph{Two-Dimensional Case.}
+For a two-dimensional $\zv$, we first have
+\begin{equation}
+  \Psi_{\{2\}} = \mathcal{A}_2 \Phi = \mu_2 \Phi + \Sigma_{12} \frac{\partial \Phi}{\partial \mu_1} + \Sigma_{22} \frac{\partial \Phi}{\partial \mu_2},
+\end{equation}
+where we omit the arguments $(\muv; \Sigma)$.
+Applying $\mathcal{A}_1$ to this and using $\partial \mu_2 / \partial \mu_1 = 0$ and $\partial \mu_2 / \partial \mu_2 = 1$, we have
+\begin{equation}
+  \begin{split}
+    \Psi_{\{1, 2\}} = \mathcal{A}_1 \Psi_{\{2\}}
+    & = (\mu_1 \mu_2 + \Sigma_{12}) \Phi
+      + (\mu_1 \Sigma_{12} + \mu_2 \Sigma_{11}) \frac{\partial \Phi}{\partial \mu_1}
+      + (\mu_1 \Sigma_{22} + \mu_2 \Sigma_{12}) \frac{\partial \Phi}{\partial \mu_2} \\
+    & \quad + \Sigma_{11} \Sigma_{12} \frac{\partial^2 \Phi}{\partial \mu_1^2}
+      + (\Sigma_{11} \Sigma_{22} + \Sigma_{12}^2) \frac{\partial^2 \Phi}{\partial \mu_1 \partial \mu_2}
+      + \Sigma_{12} \Sigma_{22} \frac{\partial^2 \Phi}{\partial \mu_2^2}.
+  \end{split}
+  \label{eq:two-operator}
+\end{equation}
+Let $\Sigma_{j \mid i}$ be the $(j,j)$-th element of $\Sigma_{-i \mid i}$.
+For $(i, j) \in \{(1, 2), (2, 1)\}$, \Cref{eq:dcdf} gives
+\begin{equation}
+  \frac{\partial \Phi}{\partial \mu_i} = \phi(\mu_i; \Sigma_{ii}) \, \Phi(\mu_{j \mid i}; \Sigma_{j \mid i}), \quad
+  \frac{\partial^2 \Phi}{\partial \mu_i \partial \mu_j} = \phi(\muv; \Sigma), \quad
+  \frac{\partial^2 \Phi}{\partial \mu_i^2} = - \frac{1}{\Sigma_{ii}} \Bigl(\mu_i \frac{\partial \Phi}{\partial \mu_i} + \Sigma_{12} \, \phi(\muv; \Sigma)\Bigr).
+\end{equation}
+Substituting these into \Cref{eq:two-operator} yields
+\begin{equation}
+  \begin{aligned}
+    \Psi_{\{1, 2\}}(\muv; \Sigma)
+    &= (\mu_1 \mu_2 + \Sigma_{12}) \, \Phi(\muv; \Sigma) + |\Sigma| \, \phi(\muv; \Sigma) \\
+    & \quad + \mu_2 \Sigma_{11} \, \phi(\mu_1; \Sigma_{11}) \, \Phi(\mu_{2 \mid 1}; \Sigma_{2 \mid 1}) \\
+    & \quad + \mu_1 \Sigma_{22} \, \phi(\mu_2; \Sigma_{22}) \, \Phi(\mu_{1 \mid 2}; \Sigma_{1 \mid 2}).
+  \end{aligned}
+  \label{eq:two}
+\end{equation}
+
+\paragraph{Diagonal Case.}
+If $\Sigma$ is diagonal, $\mathcal{A}_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
+As each operator acts only on the corresponding factor, we have
+\begin{equation}
+  \Psi_{\calJ}(\muv; \Sigma) = \prod_{j \in \calJ} \Psi_{\{1\}}(\mu_j; \Sigma_{jj}) \prod_{i \notin \calJ} \Phi(\mu_i; \Sigma_{ii}).
+\end{equation}
+
+\paragraph{Higher Orders.}
+The moments of higher orders can be expanded recursively by \Cref{eq:recursion}.
