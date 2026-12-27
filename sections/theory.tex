@@ -53,7 +53,7 @@ The same derivation covers $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HV
   \end{equation}
   where $\max$ is taken element-wise.
   Hence, the proof of \Cref{thm:main} with $f_m$ replaced by $\max_{q \in \calI} f^{(q)}_m$ requires $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calI} f^{(q)}_m)]$ for each $\calI$.
-  Since $\max_{q \in \calI} f^{(q)}_m$ is not Gaussian, we split into cases by its maximizer $q_m^\star = \argmax_{q \in \calI} f^{(q)}_m$.
+  Since $\max_{q \in \calI} f^{(q)}_m$ is not Gaussian, we split into cases by which $q_m^\star \in \calI$ attains the maximum.
   Ties have probability zero by non-degeneracy, so exactly one $q_m^\star$ attains the maximum almost surely.
   By \Cref{eq:z-in-qehvi-cor}, $\relu(b_m - \max_{q \in \calI} f^{(q)}_m)$ equals:
   \begin{equation}
@@ -66,7 +66,7 @@ The same derivation covers $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HV
           b_m \geq f^{(q_m^\star)}_m
         }
       }
-      \Biggr) (\zv_{\bv}^{(\calI, \qv^\star)})_{m, q}.
+      \Biggr) (\zv_{\bv}^{(\calI, \qv^\star)})_{m, q_m^\star}.
   \end{equation}
   Taking the product over $m$ and the expectation, we have
   \begin{equation}
