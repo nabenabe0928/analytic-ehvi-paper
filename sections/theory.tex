@@ -28,6 +28,23 @@ Our key observation is that each box-wise HVI contribution can be expressed as a
   As $\relu(z_m) = \I[0 \leq z_m] z_m$, each expectation equals $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m] = \Psi_{[M]}(\bv - \muv; \Sigma)$, which completes the proof.
 \end{proof}
 
+For independent objectives, \Cref{thm:main} recovers the known exact EHVI~\citep{emmerich2011hypervolume,yang2019efficient}.
+
+\begin{corollary}
+  \label{cor:independent}
+  Let $\Sigma$ be diagonal, and $\psi_m(b) \coloneqq \Psi_{\{1\}}(b - \mu_m; \Sigma_{mm})$ with $\psi_m(-\infty) \coloneqq 0$.
+  Then
+  \begin{equation}
+    \aEHVI(\xv) = \sum_{h=1}^H \prod_{m=1}^M \bigl(\psi_m(\bupm) - \psi_m(\blowm)\bigr).
+    \label{eq:independent}
+  \end{equation}
+\end{corollary}
+\begin{proof}
+  As $f_1, \dots, f_M$ are independent, $\Psi_{[M]}(\bv - \muv; \Sigma) = \prod_{m=1}^M \psi_m(b_m)$.
+  Substituting this into \Cref{eq:main} and factorizing the signed sum over $\bv \in \mathcal{B}_h$ complete the proof.
+\end{proof}
+Note that $\psi_m(b) = \E[\relu(b - f_m)]$ is the expected improvement of the $m$-th objective over the threshold $b$.
+
 \subsection{$q$EHVI}
 We extend \Cref{thm:main} to $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\fv^{(1:Q)})]$, where $\fv^{(1:Q)} \coloneqq \{\fv^{(1)}, \dots, \fv^{(Q)}\}$ and $\fv^{(q)}$ is the objective fantasy at $\xv^{(q)}$.
 $q$EHVI must handle a non-Gaussian random variable---$\max_{q\in \calI} \fv^{(q)}$ introduced by the inclusion-exclusion principle, precluding a direct application of \Cref{thm:main}.
