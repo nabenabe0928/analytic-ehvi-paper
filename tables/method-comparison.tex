@@ -2,7 +2,7 @@
   \caption{
     Comparison of investigated closed forms for EHVI.
     Our constraint handling is exact even if objectives and constraints are correlated, and gradients are with respect to the posterior mean and full covariance for any number of objectives.
-    See the main text for details of \pmark.
+    For \citet{shah2016pareto,rahat2022efficient}, \pmark~indicates that they provide approximations rather than closed forms; for \citet{yang2019multi,deng2025expected}, it indicates that gradients are provided only for $M=2$ and $M=2,3$, respectively.
   }
   \label{tab:method-comparison}
   \begin{center}
@@ -16,7 +16,7 @@
       \citet{shah2016pareto} & \pmark & \xmark & \xmark & \pmark \\
       \citet{yang2019multi} & \xmark & \xmark & \xmark & \pmark \\
       \citet{rahat2022efficient} & \pmark & \xmark & \xmark & \xmark \\
-      \citet{deng2025expected} & \xmark & \pmark & \xmark & \pmark \\
+      \citet{deng2025expected} & \xmark & \cmark & \xmark & \pmark \\
       \midrule
       \textbf{Ours} & \cmark & \cmark & \cmark & \cmark \\
       \bottomrule
