@@ -10,9 +10,15 @@ Each factor in this equation is a differential operator $\mathcal{A}_j$ that map
   \mathcal{A}_j F \coloneqq \mu_j F + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial F}{\partial \mu_i}.
   \label{eq:single-operator}
 \end{equation}
-The product in \Cref{eq:operator} denotes the composition of these operators, so each derivative also acts on the factors $\mu_k$ introduced by the operators applied before.
-Since $\mathcal{A}_j \mathcal{A}_k F - \mathcal{A}_k \mathcal{A}_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the order of the operators does not matter.
+Since $\mathcal{A}_j \mathcal{A}_k F - \mathcal{A}_k \mathcal{A}_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the operators are commutative.
 Therefore, $\Psi_{\calJ} = \mathcal{A}_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
+
+\paragraph{Diagonal Case.}
+If $\Sigma$ is diagonal, $\mathcal{A}_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
+As each operator acts only on the corresponding factor, i.e., $\mathcal{A}_j \Phi(\mu_j; \Sigma_{jj}) = \Psi_{\{1\}}(\mu_j; \Sigma_{jj})$, we have
+\begin{equation}
+  \Psi_{\calJ}(\muv; \Sigma) = \prod_{j \in \calJ} \Psi_{\{1\}}(\mu_j; \Sigma_{jj}) \prod_{i \notin \calJ} \Phi(\mu_i; \Sigma_{ii}).
+\end{equation}
 
 \paragraph{One-Dimensional Case.}
 For a one-dimensional $\zv$, applying $\mathcal{A}_1$ to $\Phi$ yields
@@ -26,7 +32,7 @@ For a two-dimensional $\zv$, we first have
   \Psi_{\{2\}} = \mathcal{A}_2 \Phi = \mu_2 \Phi + \Sigma_{12} \frac{\partial \Phi}{\partial \mu_1} + \Sigma_{22} \frac{\partial \Phi}{\partial \mu_2},
 \end{equation}
 where we omit the arguments $(\muv; \Sigma)$.
-Applying $\mathcal{A}_1$ to this and using $\partial \mu_2 / \partial \mu_1 = 0$ and $\partial \mu_2 / \partial \mu_2 = 1$, we have
+Applying $\mathcal{A}_1$ to this, we have
 \begin{equation}
   \begin{split}
     \Psi_{\{1, 2\}} = \mathcal{A}_1 \Psi_{\{2\}}
@@ -55,13 +61,6 @@ Substituting these into \Cref{eq:two-operator} yields
     & \quad + \mu_1 \Sigma_{22} \, \phi(\mu_2; \Sigma_{22}) \, \Phi(\mu_{1 \mid 2}; \Sigma_{1 \mid 2}).
   \end{aligned}
   \label{eq:two}
-\end{equation}
-
-\paragraph{Diagonal Case.}
-If $\Sigma$ is diagonal, $\mathcal{A}_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
-As each operator acts only on the corresponding factor, we have
-\begin{equation}
-  \Psi_{\calJ}(\muv; \Sigma) = \prod_{j \in \calJ} \Psi_{\{1\}}(\mu_j; \Sigma_{jj}) \prod_{i \notin \calJ} \Phi(\mu_i; \Sigma_{ii}).
 \end{equation}
 
 \paragraph{Higher Orders.}
