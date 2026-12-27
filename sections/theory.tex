@@ -52,14 +52,11 @@ The same derivation covers $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HV
   \end{equation}
   where $\max$ is taken element-wise.
   Hence, the proof of \Cref{thm:main} with $f_m$ replaced by $\max_{q \in \calI} f^{(q)}_m$ requires $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calI} f^{(q)}_m)]$ for each $\calI$.
-  Since $\max_{q \in \calI} f^{(q)}_m$ is not Gaussian, we split into cases by its maximizer $q_m^\star \in \calI$.
-  Ties have probability zero by non-degeneracy, so exactly one $q_m^\star$ attains the maximum almost surely, and on this case the maximum equals $f^{(q_m^\star)}_m$.
-  The case and the positivity of $\relu$ are together expressed by $(\zv_{\bv}^{(\calI, \bm{q}^\star)})_{m,q} \geq 0$ for all $q \in \calI$, and hence
+  Since $\max_{q \in \calI} f^{(q)}_m$ is not Gaussian, we split into cases by its maximizer $q_m^\star = \argmax_{q \in \calI} f^{(q)}_m$.
+  Ties have probability zero by non-degeneracy, so exactly one $q_m^\star$ attains the maximum almost surely.
+  The case and the positivity of $\relu$ are together expressed by $(\zv_{\bv}^{(\calI, \bm{q}^\star)})_{m,q} \geq 0$ for all $q \in \calI$, and hence $\relu(b_m - \max_{q \in \calI} f^{(q)}_m)$ equals:
   \begin{equation}
-    \begin{split}
-      & \relu\bigl(b_m - \max_{q \in \calI} f^{(q)}_m\bigr) \\
-      & = \sum_{q_m^\star \in \calI} \Biggl( \prod_{q \in \calI} \I\bigl[(\zv_{\bv}^{(\calI, \bm{q}^\star)})_{m,q} \geq 0\bigr] \Biggr) (\zv_{\bv}^{(\calI, \bm{q}^\star)})_{m, q_m^\star}.
-    \end{split}
+      \sum_{q_m^\star \in \calI} \Biggl( \prod_{q \in \calI} \I\bigl[(\zv_{\bv}^{(\calI, \bm{q}^\star)})_{m,q} \geq 0\bigr] \Biggr) (\zv_{\bv}^{(\calI, \bm{q}^\star)})_{m, q_m^\star}.
   \end{equation}
   Taking the product over $m$ and the expectation, we have
   \begin{equation}
