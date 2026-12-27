@@ -18,7 +18,7 @@ Let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\inft
   \end{equation}
   Summing this over $h$ and taking the expectation, we have
   \begin{equation}
-    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \E_{\fv}\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
+    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \E\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
   \end{equation}
   Let $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$.
   As $\relu(z_m) = \I[0 \leq z_m] z_m$, each expectation equals $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m] = \Psi_{[M]}(\bv - \muv; \Sigma)$, which completes the proof.
