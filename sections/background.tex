@@ -60,11 +60,10 @@ Differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calJ \subset
 \begin{equation}
   \begin{split}
     \Psi_{\calJ}(\muv; \Sigma) & \coloneqq \E\Biggl[\I[\zerov \preceq \zv] \prod_{j \in \calJ} z_j\Biggr] \\
-    & = \Biggl[\prod_{j \in \calJ} \bigl(\mu_j + \Sigma_j^\top \nabla_{\muv}\bigr)\Biggr] \Phi(\muv; \Sigma),
+    & = \Biggl[\prod_{j \in \calJ} \Bigl(\mu_j + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial}{\partial \mu_i}\Bigr)\Biggr] \Phi(\muv; \Sigma).
   \end{split}
   \label{eq:operator}
 \end{equation}
-where $\Sigma_j$ is the $j$-th column of $\Sigma$.
 The derivatives in \Cref{eq:operator} only require $\phi$, $\Phi$, and
 \begin{equation}
   \frac{\partial \Phi(\muv; \Sigma)}{\partial \mu_i} = \phi(\mu_i; \Sigma_{ii}) \, \Phi(\muv_{-i \mid i}; \Sigma_{-i \mid i}),

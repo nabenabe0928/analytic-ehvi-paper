@@ -153,7 +153,7 @@ Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a gi
 
 \begin{proof}
   We first bound the cost of each term $\Psi_{\calJ}(\vv; \Sigma)$ with $J$ elements in $\zv$.
-  By \Cref{eq:operator}, $\Psi_{\calJ} = (v_j + \Sigma_j^\top \nabla_{\vv}) \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, and substituting \Cref{eq:dv} yields
+  By \Cref{eq:operator}, $\Psi_{\calJ} = (v_j + \sum_{i=1}^{J} \Sigma_{ij} \, \partial / \partial v_i) \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, and substituting \Cref{eq:dv} yields
   \begin{equation}
     \begin{split}
       \Psi_{\calJ}(\vv; \Sigma) & = v_j \Psi_{\calJ'}(\vv; \Sigma) + \sum_{k \in \calJ'} \Sigma_{jk} \Psi_{\calJ' \setminus \{k\}}(\vv; \Sigma) \\
