@@ -135,23 +135,7 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
   \Cref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \vv; \Sigma) = \nabla^2_{\vv} \phi(\zv - \vv; \Sigma) / 2$ integrated over $\zv$.
 \end{proof}
 
-The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice.
-For its diagonal elements with $k \notin \calJ$, differentiating $\Psi_{\calJ \cup \{k\}} = (v_k + \Sigma_k^\top \nabla_{\vv}) \Psi_{\calJ}$ from \Cref{eq:operator} with respect to $v_k$ avoids differentiating $\phi$ and the conditional moments:
-\begin{equation}
-  \frac{\partial^2 \Psi_{\calJ}}{\partial v_k^2} = - \frac{1}{\Sigma_{kk}} \Biggl[ v_k \frac{\partial \Psi_{\calJ}}{\partial v_k} + \sum_{i \neq k} \Sigma_{ik} \frac{\partial^2 \Psi_{\calJ}}{\partial v_i \partial v_k} \Biggr].
-  \label{eq:diag}
-\end{equation}
-
-Let $\bm{u} \in \R^{Q(M+L)}$ stack the objective and constraint values of the $Q$ candidates, and let $\bm{u} \sim \N(\muv_{\bm{u}}, \Sigma_{\bm{u}})$.
-In each term, $\zv = \dv - A \bm{u}$ holds for a constant vector $\dv$ and a constant matrix $A$, so $\vv = \dv - A \muv_{\bm{u}}$ and $\Sigma = A \Sigma_{\bm{u}} A^\top$.
-Therefore,
-\begin{equation}
-  \begin{split}
-    \nabla_{\muv_{\bm{u}}} \Psi_{\calJ} & = -A^\top \nabla_{\vv} \Psi_{\calJ}, \\
-    \nabla_{\Sigma_{\bm{u}}} \Psi_{\calJ} & = \frac{1}{2} A^\top (\nabla^2_{\vv} \Psi_{\calJ}) A.
-  \end{split}
-\end{equation}
-Summing these with the signs in \Cref{eq:qehvi} yields the gradients of $\aqCEHVI$, and the chain rule through $\muv_{\bm{u}}$ and $\Sigma_{\bm{u}}$ gives the gradient with respect to the candidates.
+The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice, and the gradients of the EHVI family follow by the chain rule.
 
 \section{Computational Complexity}
 
