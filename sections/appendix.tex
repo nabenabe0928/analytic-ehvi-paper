@@ -62,7 +62,7 @@ Higher-order moments can be computed analogously using the recurrence relation i
 \caption{Memoized Recursive Computation of $\Psi_{\calJ}(\muv; \Sigma)$}
 \label{alg:orthant-memo}
 \begin{algorithmic}[1]
-  \ENSURE Orthant moment $\Psi_{\calJ}(\muv; \Sigma)$ \# $\muv, \Sigma$ indexed by $[J] \setminus \calC$ (initially $\calC = \emptyset$), index set $\calJ \subseteq [J] \setminus \calC$ (initially $[J]$).
+  \ENSURE Orthant moment $\Psi_{\calJ}(\muv; \Sigma)$ \# $\muv, \Sigma$ indexed by $[J] \setminus \calC$ (initially $\calC = \emptyset$), active index set $\calJ \subseteq [J] \setminus \calC$.
   \STATE \textbf{if} $(\calJ, \calC) \in \texttt{memo}$ \textbf{then return} $\texttt{memo}[\calJ, \calC]$
   \STATE \textbf{if} $\calJ = \emptyset$ \textbf{then return} $\texttt{memo}[\calJ, \calC] \gets \Phi(\muv; \Sigma)$ ($1$ if $\calC = [J]$)
   \STATE Choose any $j \in \calJ$; $\calJ^\prime \gets \calJ \setminus \{j\}$; $v \gets \mu_j \, \Psi_{\calJ^\prime}(\muv; \Sigma)$
@@ -70,8 +70,8 @@ Higher-order moments can be computed analogously using the recurrence relation i
     \STATE $v \gets v + \Sigma_{jk} \, \Psi_{\calJ^\prime \setminus \{k\}}(\muv; \Sigma)$
   \ENDFOR
   \FOR{$k \in [J] \setminus (\calC \cup \calJ^\prime)$}
-    \STATE If $(\calJ^\prime, \calC \cup \{k\}) \notin \texttt{memo}$, compute $\muv_{-k \mid k}$ and $\Sigma_{-k \mid k}$ (indexed by $[J] \setminus (\calC \cup \{k\})$; see \Cref{eq:dcdf}); otherwise reuse $\texttt{memo}[\calJ^\prime, \calC \cup \{k\}]$
-    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}; \Sigma_{-k \mid k})$
+    \STATE \# Reuse $\texttt{memo}[\calJ^\prime, \calC \cup \{k\}]$ if available
+    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}; \Sigma_{-k \mid k})$ \# $\muv_{-k \mid k}$ and $\Sigma_{-k \mid k}$ are indexed by $[J] \setminus (\calC \cup \{k\})$; see \Cref{eq:dcdf} as well
   \ENDFOR
   \STATE \textbf{return} $\texttt{memo}[\calJ, \calC] \gets v$
 \end{algorithmic}

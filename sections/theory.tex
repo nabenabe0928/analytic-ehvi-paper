@@ -169,21 +169,10 @@ We first bound the cost of evaluating the orthant moment $\Psi_{\calJ}(\muv; \Si
 \end{lemma}
 
 \begin{proof}
-  We apply the recurrence in \Cref{eq:recursion} of \Cref{app:orthant} bottom-up.
-  Each subproblem is indexed by $(C, \calJ')$, where $C \subseteq [J]$ is the set of variables conditioned on $z_k = 0$ and $\calJ' \subseteq \calJ \setminus C$ is the remaining product set, evaluating $\Psi_{\calJ'}(\muv_{-C \mid C}; \Sigma_{-C \mid C})$ (with base case $\Phi(\muv_{-C \mid C}; \Sigma_{-C \mid C})$ for $\calJ' = \emptyset$, or $1$ if $C = [J]$).
-  Each step removes one element from $\calJ'$ and either removes another or conditions on one variable, preserving $|C| + |\calJ'| \leq K$; moreover, conditioning order does not affect the Gaussian conditional distribution.
-
-  Since $\sum_{c=0}^{m} \binom{J}{c} \leq \sum_{c=0}^{m} J^c / c! \leq J^m \sum_{c=0}^{m} 1/c! < e J^m$ for $J \geq 1$, there are fewer than $e J^K$ subsets $C$ with $|C| \leq K$, and the number of reachable pairs $(C, \calJ')$ is at most
-  \begin{equation}
-    \sum_{r=0}^{K} \binom{K}{r} \sum_{c=0}^{K-r} \binom{J}{c}
-    < e \sum_{r=0}^{K} \binom{K}{r} J^{K-r}
-    = e(J+1)^K < e^2 J^K,
-  \end{equation}
-  using $K \leq J$ in the last step.
-
-  First, processing $C$ in increasing order of $|C|$, each $(\muv_{-C \mid C}, \Sigma_{-C \mid C})$ is updated from a parent $C \setminus \{j\}$ in $O(J^2)$ time and its base-case CDF $\Phi$ is evaluated in $\tau(J - |C|) \leq \tau(J)$ time; since $\tau(J) = \Omega(J^2)$, this costs $O(J^K \tau(J))$ in total.
-  Second, processing $(C, \calJ')$ in decreasing $|C|$ and increasing $|\calJ'|$ ensures all dependencies are already computed.
-  Each recurrence sums over at most $J$ terms in $O(JK) = O(J^2)$ time (including $O(K)$ lookup via a trie over sorted index lists), yielding $O(J^K \cdot J^2) = O(J^K \tau(J))$.
+  In \Cref{alg:orthant-memo}, each subproblem $(\calJ^\prime, \calC)$ evaluates $\Psi_{\calJ^\prime}(\muv_{-\calC \mid \calC}; \Sigma_{-\calC \mid \calC})$ with $\calJ^\prime \subseteq \calJ$, $\calC \subseteq [J] \setminus \calJ^\prime$, and $|\calJ^\prime| + |\calC| \leq K$.
+  Since $\sum_{k=0}^{K} \binom{J}{k} \leq \sum_{k=0}^{K} J^K/k! < e J^K$, there are fewer than $e J^K$ subsets $\calC$, and $\sum_{r=0}^{K} \binom{K}{r} e J^{K-r} = e(J+1)^K \leq e^2 J^K$ reachable states $(\calJ^\prime, \calC)$ as $K \leq J$.
+  Caching $(\muv_{-\calC \mid \calC}, \Sigma_{-\calC \mid \calC})$ and $\Phi(\muv_{-\calC \mid \calC}; \Sigma_{-\calC \mid \calC})$ per $\calC$ takes $O(J^2 + \tau(J)) = O(\tau(J))$ time each, totaling $O(J^K \tau(J))$.
+  Each state $(\calJ^\prime, \calC)$ then aggregates $O(J)$ memoized terms in $O(JK) = O(J^2)$ time, yielding $O(J^K \tau(J))$ overall.
 \end{proof}
 
 \begin{proposition}
