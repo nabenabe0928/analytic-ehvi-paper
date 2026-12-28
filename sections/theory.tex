@@ -160,16 +160,15 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
 
 \subsection{Computational Complexity}
 
-Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a given numerical precision, where $T$ is non-decreasing and $T(J) = \Omega(J^2)$ as $\Sigma$ has $J^2$ elements.
+Let $\tau(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF, where $\tau(J) = \Omega(J^2)$ because $\Sigma \in \mathbb{R}^{J \times J}$.
 
 \begin{proposition}
   \label{prop:complexity}
-  Given the box decomposition and the joint posterior of $\{\fv^{(q)}, \gv^{(q)}\}_{q=1}^Q$, $\aqCEHVI(\xv^{(1:Q)})$ in \Cref{cor:qcehvi} is computed for a fixed $M$ in
+  Given the joint posterior of $\{\fv^{(q)}, \gv^{(q)}\}_{q=1}^Q$ and the box decomposition, $\aqCEHVI(\xv^{(1:Q)})$ is computed in
   \begin{equation}
-    O\bigl(H \, 2^Q Q^{2M} (M+L)^M \, T(Q(M+L))\bigr),
+    O\bigl(H \, 2^Q Q^{2M} (M+L)^M \, \tau(Q(M+L))\bigr).
     \label{eq:complexity}
   \end{equation}
-  where $H = O(K^{\lfloor M/2 \rfloor})$.
 \end{proposition}
 
 \begin{proof}
@@ -177,8 +176,8 @@ Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a gi
   We apply the recurrence relation in \Cref{eq:recursion} of \Cref{app:orthant}, with $\muv = \vv$, recursively until the product is empty, where $\Psi_{\emptyset} = \Phi$.
   Each conditioning on $z_k = 0$ comes with the removal of an element from the product, and the order of conditioning does not matter.
   Hence, with memoization, $\Phi$ is evaluated at most once for each set $C \subseteq \{1, \dots, J\}$ of conditioned elements with $|C| \leq M$, i.e., $\sum_{c=0}^M \binom{J}{c} = O(J^M)$ times.
-  For each $C$, the conditional mean and covariance take $O(J^2)$, and \Cref{eq:recursion} takes $O(J)$ for each of the at most $2^M$ products, both of which are $O(T(J))$.
-  Therefore, each term takes $O(J^M T(J))$.
+  For each $C$, the conditional mean and covariance take $O(J^2)$, and \Cref{eq:recursion} takes $O(J)$ for each of the at most $2^M$ products, both of which are $O(\tau(J))$.
+  Therefore, each term takes $O(J^M \tau(J))$.
 
   In \Cref{cor:qcehvi}, $\zv = \zv_{\bv, \calI}^{(\qv^\star)}$ has $J = |\calI|(M+L) \leq Q(M+L)$ elements.
   The number of terms is at most the product of $H$ hyperrectangles, $2^M$ vertices, $2^Q$ subsets $\calI$, and $Q^M$ choices of $\qv^\star$.
