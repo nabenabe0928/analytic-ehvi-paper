@@ -35,22 +35,10 @@ For a one-dimensional $\zv$, applying $\mathcal{A}_1$ to $\Phi$ yields
 \paragraph{Two-Dimensional Case.}
 Conditioned on $z_i = 0$, $z_j$ follows a univariate Gaussian with mean $\mu_{j \mid i}$ and variance $\Sigma_{j \mid i} \coloneqq \Sigma_{jj} - \Sigma_{12}^2 / \Sigma_{ii}$ for $i,j \in \{1,2\}, i \neq j$.
 We omit the arguments $(\muv; \Sigma)$ of $\Phi$, $\phi$, and $\Psi_{\calJ}$, and let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$, $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$, and $\phi_{j \mid i} \coloneqq \phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
-\Cref{eq:recursion} with $\calJ = \{2\}$ and $j = 2$ gives
+Setting $\calJ = \{2\}$ and $j = 2$, we obtain $\Psi_{\{1,2\}}$ sequentially from $\Psi_{\{2\}}$ as
 \begin{equation}
   \Psi_{\{2\}} = \mu_2 \Phi + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}
-  \stackrel{\calJ = \{2\}, j = 2}{\Longrightarrow}
-  \Psi_{\{1, 2\}} = \mu_1 \Psi_{\{2\}} + \Sigma_{12} \Phi + \Sigma_{11} \, \phi_1 \underbrace{
-    \Psi_{\{1\}}(\mu_{2 \mid 1}; \Sigma_{2 \mid 1})
-  }_{
-    \hspace{3mm}
-    \mathclap{
-      = \mu_{2 \mid 1} \Phi_{2 \mid 1} + \Sigma_{2 \mid 1} \, \phi_{2 \mid 1}
-    }
-  }.
-  \label{eq:first-moment}
-\end{equation}
-\Cref{eq:recursion} with $\calJ = \{1, 2\}$ and $j = 1$ then gives
-\begin{equation}
+  \Longrightarrow
   \Psi_{\{1, 2\}} = \mu_1 \Psi_{\{2\}} + \Sigma_{12} \Phi + \Sigma_{11} \, \phi_1 \underbrace{
     \Psi_{\{1\}}(\mu_{2 \mid 1}; \Sigma_{2 \mid 1})
   }_{
@@ -68,3 +56,4 @@ Since $\Sigma_{11} \mu_{2 \mid 1} = \Sigma_{11} \mu_2 - \Sigma_{12} \mu_1$, $\Si
   + \mu_2 \Sigma_{11} \, \phi_1 \Phi_{2 \mid 1} + \mu_1 \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
   \label{eq:two}
 \end{equation}
+Higher-order moments can be computed analogously using the recurrence relation in \Cref{eq:recursion}.
