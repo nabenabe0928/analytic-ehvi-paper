@@ -12,7 +12,7 @@ Each factor in this equation is a differential operator $\mathcal{A}_j$ that map
 \end{equation}
 Since $\mathcal{A}_j \mathcal{A}_k F - \mathcal{A}_k \mathcal{A}_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the operators are commutative.
 Therefore, $\Psi_{\calJ} = \mathcal{A}_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
-This gives the following recurrence relation:
+This gives the following recurrence relation~\citep{kan2017moments}:
 \begin{equation}
     \Psi_{\calJ}(\muv; \Sigma) = \mu_j \Psi_{\calJ \setminus \{j\}}(\muv; \Sigma) + \sum_{k \in \calJ \setminus \{j\}} \Sigma_{jk} \Psi_{\calJ \setminus \{j, k\}}(\muv; \Sigma)
     + \sum_{k \notin \calJ \setminus \{j\}} \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ \setminus \{j\}}(\muv_{-k \mid k}; \Sigma_{-k \mid k}).
