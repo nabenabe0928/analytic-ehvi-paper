@@ -33,25 +33,30 @@ For a one-dimensional $\zv$, applying $\mathcal{A}_1$ to $\Phi$ yields
 \end{equation}
 
 \paragraph{Two-Dimensional Case.}
-For a two-dimensional $\zv$, let $\Sigma_{j \mid i}$ be the $(j,j)$-th element of $\Sigma_{-i \mid i}$ for $(i, j) \in \{(1, 2), (2, 1)\}$.
-We also let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$, $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$, and $\phi_{j \mid i} \coloneqq \phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
+For a two-dimensional $\zv$, let $(i, j) \in \{(1, 2), (2, 1)\}$.
+Conditioned on $z_i = 0$, $z_j$ follows a univariate Gaussian with mean $\mu_{j \mid i}$ and variance $\Sigma_{j \mid i} \coloneqq \Sigma_{jj} - \Sigma_{12}^2 / \Sigma_{ii}$.
+We omit the arguments $(\muv; \Sigma)$ of $\Phi$, $\phi$, and $\Psi_{\calJ}$, and let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$, $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$, and $\phi_{j \mid i} \coloneqq \phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
 \Cref{eq:recursion} with $\calJ = \{2\}$ and $j = 2$ gives
 \begin{equation}
-  \Psi_{\{2\}}(\muv; \Sigma) = \mu_2 \Phi(\muv; \Sigma) + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
+  \Psi_{\{2\}} = \mu_2 \Phi + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
   \label{eq:first-moment}
 \end{equation}
 \Cref{eq:recursion} with $\calJ = \{1, 2\}$ and $j = 1$ then gives
 \begin{equation}
-  \Psi_{\{1, 2\}}(\muv; \Sigma) = \mu_1 \Psi_{\{2\}}(\muv; \Sigma) + \Sigma_{12} \Phi(\muv; \Sigma) + \Sigma_{11} \, \phi_1 \Psi_{\{2\}}(\muv_{-1 \mid 1}; \Sigma_{-1 \mid 1}).
+  \Psi_{\{1, 2\}} = \mu_1 \Psi_{\{2\}} + \Sigma_{12} \Phi + \Sigma_{11} \, \phi_1 \underbrace{
+    \Psi_{\{1\}}(\mu_{2 \mid 1}; \Sigma_{2 \mid 1})
+  }_{
+    \hspace{3mm}
+    \mathclap{
+      = \mu_{2 \mid 1} \Phi_{2 \mid 1} + \Sigma_{2 \mid 1} \, \phi_{2 \mid 1}
+    }
+  }.
   \label{eq:second-moment}
 \end{equation}
-The last factor is the one-dimensional case, i.e., $\Psi_{\{2\}}(\muv_{-1 \mid 1}; \Sigma_{-1 \mid 1}) = \mu_{2 \mid 1} \Phi_{2 \mid 1} + \Sigma_{2 \mid 1} \, \phi_{2 \mid 1}$.
-Since $\Sigma_{11} \mu_{2 \mid 1} = \Sigma_{11} \mu_2 - \Sigma_{12} \mu_1$, $\Sigma_{11} \Sigma_{2 \mid 1} = |\Sigma|$, and $\phi_1 \phi_{2 \mid 1} = \phi(\muv; \Sigma)$, substituting this and \Cref{eq:first-moment} into \Cref{eq:second-moment} yields
+Since $\Sigma_{11} \mu_{2 \mid 1} = \Sigma_{11} \mu_2 - \Sigma_{12} \mu_1$, $\Sigma_{11} \Sigma_{2 \mid 1} = |\Sigma|$, and $\phi_1 \phi_{2 \mid 1} = \phi$, \Cref{eq:second-moment} yields
 \begin{equation}
-  \begin{aligned}
-    \Psi_{\{1, 2\}}(\muv; \Sigma)
-    &= (\mu_1 \mu_2 + \Sigma_{12}) \, \Phi(\muv; \Sigma) + |\Sigma| \, \phi(\muv; \Sigma) \\
-    & \quad + \mu_2 \Sigma_{11} \, \phi_1 \Phi_{2 \mid 1} + \mu_1 \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
-  \end{aligned}
+  \Psi_{\{1, 2\}}
+  = (\mu_1 \mu_2 + \Sigma_{12}) \, \Phi + |\Sigma| \, \phi
+  + \mu_2 \Sigma_{11} \, \phi_1 \Phi_{2 \mid 1} + \mu_1 \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
   \label{eq:two}
 \end{equation}
