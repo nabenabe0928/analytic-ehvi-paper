@@ -169,48 +169,21 @@ We first bound the cost of evaluating the orthant moment $\Psi_{\calJ}(\muv; \Si
 \end{lemma}
 
 \begin{proof}
-  We compute $\Psi_{\calJ}(\muv; \Sigma)$ by applying the recurrence in \Cref{eq:recursion} of \Cref{app:orthant} in a bottom-up dynamic programming manner.
-  Each subproblem is uniquely indexed by a pair $(C, \calJ')$, where $C \subseteq [J]$ is the set of variables conditioned on $z_k = 0$ and $\calJ' \subseteq \calJ \setminus C$ is the remaining product index set; its value is $\Psi_{\calJ'}(\muv_{-C \mid C}; \Sigma_{-C \mid C})$, with the base cases $\Psi_{\emptyset}(\muv_{-C \mid C}; \Sigma_{-C \mid C}) = \Phi(\muv_{-C \mid C}; \Sigma_{-C \mid C})$ for $|C| < J$ and $\Psi_{\emptyset} = 1$ for $C = [J]$.
-  (Here $\muv_{-\emptyset \mid \emptyset} = \muv$ and $\Sigma_{-\emptyset \mid \emptyset} = \Sigma$.)
+  We apply the recurrence in \Cref{eq:recursion} of \Cref{app:orthant} bottom-up.
+  Each subproblem is indexed by $(C, \calJ')$, where $C \subseteq [J]$ is the set of variables conditioned on $z_k = 0$ and $\calJ' \subseteq \calJ \setminus C$ is the remaining product set, evaluating $\Psi_{\calJ'}(\muv_{-C \mid C}; \Sigma_{-C \mid C})$ (with base case $\Phi(\muv_{-C \mid C}; \Sigma_{-C \mid C})$ for $\calJ' = \emptyset$, or $1$ if $C = [J]$).
+  Each step removes one element from $\calJ'$ and either removes another or conditions on one variable, preserving $|C| + |\calJ'| \leq K$; moreover, conditioning order does not affect the Gaussian conditional distribution.
 
-  At each recurrence step for $\calJ' \neq \emptyset$, picking an index $i \in \calJ'$ sets $\calJ'' \coloneqq \calJ' \setminus \{i\}$ and reduces the problem to subproblems of the form $(C, \calJ'')$, $(C, \calJ'' \setminus \{j\})$ for $j \in \calJ''$, and $(C \cup \{j\}, \calJ'')$ for $j \in [J] \setminus (C \cup \calJ'')$.
-  In every branch, $|C| + |\calJ'|$ never increases, and the order of conditioning does not affect the resulting Gaussian conditional distribution.
-  Hence, all reachable pairs satisfy $|C| + |\calJ'| \leq K$.
-
-  We first bound the number of such pairs. For any integer $m \geq 0$ and $J \geq 1$,
+  Since $\sum_{c=0}^{m} \binom{J}{c} \leq \sum_{c=0}^{m} J^c / c! \leq J^m \sum_{c=0}^{m} 1/c! < e J^m$ for $J \geq 1$, there are fewer than $e J^K$ subsets $C$ with $|C| \leq K$, and the number of reachable pairs $(C, \calJ')$ is at most
   \begin{equation}
-    \sum_{c=0}^{m} \binom{J}{c}
-    \leq \sum_{c=0}^{m} \frac{J^c}{c!}
-    = J^m \sum_{c=0}^{m} \frac{J^{c-m}}{c!}
-    \leq J^m \sum_{c=0}^{m} \frac{1}{c!}
-    < e J^m.
-  \end{equation}
-  In particular, the number of conditioned sets $C \subseteq [J]$ with $|C| \leq K$ is $\sum_{c=0}^{K} \binom{J}{c} < e J^K$.
-  Moreover, swapping the order of summation and using the binomial theorem together with $K \leq J$ yields the bound on the total number of valid pairs $(C, \calJ')$:
-  \begin{equation}
-    \sum_{c=0}^{K} \sum_{r=0}^{K-c} \binom{J}{c} \binom{K}{r}
-    = \sum_{r=0}^{K} \binom{K}{r} \sum_{c=0}^{K-r} \binom{J}{c}
+    \sum_{r=0}^{K} \binom{K}{r} \sum_{c=0}^{K-r} \binom{J}{c}
     < e \sum_{r=0}^{K} \binom{K}{r} J^{K-r}
-    = e (J + 1)^K
-    < e^2 J^K,
+    = e(J+1)^K < e^2 J^K,
   \end{equation}
-  where the last inequality uses $(1 + 1/J)^K \leq (1 + 1/K)^K < e$ for $K \geq 1$ (and trivially $(J+1)^0 = 1 < e J^0$ for $K = 0$).
+  using $K \leq J$ in the last step.
 
-  We now evaluate the subproblems in two phases.
-  We index each sorted subset $C$ with a trie (child arrays of length $J$) and, within each node $C$, index each sorted subset $\calJ' \subseteq \calJ \setminus C$ (remapped to $[K]$ in $O(J)$ preprocessing time) with a trie (child arrays of length $K$); every prefix of a valid sorted subset is itself valid, so the node counts obey the same bounds above, and initializing each $C$-node and $\calJ'$-node takes $O(J)$ and $O(K)$ time, respectively.
-  \begin{enumerate}
-    \item \emph{Conditioning and base cases ($c = 0, 1, \dots, K$).}
-      For each $C \subseteq [J]$ with $|C| = c \geq 1$, $(\muv_{-C \mid C}, \Sigma_{-C \mid C})$ is obtained from a single parent $C \setminus \{j\}$ ($j \in C$) via a single-variable Gaussian conditioning update in $O((J - c)^2) = O(J^2)$ time.
-      For $|C| < J$, evaluating $\Phi(\muv_{-C \mid C}; \Sigma_{-C \mid C})$ takes $\tau(J - c) \leq \tau(J)$ time (and $O(1)$ if $C = [J]$).
-      Since $\tau(J) = \Omega(J^2)$, the total cost of this phase over all $< e J^K$ sets $C$ is $O\bigl(J^K (J^2 + \tau(J))\bigr) = O\bigl(J^K \tau(J)\bigr)$.
-    \item \emph{Recurrence evaluation ($c = K, K-1, \dots, 0$; then $r = 1, \dots, K - c$).}
-      By this ordering, all subproblems referenced on the right-hand side of \Cref{eq:recursion} have already been computed.
-      For each valid pair $(C, \calJ')$ with $|C| = c$ and $|\calJ'| = r \geq 1$, the recurrence sums over at most $J - c \leq J$ indices $j \in [J] \setminus C$.
-      Each term requires $O(1)$ arithmetic operations plus updating sorted index sets and looking up the referenced state in the tries, taking $O(K)$ time.
-      (Membership in $C$ and $\calJ''$ is checked in $O(1)$ time using indicator arrays updated in $O(K)$ time per state.)
-      Thus each pair takes $O(J K) = O(J^2)$ time, and summing over all $< e^2 J^K$ pairs gives $O\bigl(J^K \cdot J^2\bigr) = O\bigl(J^K \tau(J)\bigr)$.
-  \end{enumerate}
-  Combining both phases completes the proof.
+  First, processing $C$ in increasing order of $|C|$, each $(\muv_{-C \mid C}, \Sigma_{-C \mid C})$ is updated from a parent $C \setminus \{j\}$ in $O(J^2)$ time and its base-case CDF $\Phi$ is evaluated in $\tau(J - |C|) \leq \tau(J)$ time; since $\tau(J) = \Omega(J^2)$, this costs $O(J^K \tau(J))$ in total.
+  Second, processing $(C, \calJ')$ in decreasing $|C|$ and increasing $|\calJ'|$ ensures all dependencies are already computed.
+  Each recurrence sums over at most $J$ terms in $O(JK) = O(J^2)$ time (including $O(K)$ lookup via a trie over sorted index lists), yielding $O(J^K \cdot J^2) = O(J^K \tau(J))$.
 \end{proof}
 
 \begin{proposition}
