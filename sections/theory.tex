@@ -48,7 +48,7 @@ Note that $\psi_m(b) = \E[\relu(b - f_m)]$ is the expected improvement of the $m
 \subsection{$q$EHVI}
 We extend \Cref{thm:main} to $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\fv^{(1:Q)})]$, where $\fv^{(1:Q)} \coloneqq \{\fv^{(1)}, \dots, \fv^{(Q)}\}$ and $\fv^{(q)}$ is the objective fantasy at $\xv^{(q)}$.
 $q$EHVI must handle a non-Gaussian random variable---$\max_{q\in \calI} \fv^{(q)}$ introduced by the inclusion-exclusion principle, precluding a direct application of \Cref{thm:main}.
-Unlike in a single-objective case~\citep{chevalier2013fast}, the maximizing indices may differ across correlated objectives, so we overcome this difficulty by partitioning the joint objective space over all combinations of maximizing indices $\calI^M$, reducing the resulting expectations to mixed orthant moments.
+Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing indices may differ across objectives, so we overcome this difficulty by partitioning the joint objective space over all combinations of maximizing indices $\calI^M$, reducing the resulting expectations to mixed orthant moments.
 
 \begin{theorem}
   \label{thm:qehvi}
@@ -83,20 +83,30 @@ Unlike in a single-objective case~\citep{chevalier2013fast}, the maximizing indi
   Ties have probability zero by non-degeneracy, so exactly one $q_m^\star$ attains the maximum almost surely.
   By \Cref{eq:z-in-qehvi}, $\relu(b_m - \max_{q \in \calI} f^{(q)}_m)$ equals:
   \begin{equation}
-      \sum_{q_m^\star \in \calI} \Biggl( \underbrace{
-        \prod_{q \in \calI} \I\bigl[(\zv_{\bv}^{(\qv^\star)})_{m,q} \geq 0\bigr]
+      \sum_{q_m^\star \in \calI} \left(
+        \prod_{q \in \calI \setminus \{q_m^\star\}}\I[
+          \underbrace{f_m^{(q_m^\star)} - f_m^{(q)}}_{
+            =(\zv_{\bv}^{(\qv^\star)})_{m,q}
+          }
+          \geq 0
+        ]
+      \right) \relu(\underbrace{
+        b_m - f^{(q_m^\star)}_m
       }_{
-        \hspace{-33mm}
-        \mathrlap{
-          =1~\mathrm{iff}~q_m^\star = \argmax_{q \in \calI} f^{(q)}_m \&
-          b_m \geq f^{(q_m^\star)}_m
-        }
-      }
-      \Biggr) (\zv_{\bv}^{(\qv^\star)})_{m, q_m^\star}.
+        \mathclap{=(\zv_{\bv}^{(\qv^\star)})_{m,q_m^\star}}
+      })
+      \label{eq:qehvi-relu-transform}
+  \end{equation}
+  where the first term equals $1$ if and only if $q_m^\star = \argmax_{q \in \calI} f^{(q)}_m$ hold and $\relu(z) =z\,\I[z \geq 0]$.
+  Hence, \Cref{eq:qehvi-relu-transform} translates into
+  \begin{equation}
+      \sum_{q_m^\star \in \calI} \left(
+        \I[(\zv_{\bv,\calI}^{(\qv^\star)})_{m}\succeq \zerov]
+      \right) (\zv_{\bv}^{(\qv^\star)})_{m,q_m^\star}
   \end{equation}
   Hence, $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calI} f^{(q)}_m)]$ equals:
   \begin{equation}
-      \sum_{\qv^\star \in \calI^M} \E\Biggl[\I\bigl[\zerov \preceq \zv_{\bv, \calI}^{(\qv^\star)}\bigr] \prod_{m=1}^M (\zv_{\bv}^{(\qv^\star)})_{m, q_m^\star}\Biggr].
+      \sum_{\qv^\star \in \calI^M} \E\Biggl[\I\bigl[\zv_{\bv, \calI}^{(\qv^\star)} \succeq \zerov\bigr] \prod_{m=1}^M (\zv_{\bv}^{(\qv^\star)})_{m, q_m^\star}\Biggr].
   \end{equation}
   As $\zv_{\bv}^{(\qv^\star)}$ is an invertible affine transformation of $\fv^{(1:Q)}$, it and its subvector $\zv_{\bv, \calI}^{(\qv^\star)}$ are non-degenerate Gaussian, and each expectation is the orthant moment in \Cref{eq:qehvi}.
 \end{proof}
