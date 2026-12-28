@@ -123,33 +123,33 @@ Note that the box decomposition is the single hyperrectangle with $\blowm = -\in
 
 \section{Gradients}
 
-Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{\calJ}(\vv; \Sigma)$ of some $\zv \sim \N(\vv, \Sigma)$ with $J$ elements and $|\calJ| = M$.
+Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{\calJ}(\muv; \Sigma)$ of some $\zv \sim \N(\muv, \Sigma)$ with $J$ elements and $|\calJ| = M$.
 
 \begin{proposition}
   \label{prop:grad}
   For a positive definite $\Sigma$ and $\calJ \subseteq \{1, \dots, J\}$,
   \begin{equation}
-    \frac{\partial \Psi_{\calJ}(\vv; \Sigma)}{\partial v_j} =
+    \frac{\partial \Psi_{\calJ}(\muv; \Sigma)}{\partial \mu_j} =
     \begin{cases}
-      \Psi_{\calJ \setminus \{j\}}(\vv; \Sigma) & (j \in \calJ), \\
-      \phi(v_j; \Sigma_{jj}) \, \Psi_{\calJ}(\vv_{-j \mid j}; \Sigma_{-j \mid j}) & (j \notin \calJ),
+      \Psi_{\calJ \setminus \{j\}}(\muv; \Sigma) & (j \in \calJ), \\
+      \phi(\mu_j; \Sigma_{jj}) \, \Psi_{\calJ}(\muv_{-j \mid j}; \Sigma_{-j \mid j}) & (j \notin \calJ),
     \end{cases}
     \label{eq:dv}
   \end{equation}
-  where the elements in $\vv_{-j \mid j}$ keep their indices in $\vv$, and
+  where the elements in $\muv_{-j \mid j}$ keep their indices in $\muv$, and
   \begin{equation}
-    \nabla_{\Sigma} \Psi_{\calJ}(\vv; \Sigma) = \frac{1}{2} \nabla^2_{\vv} \Psi_{\calJ}(\vv; \Sigma),
+    \nabla_{\Sigma} \Psi_{\calJ}(\muv; \Sigma) = \frac{1}{2} \nabla^2_{\muv} \Psi_{\calJ}(\muv; \Sigma),
     \label{eq:dsigma}
   \end{equation}
   where $\nabla_{\Sigma} \Psi_{\calJ}$ is the symmetric matrix satisfying $d \Psi_{\calJ} = \mathrm{tr}(\nabla_{\Sigma} \Psi_{\calJ} \, d\Sigma)$ for symmetric $d\Sigma$.
 \end{proposition}
 
 \begin{proof}
-  We have $\Psi_{\calJ}(\vv; \Sigma) = \E[\I[\zerov \preceq \vv + \bm{\varepsilon}] \prod_{m \in \calJ} (v_m + \varepsilon_m)]$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$.
+  We have $\Psi_{\calJ}(\muv; \Sigma) = \E[\I[\zerov \preceq \muv + \bm{\varepsilon}] \prod_{m \in \calJ} (\mu_m + \varepsilon_m)]$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$.
   If $j \in \calJ$, the factor that depends on $v_j$ is $\relu(z_j)$, whose derivative is $\I[z_j \geq 0]$.
   If $j \notin \calJ$, this factor is $\I[z_j \geq 0]$, whose derivative is the Dirac delta at $z_j = 0$.
-  Hence, the derivative is the density of $z_j$ at zero times the expectation conditioned on $z_j = 0$, under which the other elements follow $\N(\vv_{-j \mid j}, \Sigma_{-j \mid j})$.
-  \Cref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \vv; \Sigma) = \nabla^2_{\vv} \phi(\zv - \vv; \Sigma) / 2$ integrated over $\zv$.
+  Hence, the derivative is the density of $z_j$ at zero times the expectation conditioned on $z_j = 0$, under which the other elements follow $\N(\muv_{-j \mid j}, \Sigma_{-j \mid j})$.
+  \Cref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \muv; \Sigma) = \nabla^2_{\muv} \phi(\zv - \muv; \Sigma) / 2$ integrated over $\zv$.
 \end{proof}
 
 The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice, and the gradients of the EHVI family follow by the chain rule.
