@@ -70,8 +70,8 @@ Higher-order moments can be computed analogously using the recurrence relation i
     \STATE $v \gets v + \Sigma_{jk} \, \Psi_{\calJ^\prime \setminus \{k\}}(\muv; \Sigma)$
   \ENDFOR
   \FOR{$k \in \mathcal{R} \setminus \calJ^\prime$}
-    \STATE \textbf{if} $\calC \cup \{k\} \notin \texttt{params}$ \textbf{then} $\texttt{params}[\calC \cup \{k\}] \gets (\muv_{-k \mid k}, \Sigma_{-k \mid k})$ \# $X_{-k \mid k}$ is indexed by $\mathcal{R} \setminus \{k\}$
-    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}, \Sigma_{-k \mid k})$ \# Reuse $\muv_{-k \mid k}, \Sigma_{-k \mid k}$ from $\texttt{params}$
+    \STATE \textbf{if} $\calC \cup \{k\} \notin \texttt{params}$ \textbf{then} $\texttt{params}[\calC \cup \{k\}] \gets (\muv_{-k \mid k}, \Sigma_{-k \mid k})$ \# Indexed by $\mathcal{R} \setminus \{k\}$; see \Cref{eq:dcdf} as well
+    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}; \Sigma_{-k \mid k})$ \# Reuse $\muv_{-k \mid k}, \Sigma_{-k \mid k}$ from $\texttt{params}$
   \ENDFOR
   \STATE \textbf{return} $\texttt{memo}[\calJ, \calC] \gets v$
 \end{algorithmic}
