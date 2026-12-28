@@ -65,13 +65,13 @@ Higher-order moments can be computed analogously using the recurrence relation i
   \ENSURE Orthant moment $\Psi_{\calJ}(\muv; \Sigma)$ \# $\muv, \Sigma$ indexed by $[J] \setminus \calC$ (initially $\calC = \emptyset$), active index set $\calJ \subseteq [J] \setminus \calC$.
   \STATE \textbf{if} $(\calJ, \calC) \in \texttt{memo}$ \textbf{then return} $\texttt{memo}[\calJ, \calC]$
   \STATE \textbf{if} $\calJ = \emptyset$ \textbf{then return} $\texttt{memo}[\calJ, \calC] \gets \Phi(\muv; \Sigma)$ ($1$ if $\calC = [J]$)
-  \STATE Choose any $j \in \calJ$; $\calJ^\prime \gets \calJ \setminus \{j\}$; $v \gets \mu_j \, \Psi_{\calJ^\prime}(\muv; \Sigma)$
+  \STATE Choose any $j \in \calJ$; $\calJ^\prime \gets \calJ \setminus \{j\}$; $v \gets \mu_j \, \Psi_{\calJ^\prime}(\muv; \Sigma)$; remaining indices $\mathcal{R} \gets [J] \setminus \calC$
   \FOR{$k \in \calJ^\prime$}
     \STATE $v \gets v + \Sigma_{jk} \, \Psi_{\calJ^\prime \setminus \{k\}}(\muv; \Sigma)$
   \ENDFOR
-  \FOR{$k \in [J] \setminus (\calC \cup \calJ^\prime)$}
-    \STATE \# Reuse $\texttt{memo}[\calJ^\prime, \calC \cup \{k\}]$ if available
-    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}; \Sigma_{-k \mid k})$ \# $\muv_{-k \mid k}$ and $\Sigma_{-k \mid k}$ are indexed by $[J] \setminus (\calC \cup \{k\})$; see \Cref{eq:dcdf} as well
+  \FOR{$k \in \mathcal{R} \setminus \calJ^\prime$}
+    \STATE \textbf{if} $\calC \cup \{k\} \notin \texttt{params}$ \textbf{then} $\texttt{params}[\calC \cup \{k\}] \gets (\muv_{-k \mid k}, \Sigma_{-k \mid k})$ \# $X_{-k \mid k}$ is indexed by $\mathcal{R} \setminus \{k\}$
+    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}, \Sigma_{-k \mid k})$ \# Reuse $\muv_{-k \mid k}, \Sigma_{-k \mid k}$ from $\texttt{params}$
   \ENDFOR
   \STATE \textbf{return} $\texttt{memo}[\calJ, \calC] \gets v$
 \end{algorithmic}
