@@ -166,22 +166,24 @@ Let $\tau(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF, where $\ta
   \label{prop:complexity}
   Given the joint posterior of $\{\fv^{(q)}, \gv^{(q)}\}_{q=1}^Q$ and the box decomposition, $\aqCEHVI(\xv^{(1:Q)})$ is computed in
   \begin{equation}
-    O\bigl(H \, 2^Q Q^{2M} (M+L)^M \, \tau(Q(M+L))\bigr).
+    O\Bigl(2^{M+Q} HQ^{2M} (M+L)^M \bigl(\tau(Q(M+L)) + 2^M Q(M+L)\bigr)\Bigr).
     \label{eq:complexity}
   \end{equation}
 \end{proposition}
 
 \begin{proof}
-  We first bound the cost of each term $\Psi_{\calJ}(\vv; \Sigma)$ with $J$ elements in $\zv$.
-  We apply the recurrence relation in \Cref{eq:recursion} of \Cref{app:orthant}, with $\muv = \vv$, recursively until the product is empty, where $\Psi_{\emptyset} = \Phi$.
-  Each conditioning on $z_k = 0$ comes with the removal of an element from the product, and the order of conditioning does not matter.
-  Hence, with memoization, $\Phi$ is evaluated at most once for each set $C \subseteq \{1, \dots, J\}$ of conditioned elements with $|C| \leq M$, i.e., $\sum_{c=0}^M \binom{J}{c} = O(J^M)$ times.
-  For each $C$, the conditional mean and covariance take $O(J^2)$, and \Cref{eq:recursion} takes $O(J)$ for each of the at most $2^M$ products, both of which are $O(\tau(J))$.
-  Therefore, each term takes $O(J^M \tau(J))$.
+  We first bound the cost of evaluating a single term $\Psi_{\calJ}(\vv; \Sigma)$ with $|\calJ| = M$ and $\zv \in \mathbb{R}^J$.
+  Applying the recurrence in \Cref{eq:recursion} of \Cref{app:orthant} recursively eliminates one element from $\calJ$ at each step until $\calJ = \emptyset$ ($\Psi_{\emptyset} = \Phi$).
+  Since each conditioning on $z_k = 0$ removes an element from $\calJ$ and the order of conditioning does not matter, memoizing by the set of conditioned indices $C \subseteq [J]$ with $|C| \leq M$ ensures that each $C$ is processed at most once.
+  The number of such subsets is $\sum_{c=0}^M \binom{J}{c} \leq \sum_{c=0}^M J^c / c! < e J^M = O(J^M)$ for any $J \geq 1$.
+  For each $C$, computing the conditional mean and covariance takes $O(J^2)$, evaluating $\Phi$ takes $O(\tau(J))$, and evaluating \Cref{eq:recursion} over at most $2^M$ subsets of $\calJ$ takes $O(2^M J)$ in total.
+  Since $\tau(J) = \Omega(J^2)$, the work per $C$ is $O(\tau(J) + 2^M J)$, and hence each term takes $O\bigl(J^M (\tau(J) + 2^M J)\bigr)$.
 
-  In \Cref{cor:qcehvi}, $\zv = \zv_{\bv, \calI}^{(\qv^\star)}$ has $J = |\calI|(M+L) \leq Q(M+L)$ elements.
-  The number of terms is at most the product of $H$ hyperrectangles, $2^M$ vertices, $2^Q$ subsets $\calI$, and $Q^M$ choices of $\qv^\star$.
-  Multiplying this by the cost of each term for a fixed $M$ completes the proof.
+  In \Cref{eq:qehvi}, each $\zv_{\bv, \calI}^{(\qv^\star)}$ has dimension $J = |\calI|(M+L) \leq Q(M+L)$, so each term costs at most
+  \begin{equation}
+    O\Bigl(Q^M (M+L)^M \bigl(\tau(Q(M+L)) + 2^M Q(M+L)\bigr)\Bigr).
+  \end{equation}
+  Meanwhile, the outer sums in \Cref{eq:qehvi} run over $H$ hyperrectangles, $|\mathcal{B}_h| \leq 2^M$, $2^Q - 1$ choices for $\emptyset\neq\calI \subseteq [Q]$, and $|\calI|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms, yielding \Cref{eq:complexity} by multiplying the cost per term.
 \end{proof}
 
-For $Q = 1$ and $L = 0$, \Cref{eq:complexity} reduces to $O(H)$ for a fixed $M$, i.e., linear in the number of hyperrectangles.
+For $Q = 1$ and $L = 0$, \Cref{eq:complexity} reduces to $O\bigl(H \, 2^M M^M (\tau(M) + 2^M M)\bigr)$, which is linear in the number of hyperrectangles $H$.
