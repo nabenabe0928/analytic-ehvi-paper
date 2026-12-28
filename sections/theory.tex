@@ -155,11 +155,7 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
 \end{proposition}
 
 \begin{proof}
-  Let $\zv \coloneqq \muv + \bm{\varepsilon}$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$, so that
-  \begin{equation*}
-    \Psi_{\calJ}(\muv; \Sigma)
-    = \E\biggl[\I[\zv \succeq \zerov] \prod_{m \in \calJ} z_m\biggr].
-  \end{equation*}
+  Let $\zv \coloneqq \muv + \bm{\varepsilon}$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$.
   We first prove \Cref{eq:dv} by considering two cases.
 
   \textbf{Case $j \in \calJ$.}
@@ -167,19 +163,25 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
   Differentiating under the expectation directly yields $\Psi_{\calJ \setminus \{j\}}(\muv; \Sigma)$.
 
   \textbf{Case $j \notin \calJ$.}
-  Since $z_j \geq 0 \iff \varepsilon_j \geq -\mu_j$, conditioning on $\varepsilon_j$ gives
-  \begin{equation*}
+  Conditioning on $\varepsilon_j$ with $\varepsilon_j \geq -\mu_j$ gives
+  \begin{equation}
     \Psi_{\calJ}(\muv; \Sigma)
-    = \int_{-\mu_j}^{\infty} \phi(\varepsilon_j; \Sigma_{jj})\, g(\varepsilon_j)\, d\varepsilon_j,
-  \end{equation*}
-  where $g(\varepsilon_j) \coloneqq \E[\I[\zv_{-j} \succeq \zerov] \prod_{m \in \calJ} z_m \mid \varepsilon_j]$ does not depend on $\mu_j$.
-  By the symmetry $\phi(-\mu_j; \Sigma_{jj}) = \phi(\mu_j; \Sigma_{jj})$,
-  \begin{equation*}
+    = \int_{-\mu_j}^{\infty} \phi(\varepsilon_j; \Sigma_{jj}) 
+    \underbrace{
+      \E\left[\I[\zv_{-j} \succeq \zerov] \prod_{m \in \calJ} z_m \biggl| \varepsilon_j\right]
+    }_{
+      \stackrel{\mathrm{def}}{=}h(\varepsilon_j)
+    }
+    d\varepsilon_j.
+  \end{equation}
+  By the symmetry of $\phi$ and the fundamental theorem~\footnote{
+    $\frac{d}{dx} \int_{g(x)}^{\infty} f(t)dt = -g^\prime(x)f(g(x))$
+  },
+  \begin{equation}
     \frac{\partial \Psi_{\calJ}(\muv; \Sigma)}{\partial \mu_j}
-    = \phi(\mu_j; \Sigma_{jj})\, g(-\mu_j).
-  \end{equation*}
-  Conditioning on $\varepsilon_j = -\mu_j$ is equivalent to $z_j = 0$, under which $\zv_{-j} \sim \N(\muv_{-j \mid j}, \Sigma_{-j \mid j})$.
-  Hence $g(-\mu_j) = \Psi_{\calJ}(\muv_{-j \mid j}; \Sigma_{-j \mid j})$, establishing \Cref{eq:dv}.
+    = \phi(\mu_j; \Sigma_{jj})\, h(-\mu_j).
+  \end{equation}
+  $\zv_{-j} \sim \N(\muv_{-j \mid j}, \Sigma_{-j \mid j})$ because of the conditioning on $z_j = 0$, i.e., $\varepsilon_j = -\mu_j$, establishing \Cref{eq:dv}.
 
   Finally, writing $\Psi_{\calJ}(\muv; \Sigma) = \int_{\mathbb{R}_+^J} (\prod_{m \in \calJ} z_m) \phi(\zv - \muv; \Sigma)\, d\zv$ and applying the heat equation $\nabla_{\Sigma} \phi(\zv - \muv; \Sigma) = \frac{1}{2}\nabla^2_{\muv} \phi(\zv - \muv; \Sigma)$ under the integral yields \Cref{eq:dsigma}.
 \end{proof}
