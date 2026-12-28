@@ -12,6 +12,12 @@ Each factor in this equation is a differential operator $\mathcal{A}_j$ that map
 \end{equation}
 Since $\mathcal{A}_j \mathcal{A}_k F - \mathcal{A}_k \mathcal{A}_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the operators are commutative.
 Therefore, $\Psi_{\calJ} = \mathcal{A}_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
+This gives the following recurrence relation:
+\begin{equation}
+    \Psi_{\calJ}(\muv; \Sigma) = \mu_j \Psi_{\calJ \setminus \{j\}}(\muv; \Sigma) + \sum_{k \in \calJ \setminus \{j\}} \Sigma_{jk} \Psi_{\calJ \setminus \{j, k\}}(\muv; \Sigma)
+    + \sum_{k \notin \calJ \setminus \{j\}} \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ \setminus \{j\}}(\muv_{-k \mid k}; \Sigma_{-k \mid k}).
+  \label{eq:recursion}
+\end{equation}
 
 \paragraph{Diagonal Case.}
 If $\Sigma$ is diagonal, $\mathcal{A}_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
@@ -28,30 +34,19 @@ For a one-dimensional $\zv$, applying $\mathcal{A}_1$ to $\Phi$ yields
 
 \paragraph{Two-Dimensional Case.}
 For a two-dimensional $\zv$, let $\Sigma_{j \mid i}$ be the $(j,j)$-th element of $\Sigma_{-i \mid i}$ for $(i, j) \in \{(1, 2), (2, 1)\}$.
-We also let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$ and $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
-By \Cref{eq:dcdf}, $\partial \Phi / \partial \mu_i = \phi_i \Phi_{j \mid i}$, so we have
+We also let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$, $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$, and $\phi_{j \mid i} \coloneqq \phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
+\Cref{eq:recursion} with $\calJ = \{2\}$ and $j = 2$ gives
 \begin{equation}
-  \Psi_{\{2\}} = \mathcal{A}_2 \Phi = \mu_2 \Phi + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2},
+  \Psi_{\{2\}}(\muv; \Sigma) = \mu_2 \Phi(\muv; \Sigma) + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}.
   \label{eq:first-moment}
 \end{equation}
-where we omit the arguments $(\muv; \Sigma)$.
-Applying $\mathcal{A}_1$ to each term gives
+\Cref{eq:recursion} with $\calJ = \{1, 2\}$ and $j = 1$ then gives
 \begin{equation}
-  \mathcal{A}_1 (\mu_2 \Phi) = \mu_2 \mathcal{A}_1 \Phi + \Sigma_{12} \Phi = \mu_1 \mu_2 \Phi + \Sigma_{12} \Phi + \mu_2 (\Sigma_{11} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{12} \, \phi_2 \Phi_{1 \mid 2}).
+  \Psi_{\{1, 2\}}(\muv; \Sigma) = \mu_1 \Psi_{\{2\}}(\muv; \Sigma) + \Sigma_{12} \Phi(\muv; \Sigma) + \Sigma_{11} \, \phi_1 \Psi_{\{2\}}(\muv_{-1 \mid 1}; \Sigma_{-1 \mid 1}).
+  \label{eq:second-moment}
 \end{equation}
-For the other terms, differentiating $\phi_i \Phi_{j \mid i}$ yields
-\begin{equation}
-  \frac{\partial (\phi_i \Phi_{j \mid i})}{\partial \mu_i} = - \frac{\mu_i \, \phi_i \Phi_{j \mid i} + \Sigma_{12} \, \phi(\muv; \Sigma)}{\Sigma_{ii}}, \quad
-  \frac{\partial (\phi_i \Phi_{j \mid i})}{\partial \mu_j} = \phi(\muv; \Sigma),
-\end{equation}
-and hence we have
-\begin{equation}
-  \begin{aligned}
-    \mathcal{A}_1 (\phi_1 \Phi_{2 \mid 1}) & = 0, \\
-    \Sigma_{22} \mathcal{A}_1 (\phi_2 \Phi_{1 \mid 2}) & = (\mu_1 \Sigma_{22} - \mu_2 \Sigma_{12}) \, \phi_2 \Phi_{1 \mid 2} + |\Sigma| \, \phi(\muv; \Sigma).
-  \end{aligned}
-\end{equation}
-Summing up $\mathcal{A}_1$ applied to the three terms in \Cref{eq:first-moment}, we obtain
+The last factor is the one-dimensional case, i.e., $\Psi_{\{2\}}(\muv_{-1 \mid 1}; \Sigma_{-1 \mid 1}) = \mu_{2 \mid 1} \Phi_{2 \mid 1} + \Sigma_{2 \mid 1} \, \phi_{2 \mid 1}$.
+Since $\Sigma_{11} \mu_{2 \mid 1} = \Sigma_{11} \mu_2 - \Sigma_{12} \mu_1$, $\Sigma_{11} \Sigma_{2 \mid 1} = |\Sigma|$, and $\phi_1 \phi_{2 \mid 1} = \phi(\muv; \Sigma)$, substituting this and \Cref{eq:first-moment} into \Cref{eq:second-moment} yields
 \begin{equation}
   \begin{aligned}
     \Psi_{\{1, 2\}}(\muv; \Sigma)
@@ -60,6 +55,3 @@ Summing up $\mathcal{A}_1$ applied to the three terms in \Cref{eq:first-moment},
   \end{aligned}
   \label{eq:two}
 \end{equation}
-
-\paragraph{Higher Orders.}
-The moments of higher orders can be expanded recursively by \Cref{eq:recursion}.
