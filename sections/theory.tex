@@ -131,9 +131,9 @@ Note that the box decomposition is the single hyperrectangle with $\blowm = -\in
   This is the orthant moment $\Psi_{\calJ^\star}$ of the extended $\zv_{\bv, \calI}^{(\qv^\star)}$.
 \end{proof}
 
-\section{Gradients}
+\subsection{Gradients}
 
-Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{\calJ}(\muv; \Sigma)$ of some $\zv \sim \N(\muv, \Sigma)$ with $J$ elements and $|\calJ| = M$.
+Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{\calJ}(\muv; \Sigma)$, so the gradients of the EHVI family follow by the chain rule using the following result.
 
 \begin{proposition}
   \label{prop:grad}
@@ -155,16 +155,38 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
 \end{proposition}
 
 \begin{proof}
-  We have $\Psi_{\calJ}(\muv; \Sigma) = \E[\I[\zerov \preceq \muv + \bm{\varepsilon}] \prod_{m \in \calJ} (\mu_m + \varepsilon_m)]$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$.
-  If $j \in \calJ$, the factor that depends on $v_j$ is $\relu(z_j)$, whose derivative is $\I[z_j \geq 0]$.
-  If $j \notin \calJ$, this factor is $\I[z_j \geq 0]$, whose derivative is the Dirac delta at $z_j = 0$.
-  Hence, the derivative is the density of $z_j$ at zero times the expectation conditioned on $z_j = 0$, under which the other elements follow $\N(\muv_{-j \mid j}, \Sigma_{-j \mid j})$.
-  \Cref{eq:dsigma} follows from the heat equation $\nabla_{\Sigma} \phi(\zv - \muv; \Sigma) = \nabla^2_{\muv} \phi(\zv - \muv; \Sigma) / 2$ integrated over $\zv$.
+  Let $\zv \coloneqq \muv + \bm{\varepsilon}$ with $\bm{\varepsilon} \sim \N(\zerov, \Sigma)$, so that
+  \begin{equation*}
+    \Psi_{\calJ}(\muv; \Sigma)
+    = \E\biggl[\I[\zv \succeq \zerov] \prod_{m \in \calJ} z_m\biggr].
+  \end{equation*}
+  We first prove \Cref{eq:dv} by considering two cases.
+
+  \textbf{Case $j \in \calJ$.}
+  The only factor depending on $\mu_j$ is $\I[z_j \geq 0] z_j = \relu(\mu_j + \varepsilon_j)$, whose derivative with respect to $\mu_j$ is $\I[z_j \geq 0]$ almost surely.
+  Differentiating under the expectation directly yields $\Psi_{\calJ \setminus \{j\}}(\muv; \Sigma)$.
+
+  \textbf{Case $j \notin \calJ$.}
+  Since $z_j \geq 0 \iff \varepsilon_j \geq -\mu_j$, conditioning on $\varepsilon_j$ gives
+  \begin{equation*}
+    \Psi_{\calJ}(\muv; \Sigma)
+    = \int_{-\mu_j}^{\infty} \phi(\varepsilon_j; \Sigma_{jj})\, g(\varepsilon_j)\, d\varepsilon_j,
+  \end{equation*}
+  where $g(\varepsilon_j) \coloneqq \E[\I[\zv_{-j} \succeq \zerov] \prod_{m \in \calJ} z_m \mid \varepsilon_j]$ does not depend on $\mu_j$.
+  By the symmetry $\phi(-\mu_j; \Sigma_{jj}) = \phi(\mu_j; \Sigma_{jj})$,
+  \begin{equation*}
+    \frac{\partial \Psi_{\calJ}(\muv; \Sigma)}{\partial \mu_j}
+    = \phi(\mu_j; \Sigma_{jj})\, g(-\mu_j).
+  \end{equation*}
+  Conditioning on $\varepsilon_j = -\mu_j$ is equivalent to $z_j = 0$, under which $\zv_{-j} \sim \N(\muv_{-j \mid j}, \Sigma_{-j \mid j})$.
+  Hence $g(-\mu_j) = \Psi_{\calJ}(\muv_{-j \mid j}; \Sigma_{-j \mid j})$, establishing \Cref{eq:dv}.
+
+  Finally, writing $\Psi_{\calJ}(\muv; \Sigma) = \int_{\mathbb{R}_+^J} (\prod_{m \in \calJ} z_m) \phi(\zv - \muv; \Sigma)\, d\zv$ and applying the heat equation $\nabla_{\Sigma} \phi(\zv - \muv; \Sigma) = \frac{1}{2}\nabla^2_{\muv} \phi(\zv - \muv; \Sigma)$ under the integral yields \Cref{eq:dsigma}.
 \end{proof}
 
-The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice, and the gradients of the EHVI family follow by the chain rule.
+The Hessian in \Cref{eq:dsigma} is obtained by applying \Cref{eq:dv} twice.
 
-\section{Computational Complexity}
+\subsection{Computational Complexity}
 
 Let $T(J)$ be the time to evaluate a $J$-dimensional Gaussian CDF $\Phi$ at a given numerical precision, where $T$ is non-decreasing and $T(J) = \Omega(J^2)$ as $\Sigma$ has $J^2$ elements.
 
