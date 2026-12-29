@@ -175,6 +175,10 @@ We first bound the cost of evaluating the orthant moment $\Psi_{\calJ}(\muv; \Si
   Each state $(\calJ^\prime, \calC)$ then aggregates $O(J)$ memoized terms in $O(JK) = O(J^2)$ time, yielding $O(J^K \tau(J))$ overall.
 \end{proof}
 
+\paragraph{Remark.}
+The exact computation of the orthent moment involves at most $2^M$ (not $M^M$) terms for standard EHVI ($J=K=M \geq 2$).
+In practice, numerical integration techniques for Gaussian CDF~\citep{Genz1992,botev2017normal} may reduce the computational cost to $O(\tau(J))$ by approximating orthant moments.
+
 \begin{proposition}
   \label{prop:complexity}
   Given the joint posterior of $\{\fv^{(q)}, \gv^{(q)}\}_{q=1}^Q$ and the box decomposition, $\aqCEHVI(\xv^{(1:Q)})$ is computed in
@@ -192,3 +196,13 @@ We first bound the cost of evaluating the orthant moment $\Psi_{\calJ}(\muv; \Si
 \end{proof}
 
 For $Q = 1$ and $L = 0$, \Cref{eq:complexity} reduces to $O\bigl(H \, 2^M M^M \tau(M)\bigr)$, which is linear in the number of hyperrectangles $H$.
+
+\begin{corollary}
+  \label{cor:grad-complexity}
+  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, computing $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ multiplies \Cref{eq:complexity} by $O\bigl(Q(M+L)\bigr)$ and $O\bigl(Q^2(M+L)^2\bigr)$, respectively.
+\end{corollary}
+
+\begin{proof}
+  Each $\Psi_{\calJ^\star}$ term in \Cref{eq:qehvi} has dimension $J \leq Q(M+L)$ and product size $K = M$.
+  By \Cref{eq:dv,eq:dsigma} and the chain rule on $\muv_{-j \mid j}$ (as in \Cref{lem:orthant-complexity}), evaluating its $\muv$- and $\Sigma$-gradients reduces to $O(J)$ and $O(J^2)$ orthant-moment calls of the same bound, so summing over the $O(H \, 2^{M+Q} Q^M)$ terms yields the stated factors.
+\end{proof}
