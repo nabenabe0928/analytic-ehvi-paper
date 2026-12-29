@@ -195,14 +195,15 @@ In practice, numerical integration techniques for Gaussian CDF~\citep{Genz1992,b
   Multiplying the number of terms by the cost per term yields \Cref{eq:complexity}.
 \end{proof}
 
-For $Q = 1$ and $L = 0$, \Cref{eq:complexity} reduces to $O\bigl(H \, 2^M M^M \tau(M)\bigr)$, which is linear in the number of hyperrectangles $H$.
+\paragraph{Remark.}
+The computational complexity of CDF evaluations for EHVI in \Cref{eq:complexity} reduces to $O\bigl(H \, 4^M \tau(M)\bigr)$.
 
 \begin{corollary}
   \label{cor:grad-complexity}
-  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, computing $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ multiplies \Cref{eq:complexity} by $O\bigl(Q(M+L)\bigr)$ and $O\bigl(Q^2(M+L)^2\bigr)$, respectively.
+  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ are computed in \Cref{eq:complexity} multiplied by $O\bigl(Q(M+L)\bigr)$ and $O\bigl(Q^2(M+L)^2\bigr)$, respectively.
 \end{corollary}
 
 \begin{proof}
-  Each $\Psi_{\calJ^\star}$ term in \Cref{eq:qehvi} has dimension $J \leq Q(M+L)$ and product size $K = M$.
+  Each $\Psi_{\calJ^\star}$ term in \Cref{eq:qehvi} has dimension $J \leq Q(M+L)$ and $|\calJ| = M$.
   By \Cref{eq:dv,eq:dsigma} and the chain rule on $\muv_{-j \mid j}$ (as in \Cref{lem:orthant-complexity}), evaluating its $\muv$- and $\Sigma$-gradients reduces to $O(J)$ and $O(J^2)$ orthant-moment calls of the same bound, so summing over the $O(H \, 2^{M+Q} Q^M)$ terms yields the stated factors.
 \end{proof}
