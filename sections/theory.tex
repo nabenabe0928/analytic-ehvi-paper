@@ -200,13 +200,12 @@ The computational complexity of CDF evaluations for EHVI in \Cref{eq:complexity}
 
 \begin{corollary}
   \label{cor:grad-complexity}
-  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ are computed in \Cref{eq:complexity} multiplied by $O\bigl(Q(M+L)\bigr)$ and $O\bigl(Q^2(M+L)^2\bigr)$, respectively.
+  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ are computed via reverse-mode automatic differentiation in the same asymptotic computational complexity as \Cref{eq:complexity}.
 \end{corollary}
 
 \begin{proof}
-  Each $\Psi_{\calJ^\star}$ term in \Cref{eq:qehvi} has dimension $J \leq Q(M+L)$ and $|\calJ| = M$.
-  By \Cref{eq:dv,eq:dsigma} and the chain rule on $\muv_{-j \mid j}$ (as in \Cref{lem:orthant-complexity}), evaluating its $\muv$- and $\Sigma$-gradients reduces to $O(J)$ and $O(J^2)$ orthant-moment calls of the same bound, so summing over the $O(H \, 2^{M+Q} Q^M)$ terms yields the stated factors.
+  Suppose that evaluating a Gaussian CDF and its derivatives takes $O(\tau(J) + J^2) = O(\tau(J))$ time.
+  Then both $\muv$- and $\Sigma$-gradients can be computed with the same asymptotic computational complexity as \Cref{eq:complexity}.
 \end{proof}
 
-\paragraph{Remark.}
-While \Cref{cor:grad-complexity} bounds explicit differentiation via \Cref{eq:dv,eq:dsigma}, applying automatic differentiation to \Cref{alg:orthant-memo} achieves the same asymptotic order up to constant factors aided by memoization reuse.
+\input{tables/complexity-comparison.tex}
