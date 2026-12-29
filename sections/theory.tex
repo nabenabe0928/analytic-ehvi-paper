@@ -207,3 +207,6 @@ The computational complexity of CDF evaluations for EHVI in \Cref{eq:complexity}
   Each $\Psi_{\calJ^\star}$ term in \Cref{eq:qehvi} has dimension $J \leq Q(M+L)$ and $|\calJ| = M$.
   By \Cref{eq:dv,eq:dsigma} and the chain rule on $\muv_{-j \mid j}$ (as in \Cref{lem:orthant-complexity}), evaluating its $\muv$- and $\Sigma$-gradients reduces to $O(J)$ and $O(J^2)$ orthant-moment calls of the same bound, so summing over the $O(H \, 2^{M+Q} Q^M)$ terms yields the stated factors.
 \end{proof}
+
+\paragraph{Remark.}
+While \Cref{cor:grad-complexity} bounds explicit differentiation via \Cref{eq:dv,eq:dsigma}, applying automatic differentiation to \Cref{alg:orthant-memo} achieves the same asymptotic order up to constant factors aided by memoization reuse.
