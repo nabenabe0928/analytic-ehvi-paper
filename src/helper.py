@@ -9,10 +9,9 @@ from scipy.stats import multivariate_normal
 
 
 def mvn_cdf(mu: torch.Tensor, cov: torch.Tensor) -> torch.Tensor:
-    """N(0, cov) の CDF Φ(mu; cov) = P(Z <= mu)"""
     dim = mu.shape[0]
     if dim == 0:
-        return torch.tensor(1.0, dtype=mu.dtype)
+        return torch.tensor(1.0, dtype=torch.float64)
     if dim == 1:
         std = torch.sqrt(cov[0, 0].clamp_min(1e-12))
         return torch.special.ndtr(mu[0] / std)
@@ -21,17 +20,10 @@ def mvn_cdf(mu: torch.Tensor, cov: torch.Tensor) -> torch.Tensor:
     cov_np = cov.detach().cpu().numpy()
     cov_np = 0.5 * (cov_np + cov_np.T) + np.eye(dim) * 1e-10
     val = multivariate_normal.cdf(mu_np, mean=np.zeros(dim), cov=cov_np)
-    return torch.tensor(val, dtype=mu.dtype)
+    return torch.tensor(val, dtype=torch.float64)
 
 
-# ==========================================
-# 2. 直交モーメント Ψ_M(μ; Σ) の計算 (Algorithm 1)
-# ==========================================
 def orthant_moment(mu: torch.Tensor, cov: torch.Tensor, active_indices=None) -> torch.Tensor:
-    """
-    Algorithm 1: メモ化再帰による直交モーメント Ψ_M(μ; Σ) の計算
-    E[ I[z >= 0] * prod_{m in M} z_m ],  z ~ N(mu, cov)
-    """
     K = mu.shape[0]
     if active_indices is None:
         active_indices = frozenset(range(K))
@@ -58,8 +50,8 @@ def orthant_moment(mu: torch.Tensor, cov: torch.Tensor, active_indices=None) -> 
         mask = [i for i in range(len(rem)) if i != idx_k]
         if not mask:
             params_cache[next_C] = (
-                torch.empty(0, dtype=mu.dtype),
-                torch.empty((0, 0), dtype=cov.dtype),
+                torch.empty(0, dtype=torch.float64),
+                torch.empty((0, 0), dtype=torch.float64),
             )
             return params_cache[next_C]
 
@@ -142,7 +134,7 @@ def correlated_ehvi(mu: torch.Tensor, cov: torch.Tensor, boxes: list) -> torch.T
     Theorem 1 (Eq. 5): 相関ありガウス事後分布に対する閉形式 EHVI
     """
     M = mu.shape[0]
-    total_ehvi = torch.tensor(0.0, dtype=mu.dtype)
+    total_ehvi = torch.tensor(0.0, dtype=torch.float64)
 
     for b_low, b_up in boxes:
         # 有限頂点集合 B_h の生成
@@ -154,7 +146,7 @@ def correlated_ehvi(mu: torch.Tensor, cov: torch.Tensor, boxes: list) -> torch.T
             dim_choices.append(choices)
 
         for vertex_info in itertools.product(*dim_choices):
-            b = torch.tensor([v[0] for v in vertex_info], dtype=mu.dtype)
+            b = torch.tensor([v[0] for v in vertex_info], dtype=torch.float64)
             num_low = sum(v[1] for v in vertex_info)
             sign = -1.0 if (num_low % 2 == 1) else 1.0
             total_ehvi = total_ehvi + sign * orthant_moment(b - mu, cov)
@@ -162,11 +154,11 @@ def correlated_ehvi(mu: torch.Tensor, cov: torch.Tensor, boxes: list) -> torch.T
     return total_ehvi
 
 
-# ==========================================
-# 4. GPyTorch による Multi-task GP モデル
-# ==========================================
-class MultitaskGPModel(gpytorch.models.ExactGP):
-    def __init__(self, train_x, train_y, likelihood, num_tasks=2):
+class MultiOutputGP(gpytorch.models.ExactGP):
+    def __init__(self, train_x: torch.Tensor, train_y: torch.Tensor) -> None:
+        assert train_y.ndim == 2
+        num_tasks = train_y.shape[-1]
+        likelihood = gpytorch.likelihoods.MultitaskGaussianLikelihood(num_tasks=num_tasks)
         super().__init__(train_x, train_y, likelihood)
         self.mean_module = gpytorch.means.MultitaskMean(
             gpytorch.means.ConstantMean(), num_tasks=num_tasks
@@ -175,7 +167,7 @@ class MultitaskGPModel(gpytorch.models.ExactGP):
             gpytorch.kernels.RBFKernel(), num_tasks=num_tasks, rank=num_tasks
         )
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> gpytorch.distributions.MultitaskMultivariateNormal:
         mean_x = self.mean_module(x)
         covar_x = self.covar_module(x)
         return gpytorch.distributions.MultitaskMultivariateNormal(mean_x, covar_x)
@@ -195,7 +187,7 @@ if __name__ == "__main__":
 
     # Multi-task GP の学習
     likelihood = gpytorch.likelihoods.MultitaskGaussianLikelihood(num_tasks=2)
-    model = MultitaskGPModel(train_x, train_y, likelihood, num_tasks=2)
+    model = MultiOutputGP(train_x, train_y, likelihood, num_tasks=2)
 
     model.train()
     likelihood.train()
