@@ -8,22 +8,21 @@ import numpy as np
 from scipy.stats import multivariate_normal
 
 
-def mvn_cdf(mu: torch.Tensor, cov: torch.Tensor) -> torch.Tensor:
-    dim = mu.shape[0]
-    if dim == 0:
-        return torch.tensor(1.0, dtype=torch.float64)
-    if dim == 1:
-        std = torch.sqrt(cov[0, 0].clamp_min(1e-12))
-        return torch.special.ndtr(mu[0] / std)
-
-    mu_np = mu.detach().cpu().numpy()
-    cov_np = cov.detach().cpu().numpy()
-    cov_np = 0.5 * (cov_np + cov_np.T) + np.eye(dim) * 1e-10
-    val = multivariate_normal.cdf(mu_np, mean=np.zeros(dim), cov=cov_np)
-    return torch.tensor(val, dtype=torch.float64)
-
-
 def orthant_moment(mu: torch.Tensor, cov: torch.Tensor, active_indices=None) -> torch.Tensor:
+    def _mvn_cdf(mu: torch.Tensor, cov: torch.Tensor) -> torch.Tensor:
+        dim = mu.shape[0]
+        if dim == 0:
+            return torch.tensor(1.0, dtype=torch.float64)
+        if dim == 1:
+            std = torch.sqrt(cov[0, 0].clamp_min(1e-12))
+            return torch.special.ndtr(mu[0] / std)
+
+        mu_np = mu.detach().cpu().numpy()
+        cov_np = cov.detach().cpu().numpy()
+        cov_np = 0.5 * (cov_np + cov_np.T) + np.eye(dim) * 1e-10
+        val = multivariate_normal.cdf(mu_np, mean=np.zeros(dim), cov=cov_np)
+        return torch.tensor(val, dtype=torch.float64)
+
     K = mu.shape[0]
     if active_indices is None:
         active_indices = frozenset(range(K))
@@ -70,7 +69,7 @@ def orthant_moment(mu: torch.Tensor, cov: torch.Tensor, active_indices=None) -> 
 
         cur_mu, cur_cov = params_cache[C_set]
         if len(M_set) == 0:
-            val = mvn_cdf(cur_mu, cur_cov)
+            val = _mvn_cdf(cur_mu, cur_cov)
             memo[key] = val
             return val
 
@@ -104,9 +103,6 @@ def orthant_moment(mu: torch.Tensor, cov: torch.Tensor, active_indices=None) -> 
     return recurse(active_indices, frozenset())
 
 
-# ==========================================
-# 3. 閉形式 Correlated EHVI (Theorem 1)
-# ==========================================
 def box_decomposition_2d(pareto_Y: torch.Tensor, ref_point: torch.Tensor):
     """
     2目的最小化問題における非劣領域の簡易ボックス分割
@@ -130,9 +126,6 @@ def box_decomposition_2d(pareto_Y: torch.Tensor, ref_point: torch.Tensor):
 
 
 def correlated_ehvi(mu: torch.Tensor, cov: torch.Tensor, boxes: list) -> torch.Tensor:
-    """
-    Theorem 1 (Eq. 5): 相関ありガウス事後分布に対する閉形式 EHVI
-    """
     M = mu.shape[0]
     total_ehvi = torch.tensor(0.0, dtype=torch.float64)
 
