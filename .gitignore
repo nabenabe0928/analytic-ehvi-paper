@@ -2,3 +2,5 @@ out/
 .claude_workspace/
 .DS_Store
 papers/
+.venv/
+**/__pycache__/
