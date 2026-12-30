@@ -5,13 +5,13 @@ We restate \Cref{eq:operator}:
   \Psi_{\calJ}(\muv; \Sigma) = \Biggl[\prod_{j \in \calJ} \Bigl(\mu_j + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial}{\partial \mu_i}\Bigr)\Biggr] \Phi(\muv; \Sigma).
   \tag{\ref{eq:operator}}
 \end{equation*}
-Each factor in this equation is a differential operator $\calM_j$ that maps a function $F$ of $\muv$ to
+Each factor in this equation is a differential operator $\calD_j$ that maps a function $F$ of $\muv$ to
 \begin{equation}
-  \calM_j F \coloneqq \mu_j F + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial F}{\partial \mu_i}.
+  \calD_j F \coloneqq \mu_j F + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial F}{\partial \mu_i}.
   \label{eq:single-operator}
 \end{equation}
-Since $\calM_j \calM_k F - \calM_k \calM_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the operators are commutative.
-Therefore, $\Psi_{\calJ} = \calM_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
+Since $\calD_j \calD_k F - \calD_k \calD_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the operators are commutative.
+Therefore, $\Psi_{\calJ} = \calD_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
 This gives the following recurrence relation~\citep{kan2017moments}:
 \begin{equation}
     \Psi_{\calJ}(\muv; \Sigma) = \mu_j \Psi_{\calJ \setminus \{j\}}(\muv; \Sigma) + \sum_{k \in \calJ \setminus \{j\}} \Sigma_{jk} \Psi_{\calJ \setminus \{j, k\}}(\muv; \Sigma)
@@ -20,14 +20,14 @@ This gives the following recurrence relation~\citep{kan2017moments}:
 \end{equation}
 
 \paragraph{Diagonal Case.}
-If $\Sigma$ is diagonal, $\calM_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
-As each operator acts only on the corresponding factor, i.e., $\calM_j \Phi(\mu_j; \Sigma_{jj}) = \Psi_{\{1\}}(\mu_j; \Sigma_{jj})$, we have
+If $\Sigma$ is diagonal, $\calD_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
+As each operator acts only on the corresponding factor, i.e., $\calD_j \Phi(\mu_j; \Sigma_{jj}) = \Psi_{\{1\}}(\mu_j; \Sigma_{jj})$, we have
 \begin{equation}
   \Psi_{\calJ}(\muv; \Sigma) = \prod_{j \in \calJ} \Psi_{\{1\}}(\mu_j; \Sigma_{jj}) \prod_{i \notin \calJ} \Phi(\mu_i; \Sigma_{ii}).
 \end{equation}
 
 \paragraph{One-Dimensional Case.}
-For a one-dimensional $\zv$, applying $\calM_1$ to $\Phi$ yields
+For a one-dimensional $\zv$, applying $\calD_1$ to $\Phi$ yields
 \begin{equation}
   \Psi_{\{1\}}(\mu_1; \Sigma_{11}) = \mu_1 \Phi(\mu_1; \Sigma_{11}) + \Sigma_{11} \phi(\mu_1; \Sigma_{11}).
 \end{equation}
