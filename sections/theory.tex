@@ -47,20 +47,20 @@ Note that $\psi_m(b) = \E[\relu(b - f_m)]$ is the expected improvement of the $m
 
 \subsection{$q$EHVI}
 We extend \Cref{thm:main} to $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\fv^{(1:Q)})]$, where $\fv^{(1:Q)} \coloneqq \{\fv^{(1)}, \dots, \fv^{(Q)}\}$ and $\fv^{(q)}$ is the objective fantasy at $\xv^{(q)}$.
-$q$EHVI must handle a non-Gaussian random variable---$\max_{q\in \calI} \fv^{(q)}$ introduced by the inclusion-exclusion principle, precluding a direct application of \Cref{thm:main}.
-Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing indices may differ across objectives, so we overcome this difficulty by partitioning the joint objective space over all combinations of maximizing indices $\calI^M$, reducing the resulting expectations to mixed orthant moments.
+$q$EHVI must handle a non-Gaussian random variable---$\max_{q\in \calQ} \fv^{(q)}$ introduced by the inclusion-exclusion principle, precluding a direct application of \Cref{thm:main}.
+Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing indices may differ across objectives, so we overcome this difficulty by partitioning the joint objective space over all combinations of maximizing indices $\calQ^M$, reducing the resulting expectations to mixed orthant moments.
 
 \begin{theorem}
   \label{thm:qehvi}
   Given a non-degenerate Gaussian $\fv^{(1:Q)}$,
   \begin{equation}
     \begin{split}
-      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \sum_{\emptyset \neq \calI \subseteq [Q]} \\
-      & \quad (-1)^{|\calI| + 1} \sum_{\qv^\star \in \calI^M} \Psi_{\calJ^\star}\bigl(\vv_{\bv, \calI}^{(\qv^\star)}; \Sigma_{\calI}^{(\qv^\star)}\bigr),
+      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \sum_{\emptyset \neq \calQ \subseteq [Q]} \\
+      & \quad (-1)^{|\calQ| + 1} \sum_{\qv^\star \in \calQ^M} \Psi_{\calJ^\star}\bigl(\vv_{\bv, \calQ}^{(\qv^\star)}; \Sigma_{\calQ}^{(\qv^\star)}\bigr),
     \end{split}
     \label{eq:qehvi}
   \end{equation}
-  where $\qv^\star = (q_1^\star, \dots, q_M^\star)$, $\calJ^\star \coloneqq \{(m, q_m^\star) \mid m \in [M]\}$, and $\vv_{\bv, \calI}^{(\qv^\star)}$ and $\Sigma_{\calI}^{(\qv^\star)}$ are the mean and covariance of the elements with $q \in \calI$, denoted $\zv_{\bv, \calI}^{(\qv^\star)}$, in
+  where $\qv^\star = (q_1^\star, \dots, q_M^\star)$, $\calJ^\star \coloneqq \{(m, q_m^\star) \mid m \in [M]\}$, and $\vv_{\bv, \calQ}^{(\qv^\star)}$ and $\Sigma_{\calQ}^{(\qv^\star)}$ are the mean and covariance of the elements with $q \in \calQ$, denoted $\zv_{\bv, \calQ}^{(\qv^\star)}$, in
   \begin{equation}
     \bigl(\zv_{\bv}^{(\qv^\star)}\bigr)_{m, q} \coloneqq
     \begin{cases}
@@ -75,16 +75,16 @@ Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing in
 \begin{proof}
   The inclusion-exclusion principle gives
   \begin{equation}
-    \HVI(\fv^{(1:Q)}) = \sum_{\emptyset \neq \calI \subseteq [Q]} (-1)^{|\calI| + 1} \HVI\left(\left\{\max_{q \in \calI} \fv^{(q)}\right\}\right),
+    \HVI(\fv^{(1:Q)}) = \sum_{\emptyset \neq \calQ \subseteq [Q]} (-1)^{|\calQ| + 1} \HVI\left(\left\{\max_{q \in \calQ} \fv^{(q)}\right\}\right),
   \end{equation}
   where $\max$ is taken element-wise.
-  Hence, the proof of \Cref{thm:main} with $f_m$ replaced by $\max_{q \in \calI} f^{(q)}_m$ requires $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calI} f^{(q)}_m)]$ for each $\calI$.
-  Since $\max_{q \in \calI} f^{(q)}_m$ is not Gaussian, we split into cases by which $q_m^\star \in \calI$ attains the maximum.
+  Hence, the proof of \Cref{thm:main} with $f_m$ replaced by $\max_{q \in \calQ} f^{(q)}_m$ requires $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calQ} f^{(q)}_m)]$ for each $\calQ$.
+  Since $\max_{q \in \calQ} f^{(q)}_m$ is not Gaussian, we split into cases by which $q_m^\star \in \calQ$ attains the maximum.
   Ties have probability zero by non-degeneracy, so exactly one $q_m^\star$ attains the maximum almost surely.
-  By \Cref{eq:z-in-qehvi}, $\relu(b_m - \max_{q \in \calI} f^{(q)}_m)$ equals:
+  By \Cref{eq:z-in-qehvi}, $\relu(b_m - \max_{q \in \calQ} f^{(q)}_m)$ equals:
   \begin{equation}
-      \sum_{q_m^\star \in \calI} \left(
-        \prod_{q \in \calI \setminus \{q_m^\star\}}\I[
+      \sum_{q_m^\star \in \calQ} \left(
+        \prod_{q \in \calQ \setminus \{q_m^\star\}}\I[
           \underbrace{f_m^{(q_m^\star)} - f_m^{(q)}}_{
             =(\zv_{\bv}^{(\qv^\star)})_{m,q}
           }
@@ -97,18 +97,18 @@ Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing in
       })
       \label{eq:qehvi-relu-transform}
   \end{equation}
-  where the first term equals $1$ if and only if $q_m^\star = \argmax_{q \in \calI} f^{(q)}_m$ hold and $\relu(z) =z\,\I[z \geq 0]$.
+  where the first term equals $1$ if and only if $q_m^\star = \argmax_{q \in \calQ} f^{(q)}_m$ hold and $\relu(z) =z\,\I[z \geq 0]$.
   Hence, \Cref{eq:qehvi-relu-transform} translates into
   \begin{equation}
-      \sum_{q_m^\star \in \calI} \left(
-        \I[(\zv_{\bv,\calI}^{(\qv^\star)})_{m}\succeq \zerov]
+      \sum_{q_m^\star \in \calQ} \left(
+        \I[(\zv_{\bv,\calQ}^{(\qv^\star)})_{m}\succeq \zerov]
       \right) (\zv_{\bv}^{(\qv^\star)})_{m,q_m^\star}
   \end{equation}
-  Hence, $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calI} f^{(q)}_m)]$ equals:
+  Hence, $\E[\prod_{m=1}^M \relu(b_m - \max_{q \in \calQ} f^{(q)}_m)]$ equals:
   \begin{equation}
-      \sum_{\qv^\star \in \calI^M} \E\Biggl[\I\bigl[\zv_{\bv, \calI}^{(\qv^\star)} \succeq \zerov\bigr] \prod_{m=1}^M (\zv_{\bv}^{(\qv^\star)})_{m, q_m^\star}\Biggr].
+      \sum_{\qv^\star \in \calQ^M} \E\Biggl[\I\bigl[\zv_{\bv, \calQ}^{(\qv^\star)} \succeq \zerov\bigr] \prod_{m=1}^M (\zv_{\bv}^{(\qv^\star)})_{m, q_m^\star}\Biggr].
   \end{equation}
-  As $\zv_{\bv}^{(\qv^\star)}$ is an invertible affine transformation of $\fv^{(1:Q)}$, it and its subvector $\zv_{\bv, \calI}^{(\qv^\star)}$ are non-degenerate Gaussian, and each expectation is the orthant moment in \Cref{eq:qehvi}.
+  As $\zv_{\bv}^{(\qv^\star)}$ is an invertible affine transformation of $\fv^{(1:Q)}$, it and its subvector $\zv_{\bv, \calQ}^{(\qv^\star)}$ are non-degenerate Gaussian, and each expectation is the orthant moment in \Cref{eq:qehvi}.
 \end{proof}
 
 \subsection{$q$CEHVI}
@@ -126,9 +126,9 @@ Note that the box decomposition is the single hyperrectangle with $\blowm = -\in
 \end{corollary}
 
 \begin{proof}
-  The inclusion-exclusion principle in the proof of \Cref{thm:qehvi} holds with each term for $\calI$ multiplied by $\prod_{q \in \calI} \I[-\gv^{(q)} \succeq \zerov]$.
-  Each case therefore contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$ with the extended $\zv = \zv_{\bv, \calI}^{(\qv^\star)}$, whose additional elements enter the indicator.
-  This is the orthant moment $\Psi_{\calJ^\star}$ of the extended $\zv_{\bv, \calI}^{(\qv^\star)}$.
+  The inclusion-exclusion principle in the proof of \Cref{thm:qehvi} holds with each term for $\calQ$ multiplied by $\prod_{q \in \calQ} \I[-\gv^{(q)} \succeq \zerov]$.
+  Each case therefore contributes $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m]$ with the extended $\zv = \zv_{\bv, \calQ}^{(\qv^\star)}$, whose additional elements enter the indicator.
+  This is the orthant moment $\Psi_{\calJ^\star}$ of the extended $\zv_{\bv, \calQ}^{(\qv^\star)}$.
 \end{proof}
 
 \subsection{Gradients}
@@ -189,9 +189,9 @@ In practice, numerical integration techniques for Gaussian CDF~\citep{Genz1992,b
 \end{proposition}
 
 \begin{proof}
-  In \Cref{eq:qehvi}, each term $\Psi_{\calJ^\star}\bigl(\vv_{\bv, \calI}^{(\qv^\star)}; \Sigma_{\calI}^{(\qv^\star)}\bigr)$ has dimension $J = |\calI|(M+L) \leq Q(M+L)$ and product size $K = |\calJ^\star| = M$.
+  In \Cref{eq:qehvi}, each term $\Psi_{\calJ^\star}\bigl(\vv_{\bv, \calQ}^{(\qv^\star)}; \Sigma_{\calQ}^{(\qv^\star)}\bigr)$ has dimension $J = |\calQ|(M+L) \leq Q(M+L)$ and product size $K = |\calJ^\star| = M$.
   By \Cref{lem:orthant-complexity}, each term is evaluated in $O\bigl(Q^M (M+L)^M \, \tau(Q(M+L))\bigr)$.
-  The outer sums in \Cref{eq:qehvi} run over $H$ hyperrectangles, $|\mathcal{B}_h| \leq 2^M$ vertices, $2^Q - 1$ candidate subsets, and $|\calI|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms.
+  The outer sums in \Cref{eq:qehvi} run over $H$ hyperrectangles, $|\mathcal{B}_h| \leq 2^M$ vertices, $2^Q - 1$ candidate subsets, and $|\calQ|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms.
   Multiplying the number of terms by the cost per term yields \Cref{eq:complexity}.
 \end{proof}
 
