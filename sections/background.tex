@@ -14,8 +14,8 @@ Let $Y \subset \R^M$ be the finite set of the objective vectors $\yv_n$ observed
 The posterior of the objective vector at a candidate $\xv$ given $\mathcal{H}_N$ is $\fv \sim \N(\muv, \Sigma)$, where the covariance matrix $\Sigma \in \R^{M \times M}$ is positive definite.
 Let $\HV(Y)$ be the volume of the region dominated by $Y$, i.e., $\{\yv' \preceq \rv \mid \exists \yv \in Y, \yv \preceq \yv'\}$.
 The hypervolume improvement (HVI) by a finite set $F \subset \R^M$ is $\HVI(F) \coloneqq \HV(Y \cup F) - \HV(Y)$, and EHVI is $\aEHVI(\xv) \coloneqq \E[\HVI(\{\fv\})]$.
-The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperrectangles $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(P^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $P$ in $Y$.
-Given the hyperrectangles, HVI by an objective vector $\fv$ is computed as:
+The box decomposition \citep{lacour2017box} partitions the non-dominated space $\{\yv' \preceq \rv \mid \nexists \yv \in Y, \yv \preceq \yv'\}$ into $H$ hyperboxes $\{[\blow_h, \bup_h]\}_{h=1}^H$ where $H = O(P^{\lfloor M/2 \rfloor})$ with the number of non-dominated points $P$ in $Y$.
+Given the hyperboxes, HVI by an objective vector $\fv$ is computed as:
 \begin{equation}
   \label{eq:hvi}
   \HVI(\{\fv\}) = \sum_{h=1}^{H} \prod_{m=1}^{M} \relu(\bupm - \max\{\blowm, f_m\}),

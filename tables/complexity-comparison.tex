@@ -1,7 +1,7 @@
 \begin{table}[t]
   \caption{
-    Time complexity of $q$CEHVI (value and posterior-moment gradients via reverse-mode AD) given the box decomposition, with $J_{\max} \coloneqq Q(M+L)$.
-    $S$ is the number of Monte-Carlo (MC) samples in \citet{daulton2020differentiable} (excluding posterior sampling).
+    Time complexity of $q$CEHVI given the box decomposition, with $K = Q(M+L)$.
+    $S$ is the number of Monte-Carlo (MC) samples in \citet{daulton2020differentiable}.
   }
   \label{tab:complexity-comparison}
   \begin{center}
@@ -12,7 +12,7 @@
       Method & Time Complexity \\
       \midrule
       MC~\citep{daulton2020differentiable} & $O\bigl(S (L Q + M H 2^Q)\bigr)$ \\
-      Ours & $O\bigl(H 2^{M+Q} Q^M J_{\max}^M \tau(J_{\max})\bigr)$ \\
+      Ours & $O\bigl(H 2^{M+Q} Q^M K^M \tau(K)\bigr)$ \\
       \bottomrule
     \end{tabular*}
   \end{center}

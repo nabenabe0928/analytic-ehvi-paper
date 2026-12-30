@@ -1,6 +1,6 @@
 \section{Closed Forms of the EHVI Family}
 In this section, we present the closed forms of EHVI (\Cref{thm:main}), $q$EHVI (\Cref{thm:qehvi}), and $q$CEHVI (\Cref{cor:qcehvi}).
-Throughout this section, let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\infty\})$ be the set of the finite vertices of the $h$-th hyperrectangle, and let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be the sign of $\bv \in \mathcal{B}_h$.
+Throughout this section, let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\infty\})$ be the set of the finite vertices of the $h$-th hyperbox, and let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be the sign of $\bv \in \mathcal{B}_h$.
 
 \subsection{EHVI}
 Existing exact formulations of EHVI exploit objective independence to factorize the integrals across objectives~\citep{emmerich2011hypervolume,yang2019efficient,deng2025expected}.
@@ -113,7 +113,7 @@ Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing in
 
 \subsection{$q$CEHVI}
 We now extend to constrained setup, i.e., $q$CEHVI $\aqCEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\{\fv^{(q)} \mid q \in [Q], \gv^{(q)} \preceq \zerov\})]$ \citep{daulton2020differentiable}, where $\gv^{(q)} \coloneqq [g^{(q)}_1, \dots, g^{(q)}_L]$ is the constraint fantasy at $\xv^{(q)}$.
-Note that the box decomposition is the single hyperrectangle with $\blowm = -\infty$ and $\bupm = r_m$ if no feasible solution is observed.
+Note that the box decomposition is the single hyperbox with $\blowm = -\infty$ and $\bupm = r_m$ if no feasible solution is observed.
 
 \begin{corollary}
   \label{cor:qcehvi}
@@ -158,7 +158,7 @@ Every term in \Cref{thm:main,thm:qehvi,cor:qcehvi} is the orthant moment $\Psi_{
   By the Gaussian gradient identities~\citep{rezende2014stochastic}, differentiating the ReLU and indicator factors in the distributional sense yields \Cref{eq:dv}, while Price's theorem directly gives \Cref{eq:dsigma}.
 \end{proof}
 
-\subsection{Computational Complexity}
+\subsection{Time Complexity}
 
 Let $\tau(K)$ be the time to evaluate a $K$-dimensional Gaussian CDF, where $\tau(K) = \Omega(K^2)$ because $\Sigma \in \mathbb{R}^{K \times K}$.
 We first bound the cost of evaluating the orthant moment $\Psi_{\calM}(\muv; \Sigma)$.
@@ -191,21 +191,21 @@ In practice, numerical integration techniques for Gaussian CDF~\citep{Genz1992,b
 \begin{proof}
   In \Cref{eq:qehvi}, each term $\Psi_{\calM^\star}\bigl(\vv_{\bv, \calQ}^{(\qv^\star)}; \Sigma_{\calQ}^{(\qv^\star)}\bigr)$ has dimension $K = |\calQ|(M+L) \leq Q(M+L)$ and product size $|\calM^\star| = M$.
   By \Cref{lem:orthant-complexity}, each term is evaluated in $O\bigl(Q^M (M+L)^M \, \tau(Q(M+L))\bigr)$.
-  The outer sums in \Cref{eq:qehvi} run over $H$ hyperrectangles, $|\mathcal{B}_h| \leq 2^M$ vertices, $2^Q - 1$ candidate subsets, and $|\calQ|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms.
+  The outer sums in \Cref{eq:qehvi} run over $H$ hyperboxes, $|\mathcal{B}_h| \leq 2^M$ vertices, $2^Q - 1$ candidate subsets, and $|\calQ|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms.
   Multiplying the number of terms by the cost per term yields \Cref{eq:complexity}.
 \end{proof}
 
 \paragraph{Remark.}
-The computational complexity of CDF evaluations for EHVI in \Cref{eq:complexity} reduces to $O\bigl(H \, 4^M \tau(M)\bigr)$.
+The time complexity of CDF evaluations for EHVI in \Cref{eq:complexity} reduces to $O\bigl(H \, 4^M \tau(M)\bigr)$.
 
 \begin{corollary}
   \label{cor:grad-complexity}
-  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ are computed via reverse-mode automatic differentiation in the same asymptotic computational complexity as \Cref{eq:complexity}.
+  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ are computed via reverse-mode automatic differentiation in the same asymptotic time complexity as \Cref{eq:complexity}.
 \end{corollary}
 
 \begin{proof}
   Suppose that evaluating a Gaussian CDF and its derivatives takes $O(\tau(K) + K^2) = O(\tau(K))$ time.
-  Then both $\muv$- and $\Sigma$-gradients can be computed with the same asymptotic computational complexity as \Cref{eq:complexity}.
+  Then both $\muv$- and $\Sigma$-gradients can be computed with the same asymptotic time complexity as \Cref{eq:complexity}.
 \end{proof}
 
 \input{tables/complexity-comparison.tex}
