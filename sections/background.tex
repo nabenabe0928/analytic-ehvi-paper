@@ -50,17 +50,17 @@ Importantly, practitioners need to implement the EHVI family using Monte-Carlo i
 \subsection{Moment of Truncated Multivariate Gaussian Distribution}
 We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$ with a positive definite covariance $\Sigma$, respectively.
 With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input.
-Let $\zv \sim \N(\muv, \Sigma)$ be a $J$-dimensional Gaussian vector.
+Let $\zv \sim \N(\muv, \Sigma)$ be a $K$-dimensional Gaussian vector.
 \citet{tallis1961moment} derived the moment generating function of a truncated multivariate Gaussian:
 \begin{equation}
   \E\bigl[\I[\zerov \preceq \zv] \exp(\bm{t}^\top \zv)\bigr] = \exp\Bigl(\bm{t}^\top \muv + \frac{\bm{t}^\top \Sigma \bm{t}}{2}\Bigr) \Phi(\muv + \Sigma \bm{t}; \Sigma).
   \label{eq:mgf}
 \end{equation}
-Differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calJ \subseteq \{1, \dots, J\}$ at $\bm{t} = \zerov$ yields the \emph{orthant moment} $\Psi_{\calJ}(\muv; \Sigma)$
+Differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calM \subseteq \{1, \dots, K\}$ at $\bm{t} = \zerov$ yields the \emph{orthant moment} $\Psi_{\calM}(\muv; \Sigma)$
 \begin{equation}
   \begin{split}
-    \Psi_{\calJ}(\muv; \Sigma) & \coloneqq \E\Biggl[\I[\zerov \preceq \zv] \prod_{j \in \calJ} z_j\Biggr] \\
-    & = \Biggl[\prod_{j \in \calJ} \Bigl(\mu_j + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial}{\partial \mu_i}\Bigr)\Biggr] \Phi(\muv; \Sigma).
+    \Psi_{\calM}(\muv; \Sigma) & \coloneqq \E\Biggl[\I[\zerov \preceq \zv] \prod_{m \in \calM} z_m\Biggr] \\
+    & = \Biggl[\prod_{m \in \calM} \Bigl(\mu_m + \sum_{k=1}^{K} \Sigma_{km} \frac{\partial}{\partial \mu_k}\Bigr)\Biggr] \Phi(\muv; \Sigma).
   \end{split}
   \label{eq:operator}
 \end{equation}

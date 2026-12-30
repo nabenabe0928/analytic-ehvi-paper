@@ -2,28 +2,28 @@
 \label{app:orthant}
 We restate \Cref{eq:operator}:
 \begin{equation*}
-  \Psi_{\calJ}(\muv; \Sigma) = \Biggl[\prod_{j \in \calJ} \Bigl(\mu_j + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial}{\partial \mu_i}\Bigr)\Biggr] \Phi(\muv; \Sigma).
+  \Psi_{\calM}(\muv; \Sigma) = \Biggl[\prod_{m \in \calM} \Bigl(\mu_m + \sum_{i=1}^{J} \Sigma_{im} \frac{\partial}{\partial \mu_i}\Bigr)\Biggr] \Phi(\muv; \Sigma).
   \tag{\ref{eq:operator}}
 \end{equation*}
-Each factor in this equation is a differential operator $\calD_j$ that maps a function $F$ of $\muv$ to
+Each factor in this equation is a differential operator $\calD_i$ that maps a function $F$ of $\muv$ to
 \begin{equation}
-  \calD_j F \coloneqq \mu_j F + \sum_{i=1}^{J} \Sigma_{ij} \frac{\partial F}{\partial \mu_i}.
+  \calD_i F \coloneqq \mu_i F + \sum_{k=1}^{K} \Sigma_{ki} \frac{\partial F}{\partial \mu_k}.
   \label{eq:single-operator}
 \end{equation}
-Since $\calD_j \calD_k F - \calD_k \calD_j F = (\Sigma_{kj} - \Sigma_{jk}) F = 0$, the operators are commutative.
-Therefore, $\Psi_{\calJ} = \calD_j \Psi_{\calJ \setminus \{j\}}$ holds for any $j \in \calJ$, starting from $\Psi_{\emptyset} = \Phi$.
+Since $\calD_i \calD_j F - \calD_j \calD_i F = (\Sigma_{ji} - \Sigma_{ij}) F = 0$, the operators are commutative.
+Therefore, $\Psi_{\calM} = \calD_m \Psi_{\calM \setminus \{m\}}$ holds for any $m \in \calM$, starting from $\Psi_{\emptyset} = \Phi$.
 This gives the following recurrence relation~\citep{kan2017moments}:
 \begin{equation}
-    \Psi_{\calJ}(\muv; \Sigma) = \mu_j \Psi_{\calJ \setminus \{j\}}(\muv; \Sigma) + \sum_{k \in \calJ \setminus \{j\}} \Sigma_{jk} \Psi_{\calJ \setminus \{j, k\}}(\muv; \Sigma)
-    + \sum_{k \notin \calJ \setminus \{j\}} \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ \setminus \{j\}}(\muv_{-k \mid k}; \Sigma_{-k \mid k}).
+    \Psi_{\calM}(\muv; \Sigma) = \mu_m \Psi_{\calM \setminus \{m\}}(\muv; \Sigma) + \sum_{k \in \calM \setminus \{m\}} \Sigma_{mk} \Psi_{\calM \setminus \{m, k\}}(\muv; \Sigma)
+    + \sum_{k \notin \calM \setminus \{m\}} \Sigma_{mk} \phi(\mu_k; \Sigma_{kk}) \Psi_{\calM \setminus \{m\}}(\muv_{-k \mid k}; \Sigma_{-k \mid k}).
   \label{eq:recursion}
 \end{equation}
 
 \paragraph{Diagonal Case.}
-If $\Sigma$ is diagonal, $\calD_j$ reduces to $\mu_j + \Sigma_{jj} \partial / \partial \mu_j$ and $\Phi(\muv; \Sigma) = \prod_{i=1}^J \Phi(\mu_i; \Sigma_{ii})$.
-As each operator acts only on the corresponding factor, i.e., $\calD_j \Phi(\mu_j; \Sigma_{jj}) = \Psi_{\{1\}}(\mu_j; \Sigma_{jj})$, we have
+If $\Sigma$ is diagonal, $\calD_i$ reduces to $\mu_i + \Sigma_{ii} \partial / \partial \mu_i$ and $\Phi(\muv; \Sigma) = \prod_{k=1}^K \Phi(\mu_k; \Sigma_{kk})$.
+As each operator acts only on the corresponding factor, i.e., $\calD_i \Phi(\mu_i; \Sigma_{ii}) = \Psi_{\{1\}}(\mu_i; \Sigma_{ii})$, we have
 \begin{equation}
-  \Psi_{\calJ}(\muv; \Sigma) = \prod_{j \in \calJ} \Psi_{\{1\}}(\mu_j; \Sigma_{jj}) \prod_{i \notin \calJ} \Phi(\mu_i; \Sigma_{ii}).
+  \Psi_{\calM}(\muv; \Sigma) = \prod_{m \in \calM} \Psi_{\{1\}}(\mu_m; \Sigma_{mm}) \prod_{k \notin \calM} \Phi(\mu_k; \Sigma_{kk}).
 \end{equation}
 
 \paragraph{One-Dimensional Case.}
@@ -34,8 +34,8 @@ For a one-dimensional $\zv$, applying $\calD_1$ to $\Phi$ yields
 
 \paragraph{Two-Dimensional Case.}
 Conditioned on $z_i = 0$, $z_j$ follows a univariate Gaussian with mean $\mu_{j \mid i}$ and variance $\Sigma_{j \mid i} \coloneqq \Sigma_{jj} - \Sigma_{12}^2 / \Sigma_{ii}$ for $i,j \in \{1,2\}, i \neq j$.
-We omit the arguments $(\muv; \Sigma)$ of $\Phi$, $\phi$, and $\Psi_{\calJ}$, and let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$, $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$, and $\phi_{j \mid i} \coloneqq \phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
-Setting $\calJ = \{2\}$ and $j = 2$, we obtain $\Psi_{\{1,2\}}$ sequentially from $\Psi_{\{2\}}$ as
+We omit the arguments $(\muv; \Sigma)$ of $\Phi$, $\phi$, and $\Psi_{\calM}$, and let $\phi_i \coloneqq \phi(\mu_i; \Sigma_{ii})$, $\Phi_{j \mid i} \coloneqq \Phi(\mu_{j \mid i}; \Sigma_{j \mid i})$, and $\phi_{j \mid i} \coloneqq \phi(\mu_{j \mid i}; \Sigma_{j \mid i})$.
+Setting $\calM = \{2\}$ and $j = 2$, we obtain $\Psi_{\{1,2\}}$ sequentially from $\Psi_{\{2\}}$ as
 \begin{equation}
   \Psi_{\{2\}} = \mu_2 \Phi + \Sigma_{12} \, \phi_1 \Phi_{2 \mid 1} + \Sigma_{22} \, \phi_2 \Phi_{1 \mid 2}
   \Longrightarrow
@@ -59,20 +59,20 @@ Since $\Sigma_{11} \mu_{2 \mid 1} = \Sigma_{11} \mu_2 - \Sigma_{12} \mu_1$, $\Si
 Higher-order moments can be computed analogously using the recurrence relation in \Cref{eq:recursion}; see \Cref{alg:orthant-memo} as well.
 
 \begin{algorithm}[b]
-\caption{Memoized Recursive Computation of $\Psi_{\calJ}(\muv; \Sigma)$}
+\caption{Memoized Recursive Computation of $\Psi_{\calM}(\muv; \Sigma)$}
 \label{alg:orthant-memo}
 \begin{algorithmic}[1]
-  \ENSURE Orthant moment $\Psi_{\calJ}(\muv; \Sigma)$ \# $\muv, \Sigma$ indexed by $[J] \setminus \calC$ (initially $\calC = \emptyset$), active index set $\calJ \subseteq [J] \setminus \calC$.
-  \STATE \textbf{if} $(\calJ, \calC) \in \texttt{memo}$ \textbf{then return} $\texttt{memo}[\calJ, \calC]$
-  \STATE \textbf{if} $\calJ = \emptyset$ \textbf{then return} $\texttt{memo}[\calJ, \calC] \gets \Phi(\muv; \Sigma)$ ($1$ if $\calC = [J]$)
-  \STATE Choose any $j \in \calJ$; $\calJ^\prime \gets \calJ \setminus \{j\}$; $v \gets \mu_j \, \Psi_{\calJ^\prime}(\muv; \Sigma)$; remaining indices $\mathcal{R} \gets [J] \setminus \calC$
-  \FOR{$k \in \calJ^\prime$}
-    \STATE $v \gets v + \Sigma_{jk} \, \Psi_{\calJ^\prime \setminus \{k\}}(\muv; \Sigma)$
+  \ENSURE Orthant moment $\Psi_{\calM}(\muv; \Sigma)$ \# $\muv, \Sigma$ indexed by $[K] \setminus \calC$ (initially $\calC = \emptyset$), active index set $\calM \subseteq [K] \setminus \calC$.
+  \STATE \textbf{if} $(\calM, \calC) \in \texttt{memo}$ \textbf{then return} $\texttt{memo}[\calM, \calC]$
+  \STATE \textbf{if} $\calM = \emptyset$ \textbf{then return} $\texttt{memo}[\calM, \calC] \gets \Phi(\muv; \Sigma)$ ($1$ if $\calC = [K]$)
+  \STATE Choose any $m \in \calM$; $\calM^\prime \gets \calM \setminus \{m\}$; $v \gets \mu_m \, \Psi_{\calM^\prime}(\muv; \Sigma)$; remaining indices $\mathcal{R} \gets [K] \setminus \calC$
+  \FOR{$m^\prime \in \calM^\prime$}
+    \STATE $v \gets v + \Sigma_{mm^\prime} \, \Psi_{\calM^\prime \setminus \{m^\prime\}}(\muv; \Sigma)$
   \ENDFOR
-  \FOR{$k \in \mathcal{R} \setminus \calJ^\prime$}
+  \FOR{$k \in \mathcal{R} \setminus \calM^\prime$}
     \STATE \textbf{if} $\calC \cup \{k\} \notin \texttt{params}$ \textbf{then} $\texttt{params}[\calC \cup \{k\}] \gets (\muv_{-k \mid k}, \Sigma_{-k \mid k})$ \# Indexed by $\mathcal{R} \setminus \{k\}$; see \Cref{eq:dcdf} as well
-    \STATE $v \gets v + \Sigma_{jk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calJ^\prime}(\muv_{-k \mid k}; \Sigma_{-k \mid k})$ \# Reuse $\muv_{-k \mid k}, \Sigma_{-k \mid k}$ from $\texttt{params}$
+    \STATE $v \gets v + \Sigma_{mk} \, \phi(\mu_k; \Sigma_{kk}) \, \Psi_{\calM^\prime}(\muv_{-k \mid k}; \Sigma_{-k \mid k})$ \# Reuse $\muv_{-k \mid k}, \Sigma_{-k \mid k}$ from $\texttt{params}$
   \ENDFOR
-  \STATE \textbf{return} $\texttt{memo}[\calJ, \calC] \gets v$
+  \STATE \textbf{return} $\texttt{memo}[\calM, \calC] \gets v$
 \end{algorithmic}
 \end{algorithm}
