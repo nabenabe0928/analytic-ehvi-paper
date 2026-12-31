@@ -1,0 +1,35 @@
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+exclude = [
+  ".eggs",
+  ".git",
+  ".hg",
+  ".ruff_cache",
+  ".mypy_cache",
+  ".venv",
+  "venv",
+  "_build",
+  "buck-out",
+  "build",
+  "dist",
+  "docs",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+lines-after-imports = 2
+force-single-line = true
+force-sort-within-sections = true
+order-by-type = false
+
+[tool.ruff.format]
+docstring-code-format = true
