@@ -672,7 +672,7 @@ def main():
     draw_patterns()
     fig_line(2.4, 0.14, 2.4, H - 0.08, c=SPINE_LIGHT, lw=0.80, ls=(0, (3, 3)), z=0)
 
-    plt.savefig("conceptual.pdf", bbox_inches="tight")
+    plt.savefig("assets/conceptual.pdf", bbox_inches="tight")
 
 
 if __name__ == "__main__":
