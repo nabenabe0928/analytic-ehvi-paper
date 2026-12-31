@@ -29,8 +29,8 @@ mpl.rcParams.update(
     {
         "font.family": "Times New Roman",
         "mathtext.fontset": "stix",
-        "text.usetex": False,
-        "text.latex.preamble": r"\usepackage{amsmath}\usepackage{newtxtext,newtxmath}",
+        "text.usetex": True,
+        "text.latex.preamble": r"\usepackage{amsmath}",
         "font.size": 7.5,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
@@ -58,7 +58,7 @@ OBJECTIVES = [
 S = 1.84
 top_y, top_h = 1.56, 1.04
 bot_y, bot_h = 0.27, 0.82
-top_xlim, top_ylim = (-1.11, 0.56), (-1.11, 0.24)
+top_xlim, top_ylim = (-1.11, 0.16), (-1.11, 0.24)
 bot_xlim, bot_ylim = (-0.27, 1.40), (-0.22, 0.97)
 
 
@@ -299,7 +299,7 @@ def draw_box_decomposition(a):
         a.annotate(
             rf"$\boldsymbol{{y}}_{i}$",
             p,
-            xytext=(3.8, 0.8),
+            xytext=(3.8, 2.8),
             ha="left",
             va="bottom",
             fontsize=7.3,
@@ -481,11 +481,11 @@ def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
     if qstar == 1:
         tri = [(-2, -2), (0, -2), (0, 0)]
         edge = [(-2, -2), (0, 0), (0, -2)]
-        sel = (-0.42, -0.88)
+        sel = (-0.42, -0.95)
     else:
         tri = [(-2, -2), (-2, 0), (0, 0)]
         edge = [(-2, 0), (0, 0), (-2, -2)]
-        sel = (-0.69, -0.22)
+        sel = (-0.69, -0.15)
     a.add_patch(Polygon(tri, closed=True, facecolor=fill, edgecolor="none", zorder=2))
     dashed_axes(a)
     a.plot(
@@ -493,29 +493,18 @@ def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
     )
     a.text(
         *sel,
-        rf"$\arg\max_{{q\in[2]}}\, f_{m}^{{(q)}} = {qstar}$",
+        rf"$\mathrm{{argmax}}_{{q\in[2]}} f_{m}^{{(q)}} = {qstar}$",
         ha="center",
         va="center",
         fontsize=7.5,
         color=c,
         zorder=5,
     )
-    a.text(
-        -0.555,
-        0.12,
-        "Zero overlap contribution",
-        ha="center",
-        va="center",
-        fontsize=6.5,
-        color=MUTED,
-        zorder=5,
-        bbox=text_bg(0.12, 0.88),
-    )
     origin_marker(a, c)
     a.annotate(
         rf"$(b_{m}, b_{m})$",
         (0, 0),
-        xytext=(3.8, 3.5),
+        xytext=(-10, 3.5),
         textcoords="offset points",
         ha="left",
         va="bottom",
@@ -571,8 +560,8 @@ def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
     )
 
     for label, formula, y_label in [
-        ("Threshold Condition", threshold, 0.67),
-        ("Maximizer Condition", maximizer, 0.31),
+        ("Threshold", threshold, 0.67),
+        ("Maximizer", maximizer, 0.31),
     ]:
         a.text(
             0.06,
@@ -586,7 +575,7 @@ def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
             zorder=5,
         )
         a.text(
-            0.83,
+            0.58,
             y_label,
             rf"${formula} \geq 0$",
             ha="left",
