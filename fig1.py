@@ -424,6 +424,25 @@ def draw_relu_expansion():
     fig_rect(FX, FY, R - FX, T - FY, ec=BLUE, lw=1.25, z=6)
     ft((L + R) / 2, (B + T) / 2, r"$B_h$", fontsize=9.0, color=TEAL, zorder=7)
 
+    for px, py, i, c in [
+        ((FX + L) / 2, (FY + B) / 2, 1, BLUE),
+        ((FX + L) / 2, (B + T) / 2, 2, ORANGE),
+        ((L + R) / 2, (FY + B) / 2, 3, ORANGE),
+    ]:
+        ft(
+            px,
+            py,
+            rf"$\Psi_{{\boldsymbol{{b}}_{i}}}$",
+            fontsize=7.5,
+            color=c,
+            zorder=7,
+            bbox=text_bg(0.10, 0.92),
+        )
+
+    psi4_x, psi4_y = (L + R) / 2, T + 0.14
+    ft(psi4_x, psi4_y, r"$\Psi_{\boldsymbol{b}_4}$", fontsize=7.5, color=BLUE, zorder=7)
+    fig_arrow((psi4_x, psi4_y - 0.055), (psi4_x, T + 0.012), c=BLUE, lw=0.80, scale=6.0, z=7)
+
     fig_circle(FX, FY, 0.036)
     fig_circle(FX, FY, 0.025, fc=INK, z=8)
     ft(
