@@ -29,9 +29,10 @@ TOP_COMPRESSION = 0.12  # inches; 0 restores the original vertical spacing
 W, H = 6.75, 3.38 - TOP_COMPRESSION
 mpl.rcParams.update(
     {
-        "text.usetex": False,
         "font.family": "Times New Roman",
         "mathtext.fontset": "stix",
+        "text.usetex": False,
+        "text.latex.preamble": r"\usepackage{amsmath}\usepackage{newtxtext,newtxmath}",
         "font.size": 7.5,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
@@ -375,8 +376,8 @@ def draw_relu_expansion():
     # The same signed corners drive both the formula and the diagram.
     corners = [
         (L, B, 1, "+", BLUE),
-        (L, T, 2, "−", ORANGE),
-        (R, B, 3, "−", ORANGE),
+        (L, T, 2, "-", ORANGE),
+        (R, B, 3, "-", ORANGE),
         (R, T, 4, "+", BLUE),
     ]
     fig_rect(
