@@ -52,8 +52,8 @@ DASH = (0, (3, 2.5))
 # Right-hand layout: one entry per objective (x, accent, fill, badge background).
 SELECTED_PATTERN = (1, 2)
 OBJECTIVES = [
-    (2.52, BLUE, BLUE_FILL, BLUE_SOFT),
-    (4.70, ORANGE, ORANGE_FILL, ORANGE_SOFT),
+    (2.77, BLUE, BLUE_FILL, BLUE_SOFT),
+    (5.17, ORANGE, ORANGE_FILL, ORANGE_SOFT),
 ]
 S = 1.84
 top_y, top_h = 1.56, 1.04
@@ -242,7 +242,7 @@ def bezier_branch(x0, y0, x1, y1, color, lw=1.10):
 # ── (a) Box decomposition ───────────────────────────────────────────────────
 def draw_box_decomposition(a):
     panel_title(0.05, H - 0.14, "Box Decomposition", TEAL)
-    configure_axes(a, 0.22, H - 1.34, 1.72, 1.04, (-0.15, 8.20), (-0.15, 6.20), frame=False)
+    configure_axes(a, 0.22, H - 1.34, 1.89, 1.04, (-0.15, 8.20), (-0.15, 6.20), frame=False)
     a.add_patch(
         Rectangle(
             (0, 0), 8, 6, facecolor=HATCH_BG, edgecolor=HATCH_LINE, hatch="////", lw=0, zorder=0
@@ -365,7 +365,7 @@ def draw_box_decomposition(a):
 def draw_relu_expansion():
     panel_title(0.05, 1.80, r"ReLU expansion of $B_h$", TEAL)
     FX, FY = 0.27, 0.25  # anchor f
-    L, R, B, T = 0.99, 1.90, 0.74, 1.24  # selected box bounds
+    L, R, B, T = 1.1, 2.1, 0.84, 1.24  # selected box bounds
     pill_y, pill_h = 1.57, 0.195
 
     corners = [
@@ -651,7 +651,7 @@ def main():
     for m, objective in enumerate(OBJECTIVES, start=1):
         draw_objective(axes[0, m], axes[1, m], m, SELECTED_PATTERN[m - 1], *objective)
     draw_patterns()
-    fig_line(2.18, 0.14, 2.18, H - 0.08, c=SPINE_LIGHT, lw=0.80, ls=(0, (3, 3)), z=0)
+    fig_line(2.4, 0.14, 2.4, H - 0.08, c=SPINE_LIGHT, lw=0.80, ls=(0, (3, 3)), z=0)
 
     plt.savefig("conceptual.pdf", bbox_inches="tight")
 
