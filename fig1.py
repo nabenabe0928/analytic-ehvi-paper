@@ -469,8 +469,8 @@ def draw_relu_expansion():
 
 
 # ── (c)-(d) Shared objective panels ─────────────────────────────────────────
-def z_sym(m, q):
-    return rf"(\boldsymbol{{z}}_{{\boldsymbol{{b}}}}^{{(\boldsymbol{{q}}^\star)}})_{{{m},{q}}}"
+def z_sym(m):
+    return rf"(\boldsymbol{{z}}_{{\boldsymbol{{b}}}}^{{(\boldsymbol{{q}}^\star)}})_{{{m}}}"
 
 
 def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
@@ -493,7 +493,7 @@ def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
     )
     a.text(
         *sel,
-        rf"$\arg\max_{{q\in\{{1,2\}}}}\, f_{m}^{{(q)}} = {qstar}$",
+        rf"$\arg\max_{{q\in[2]}}\, f_{m}^{{(q)}} = {qstar}$",
         ha="center",
         va="center",
         fontsize=7.5,
@@ -602,7 +602,7 @@ def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
     fig_arrow((cx, top_y - 0.020), (cx, bot_y + bot_h + 0.045), c=c, lw=1.15, scale=8.5)
     fig_rect(x, py - ph / 2, S, ph, fc=WHITE, ec=c, lw=0.75, rounding=0.05, z=3)
     form = (
-        rf"$\left({z_sym(m, qstar)},\,{z_sym(m, 3 - qstar)}\right)"
+        rf"${z_sym(m)}"
         rf" = \left({threshold},\,{maximizer}\right)$"
     )
     ft(cx, py, form, fontsize=6.9, color=INK, zorder=4)
@@ -613,20 +613,12 @@ def draw_patterns():
     left, right = OBJECTIVES[0][0], OBJECTIVES[-1][0] + S
     ft(
         left,
-        H - 0.125,
-        r"Maximizer patterns  $\boldsymbol{q}^\star\in\mathcal{I}^M$",
+        H - 0.2,
+        r"Maximizer patterns  $\boldsymbol{q}^\star\in\mathcal{Q}^M$",
         ha="left",
         fontsize=8.1,
         fontweight="bold",
         color=INK,
-    )
-    ft(
-        left,
-        H - 0.26,
-        r"$|\mathcal{I}|^M$ cases ($Q^M$ if $\mathcal{I}=[Q]$)",
-        ha="left",
-        fontsize=7.0,
-        color=MUTED,
     )
 
     tile_w, tile_h, tile_gap, tile_y = 0.52, 0.22, 0.075, H - 0.31
