@@ -242,7 +242,7 @@ def bezier_branch(x0, y0, x1, y1, color, lw=1.10):
 
 # ── (a) Box decomposition ───────────────────────────────────────────────────
 def draw_box_decomposition():
-    panel_title(0.05, H - 0.14, "Box decomposition", TEAL)
+    panel_title(0.05, H - 0.14, "Box Decomposition", TEAL)
     a = make_axes(0.22, H - 1.34, 1.72, 1.04, (-0.15, 8.20), (-0.15, 6.20), frame=False)
     a.add_patch(
         Rectangle(
@@ -579,12 +579,12 @@ def draw_objective(m, qstar, x, c, fill, soft):
         zorder=6,
     )
 
-    for label, formula, y_label, y_eq in [
-        ("Threshold", threshold, 0.67, 0.66),
-        ("Maximizer", maximizer, 0.31, 0.30),
+    for label, formula, y_label in [
+        ("Threshold Condition", threshold, 0.67),
+        ("Maximizer Condition", maximizer, 0.31),
     ]:
         a.text(
-            0.08,
+            0.06,
             y_label,
             label,
             ha="left",
@@ -595,8 +595,8 @@ def draw_objective(m, qstar, x, c, fill, soft):
             zorder=5,
         )
         a.text(
-            0.68,
-            y_eq,
+            0.83,
+            y_label,
             rf"${formula} \geq 0$",
             ha="left",
             va="center",
