@@ -1,12 +1,11 @@
 r"""ICML Figure 1 — EHVI box decomposition / ReLU expansion and qEHVI map.
 
 Run: python fig1_combined_v2_shaded.py
-Outputs: fig1_combined_v2_shaded.pdf and .png (600 dpi).
+Outputs: conceptual.pdf
 All figure-level positions below are in inches; axes contents use data units.
 """
 
 import matplotlib as mpl
-
 
 mpl.use("Agg")
 from matplotlib.lines import Line2D
@@ -24,7 +23,6 @@ import matplotlib.pyplot as plt
 
 
 # ── Figure settings / palette ──────────────────────────────────────────────
-# Reduce both the left panel gap and the right header-to-objective gap.
 TOP_COMPRESSION = 0.12  # inches; 0 restores the original vertical spacing
 W, H = 6.75, 3.38 - TOP_COMPRESSION
 mpl.rcParams.update(
@@ -39,7 +37,8 @@ mpl.rcParams.update(
         "hatch.linewidth": 0.50,
     }
 )
-fig = plt.figure(figsize=(W, H), dpi=180)
+fig, axes = plt.subplots(2, 3, figsize=(W, H), dpi=180)
+axes[1, 0].remove()  # Bottom-left space is drawn directly on the figure (ReLU expansion)
 
 INK, MUTED, SUBTLE = "#0F172A", "#475569", "#94A3B8"
 SPINE_DARK, SPINE_LIGHT = MUTED, "#CBD5E1"
@@ -51,7 +50,6 @@ ORANGE, ORANGE_FILL, ORANGE_SOFT = "#C2410C", "#FFEDD5", "#FFF7ED"
 DASH = (0, (3, 2.5))
 
 # Right-hand layout: one entry per objective (x, accent, fill, badge background).
-# SELECTED_PATTERN controls the highlighted tile, triangles, badges, and formulas.
 SELECTED_PATTERN = (1, 2)
 OBJECTIVES = [
     (2.52, BLUE, BLUE_FILL, BLUE_SOFT),
@@ -165,8 +163,8 @@ def panel_title(
         ft(bx + badge_w / 2, y, badge_text, fontsize=7.3, color=accent, zorder=3)
 
 
-def make_axes(x, y, w, h, xlim, ylim, *, frame=True, hatched=False):
-    a = fig.add_axes([x / W, y / H, w / W, h / H])
+def configure_axes(a, x, y, w, h, xlim, ylim, *, frame=True, hatched=False):
+    a.set_position([x / W, y / H, w / W, h / H])
     a.set(xlim=xlim, ylim=ylim, aspect="auto", xticks=[], yticks=[])
     a.set_facecolor(WHITE)
     if hatched:
@@ -242,9 +240,9 @@ def bezier_branch(x0, y0, x1, y1, color, lw=1.10):
 
 
 # ── (a) Box decomposition ───────────────────────────────────────────────────
-def draw_box_decomposition():
+def draw_box_decomposition(a):
     panel_title(0.05, H - 0.14, "Box Decomposition", TEAL)
-    a = make_axes(0.22, H - 1.34, 1.72, 1.04, (-0.15, 8.20), (-0.15, 6.20), frame=False)
+    configure_axes(a, 0.22, H - 1.34, 1.72, 1.04, (-0.15, 8.20), (-0.15, 6.20), frame=False)
     a.add_patch(
         Rectangle(
             (0, 0), 8, 6, facecolor=HATCH_BG, edgecolor=HATCH_LINE, hatch="////", lw=0, zorder=0
@@ -252,7 +250,6 @@ def draw_box_decomposition():
     )
     a.plot([0, 8, 8], [6, 6, 0], color=SUBTLE, lw=0.75, ls=DASH, zorder=2)
 
-    # Boxes (left, bottom, right, top); selected is a zero-based box index.
     boxes = [
         (0, 0, 4, 3),
         (0, 3, 1, 6),
@@ -288,7 +285,6 @@ def draw_box_decomposition():
                 zorder=5,
             )
 
-    # Pareto points and staircase. If editing points, update the boxes above as well.
     P = [(1, 5.25), (2, 3.75), (4, 3), (5, 2.25), (7, 0.75)]
     stair = [(0, 6)]
     for px, py in P:
@@ -332,7 +328,6 @@ def draw_box_decomposition():
         zorder=5,
         bbox=text_bg(0.14, 0.88),
     )
-
     a.text(
         2.0,
         1.4,
@@ -373,7 +368,6 @@ def draw_relu_expansion():
     L, R, B, T = 0.99, 1.90, 0.74, 1.24  # selected box bounds
     pill_y, pill_h = 1.57, 0.195
 
-    # The same signed corners drive both the formula and the diagram.
     corners = [
         (L, B, 1, "+", BLUE),
         (L, T, 2, "-", ORANGE),
@@ -413,7 +407,6 @@ def draw_relu_expansion():
         )
     )
 
-    # Inclusion-exclusion fill layers and hatches (draw order matters).
     fig_rect(FX, FY, R - FX, T - FY, fc=BLUE_SOFT, z=1)
     for region, hatch in [((FX, B, L - FX, T - B), "||"), ((L, FY, R - L, B - FY), "--")]:
         fig_rect(*region, fc=ORANGE_SOFT)
@@ -431,7 +424,6 @@ def draw_relu_expansion():
     fig_rect(FX, FY, R - FX, T - FY, ec=BLUE, lw=1.25, z=6)
     ft((L + R) / 2, (B + T) / 2, r"$B_h$", fontsize=9.0, color=TEAL, zorder=7)
 
-    # Anchor f and signed vertices.
     fig_circle(FX, FY, 0.036)
     fig_circle(FX, FY, 0.025, fc=INK, z=8)
     ft(
@@ -481,9 +473,9 @@ def z_sym(m, q):
     return rf"(\boldsymbol{{z}}_{{\boldsymbol{{b}}}}^{{(\boldsymbol{{q}}^\star)}})_{{{m},{q}}}"
 
 
-def draw_objective(m, qstar, x, c, fill, soft):
-    # Top: maximizer partition (triangle vertices, outline, argmax label position).
-    a = make_axes(x, top_y, S, top_h, top_xlim, top_ylim, hatched=True)
+def draw_objective(ax_top, ax_bot, m, qstar, x, c, fill, soft):
+    # Top: maximizer partition
+    a = configure_axes(ax_top, x, top_y, S, top_h, top_xlim, top_ylim, hatched=True)
     a.add_patch(Rectangle((-2, -2), 2, 2, facecolor=WHITE, edgecolor="none", zorder=1))
     a.plot([-2, 0], [-2, 0], color=SPINE_LIGHT, lw=0.75, ls=":", zorder=2)
     if qstar == 1:
@@ -556,12 +548,10 @@ def draw_objective(m, qstar, x, c, fill, soft):
         badge_w=0.48,
     )
 
-    # Common formulas for the lower orthant and the transform.
     fmax, fother = rf"f_{m}^{{({qstar})}}", rf"f_{m}^{{({3 - qstar})}}"
     threshold, maximizer = rf"b_{m} - {fmax}", rf"{fmax} - {fother}"
 
-    # Bottom: positive orthant.
-    a = make_axes(x, bot_y, S, bot_h, bot_xlim, bot_ylim)
+    a = configure_axes(ax_bot, x, bot_y, S, bot_h, bot_xlim, bot_ylim)
     a.set_facecolor(HATCH_BG)
     a.add_patch(Rectangle((0, 0), 2, 2, facecolor=fill, edgecolor="none", zorder=2))
     dashed_axes(a)
@@ -608,7 +598,6 @@ def draw_objective(m, qstar, x, c, fill, soft):
     a.set_xlabel(rf"${threshold}$", fontsize=8.4, color=INK, labelpad=2.0)
     a.set_ylabel(rf"${maximizer}$", fontsize=8.4, color=INK, labelpad=2.2)
 
-    # Transform arrow and formula badge between top/bottom.
     cx, py, ph = x + S / 2, 1.355, 0.215
     fig_arrow((cx, top_y - 0.020), (cx, bot_y + bot_h + 0.045), c=c, lw=1.15, scale=8.5)
     fig_rect(x, py - ph / 2, S, ph, fc=WHITE, ec=c, lw=0.75, rounding=0.05, z=3)
@@ -676,10 +665,10 @@ def draw_patterns():
 
 
 def main():
-    draw_box_decomposition()
+    draw_box_decomposition(axes[0, 0])
     draw_relu_expansion()
     for m, objective in enumerate(OBJECTIVES, start=1):
-        draw_objective(m, SELECTED_PATTERN[m - 1], *objective)
+        draw_objective(axes[0, m], axes[1, m], m, SELECTED_PATTERN[m - 1], *objective)
     draw_patterns()
     fig_line(2.18, 0.14, 2.18, H - 0.08, c=SPINE_LIGHT, lw=0.80, ls=(0, (3, 3)), z=0)
 
