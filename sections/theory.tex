@@ -1,6 +1,6 @@
 \section{Closed Forms of the EHVI Family}
 In this section, we present the closed forms of EHVI (\Cref{thm:main}), $q$EHVI (\Cref{thm:qehvi}), and $q$CEHVI (\Cref{cor:qcehvi}).
-Throughout this section, let $\mathcal{B}_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\infty\})$ be the set of the finite vertices of the $h$-th hyperbox, and let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be the sign of $\bv \in \mathcal{B}_h$.
+Throughout this section, let $\calB_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\infty\})$ be the set of the finite vertices of the $h$-th hyperbox, and let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be the sign of $\bv \in \calB_h$.
 
 \subsection{EHVI}
 Existing exact formulations of EHVI exploit objective independence to factorize the integrals across objectives~\citep{emmerich2011hypervolume,yang2019efficient,deng2025expected}.
@@ -10,7 +10,7 @@ Our key observation is that each box-wise HVI contribution can be expressed as a
   \label{thm:main}
   Let $[n] \coloneqq \{1, \dots, n\}$. For every $M \geq 1$,
   \begin{equation}
-    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \Psi_{[M]}(\bv - \muv; \Sigma).
+    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \calB_h} s_h(\bv) \, \Psi_{[M]}(\bv - \muv; \Sigma).
     \label{eq:main}
   \end{equation}
 \end{theorem}
@@ -18,11 +18,11 @@ Our key observation is that each box-wise HVI contribution can be expressed as a
   Each factor in \Cref{eq:hvi} equals $\Delta_{h,m}\coloneqq \relu(\bupm - f_m) - \relu(\blowm - f_m)$.
   Expanding their product yields
   \begin{equation}
-      \prod_{m=1}^M \Delta_{h,m} = \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \prod_{m=1}^M \relu(b_m - f_m).
+      \prod_{m=1}^M \Delta_{h,m} = \sum_{\bv \in \calB_h} s_h(\bv) \prod_{m=1}^M \relu(b_m - f_m).
   \end{equation}
   Summing this over $h$ and taking the expectation, we have
   \begin{equation}
-    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \, \E\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
+    \aEHVI(\xv) = \sum_{h=1}^H \sum_{\bv \in \calB_h} s_h(\bv) \, \E\Biggl[\prod_{m=1}^M \relu(b_m - f_m)\Biggr].
   \end{equation}
   Let $\zv \coloneqq \bv - \fv \sim \N(\bv - \muv, \Sigma)$.
   As $\relu(z_m) = \I[0 \leq z_m] z_m$, each expectation equals $\E[\I[\zerov \preceq \zv] \prod_{m=1}^M z_m] = \Psi_{[M]}(\bv - \muv; \Sigma)$, which completes the proof.
@@ -41,7 +41,7 @@ For independent objectives, \Cref{thm:main} recovers the known exact EHVI~\citep
 \end{corollary}
 \begin{proof}
   As $f_1, \dots, f_M$ are independent, $\Psi_{[M]}(\bv - \muv; \Sigma) = \prod_{m=1}^M \psi_m(b_m)$.
-  Substituting this into \Cref{eq:main} and factorizing the signed sum over $\bv \in \mathcal{B}_h$ complete the proof.
+  Substituting this into \Cref{eq:main} and factorizing the signed sum over $\bv \in \calB_h$ complete the proof.
 \end{proof}
 Note that $\psi_m(b) = \E[\relu(b - f_m)]$ is the expected improvement of the $m$-th objective over the threshold $b$.
 
@@ -55,7 +55,7 @@ Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing in
   Given a non-degenerate Gaussian $\fv^{(1:Q)}$,
   \begin{equation}
     \begin{split}
-      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \mathcal{B}_h} s_h(\bv) \sum_{\emptyset \neq \calQ \subseteq [Q]} \\
+      & \aqEHVI(\xv^{(1:Q)}) = \sum_{h=1}^H \sum_{\bv \in \calB_h} s_h(\bv) \sum_{\emptyset \neq \calQ \subseteq [Q]} \\
       & \quad (-1)^{|\calQ| + 1} \sum_{\qv^\star \in \calQ^M} \Psi_{\calM^\star}\bigl(\vv_{\bv, \calQ}^{(\qv^\star)}; \Sigma_{\calQ}^{(\qv^\star)}\bigr),
     \end{split}
     \label{eq:qehvi}
@@ -191,7 +191,7 @@ In practice, numerical integration techniques for Gaussian CDF~\citep{Genz1992,b
 \begin{proof}
   In \Cref{eq:qehvi}, each term $\Psi_{\calM^\star}\bigl(\vv_{\bv, \calQ}^{(\qv^\star)}; \Sigma_{\calQ}^{(\qv^\star)}\bigr)$ has dimension $K = |\calQ|(M+L) \leq Q(M+L)$ and product size $|\calM^\star| = M$.
   By \Cref{lem:orthant-complexity}, each term is evaluated in $O\bigl(Q^M (M+L)^M \, \tau(Q(M+L))\bigr)$.
-  The outer sums in \Cref{eq:qehvi} run over $H$ hyperboxes, $|\mathcal{B}_h| \leq 2^M$ vertices, $2^Q - 1$ candidate subsets, and $|\calQ|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms.
+  The outer sums in \Cref{eq:qehvi} run over $H$ hyperboxes, $|\calB_h| \leq 2^M$ vertices, $2^Q - 1$ candidate subsets, and $|\calQ|^M \leq Q^M$ choices of $\qv^\star$, giving $O(H \, 2^{M+Q} Q^M)$ terms.
   Multiplying the number of terms by the cost per term yields \Cref{eq:complexity}.
 \end{proof}
 
