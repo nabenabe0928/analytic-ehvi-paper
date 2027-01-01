@@ -204,8 +204,7 @@ The time complexity of CDF evaluations for EHVI in \Cref{eq:complexity} reduces 
 \end{corollary}
 
 \begin{proof}
-  Suppose that evaluating a Gaussian CDF and its derivatives takes $O(\tau(K) + K^2) = O(\tau(K))$ time.
-  Then both $\muv$- and $\Sigma$-gradients can be computed with the same asymptotic time complexity as \Cref{eq:complexity}.
+  The result follows from the cheap gradient principle of reverse-mode automatic differentiation~\citep{griewank2008evaluating}.
 \end{proof}
 
 \input{tables/complexity-comparison.tex}
