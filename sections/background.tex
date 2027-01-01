@@ -46,8 +46,12 @@ For $q$-batch setup, $q$EHVI is calculated using the inclusion-exclusion princip
 Major BO frameworks such as Ax/BoTorch~\citep{balandat2020botorch,olson2025ax} and Optuna~\citep{akiba2019optuna}~\footnote{
   Note that although Optuna is best known for TPE~\citep{watanabe2023tree} and its MO~\citep{ozaki2020multiobjective,ozaki2022multiobjective} and constrained~\citep{watanabe2022c,watanabe2026optuna} variants, GPSampler~\citep{watanabe2026gpsampler} supports EHVI.
 } also adopt these extensions.
-Importantly, practitioners need to implement the EHVI family using Monte-Carlo integration, necessitating soft operators such as softmax, softplus, and sigmoid that introduce inherent bias in exchange for differentiability.
-% Recently, \citet{watanabe2026no} reported 
+Importantly, practitioners need to implement the EHVI family using Monte-Carlo (MC) integration, necessitating soft operators such as softmax, softplus, and sigmoid that introduce inherent bias in exchange for differentiability.
+Recently, \citet{watanabe2026no} presented the sigmoid elimination by Rao-Blackwellization, while still relying on MC integration.
+
+\paragraph{Related Acquisition Functions.}
+\citet{yang2023new} proposed correlated probability of improvement for bi-objective optimization.
+\citet{wang2024probability} constructed $\epsilon$-probability of HVI under independent objectives, which \citet{dorland2026extended} extended to correlated objectives and constraints.
 
 \subsection{Orthant Moment: Moment of Truncated Multivariate Gaussian Distribution}
 We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$ with a positive definite covariance $\Sigma$, respectively.
