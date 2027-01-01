@@ -1,10 +1,11 @@
 \section{Closed Forms of the EHVI Family}
 In this section, we present the closed forms of EHVI (\Cref{thm:main}), $q$EHVI (\Cref{thm:qehvi}), and $q$CEHVI (\Cref{cor:qcehvi}).
 Throughout this section, let $\calB_h \coloneqq \prod_{m=1}^M (\{\blowm, \bupm\} \setminus \{-\infty\})$ be the set of the finite vertices of the $h$-th hyperbox, and let $s_h(\bv) \coloneqq (-1)^{|\{m \mid b_m = \blowm\}|}$ be the sign of $\bv \in \calB_h$.
+\Cref{fig:conceptual} visualizes our key observations.
 
 \subsection{EHVI}
 Existing exact formulations of EHVI exploit objective independence to factorize the integrals across objectives~\citep{emmerich2011hypervolume,yang2019efficient,deng2025expected}.
-Our key observation is that each box-wise HVI contribution can be expressed as a signed sum of mixed orthant moments, bypassing such factorization.
+Our key observation visualized in \Cref{fig:conceptual} (\textbf{Bottom Left}) is that each box-wise HVI contribution can be expressed as mixed orthant moments, bypassing such factorization.
 
 \begin{theorem}
   \label{thm:main}
@@ -49,6 +50,7 @@ Note that $\psi_m(b) = \E[\relu(b - f_m)]$ is the expected improvement of the $m
 We extend \Cref{thm:main} to $q$EHVI, i.e., $\aqEHVI(\xv^{(1:Q)}) \coloneqq \E[\HVI(\fv^{(1:Q)})]$, where $\fv^{(1:Q)} \coloneqq \{\fv^{(1)}, \dots, \fv^{(Q)}\}$ and $\fv^{(q)}$ is the objective fantasy at $\xv^{(q)}$.
 $q$EHVI must handle a non-Gaussian random variable---$\max_{q\in \calQ} \fv^{(q)}$ introduced by the inclusion-exclusion principle, precluding a direct application of \Cref{thm:main}.
 Unlike in the single-objective case~\citep{chevalier2013fast}, the maximizing indices may differ across objectives, so we overcome this difficulty by partitioning the joint objective space over all combinations of maximizing indices $\calQ^M$, reducing the resulting expectations to mixed orthant moments.
+\Cref{fig:conceptual} (\textbf{Right})
 
 \begin{theorem}
   \label{thm:qehvi}
