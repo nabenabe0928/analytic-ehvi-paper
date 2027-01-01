@@ -8,8 +8,10 @@
     \textbf{Bottom Left}: Visualization of the EHVI calculation for the $h$-th hyperbox in \Cref{eq:main}.
     For brevity, $\Psi_{\bv_i} \coloneqq \Psi_{[2]}(\bv_i - \muv; \Sigma)$.
     Then, the EHVI from the $h$-th hyperbox is $\Psi_{\bv_1} - \Psi_{\bv_2} - \Psi_{\bv_3} + \Psi_{\bv_4}$ where the sign comes from $s_h(\bv)$.
-    The key observation is that the expansion of $\prod_{m=1}^M(\relu(\bup_{h,1} - f_1) - \relu(\blow_{h,1} - f_1))$ allows ...
+    The key observation is that the transformation $\prod_{m=1}^M(\relu(\bupm - f_m) - \relu(\blowm - f_m))$ yields the orthant moment expression for each $\bv$, eliminating the independent objective assumption.
     \textbf{Right}: Visualization of the maximizer patterns for \Cref{thm:qehvi}.
+    As the maximizing candidate may differ across objectives, we split the expectation over all maximizing indices $\qv^\star \in \calQ^M$.
+    The figure shows $\qv^\star = (1, 2)$ with $M = Q = 2$ and $\calQ = [2]$, where the threshold and maximizer conditions become the orthant condition on $\zv_{\bv}^{(\qv^\star)}$ in \Cref{eq:z-in-qehvi}.
     % the maximizing indices may differ across objectives, so we overcome this difficulty by partitioning the joint objective space over all combinations of maximizing indices
   }
   \label{fig:conceptual}
