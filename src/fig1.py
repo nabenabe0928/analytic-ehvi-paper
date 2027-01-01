@@ -666,7 +666,7 @@ def draw_patterns():
     header = ft(
         left,
         H - 0.2,
-        r"Maximizer patterns  $\boldsymbol{q}^\star\in\mathcal{Q}^M$",
+        r"Maximizing indices  $\boldsymbol{q}^\star\in\mathcal{Q}^M$",
         ha="left",
         fontsize=8.1,
         fontweight="bold",
