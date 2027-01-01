@@ -1,17 +1,17 @@
 \begin{table}[t]
   \caption{
     Time complexity of $q$CEHVI given the box decomposition, with $K = Q(M+L)$.
-    As a baseline, we list the time complexity of Monte Carlo (MC)-based $q$CEHVI~\citep{daulton2020differentiable} where $S$ is the number of MC samples.
+    As a baseline, we list the time complexity of Monte Carlo (MC)-based $q$CEHVI~\citep{daulton2020differentiable} where $\varepsilon$ is the target relative root mean squared error and $p$ the probability of improvement (\Cref{eq:mc-error}).
   }
   \label{tab:complexity-comparison}
   \begin{center}
     \small
-    \setlength{\tabcolsep}{3pt}
+    \setlength{\tabcolsep}{2pt}
     \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lc}
       \toprule
       Method & Time Complexity \\
       \midrule
-      MC~\citep{daulton2020differentiable} & $O\bigl(S (L Q + M H 2^Q)\bigr)$ \\
+      MC~\citep{daulton2020differentiable} & $\Omega\bigl(\frac{1 - p}{p \varepsilon^{2}} (L Q + M H 2^Q)\bigr)$ \\
       Ours & $O\bigl(H 2^{M+Q} Q^M K^M \tau(K)\bigr)$ \\
       \bottomrule
     \end{tabular*}

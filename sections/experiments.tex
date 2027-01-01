@@ -3,5 +3,20 @@
 \subsection{Experiment Setup}
 
 \subsection{Accuracy-Cost Trade-Offs}
+Unlike our closed form, MC integration trades accuracy for cost through the number of samples $S$.
+Let $X$ be the HVI of one sample with hard feasibility indicators, $\alpha \coloneqq \E[X] = \aqCEHVI(\xv^{(1:Q)})$, and $p \coloneqq \mathbb{P}(X > 0)$ the probability of improvement.
+Since $X = X \, \I[X > 0]$, the Cauchy--Schwarz inequality gives
+\begin{equation}
+  \alpha^2 = \bigl(\E\bigl[X \, \I[X > 0]\bigr]\bigr)^2 \leq \E[X^2] \, p.
+\end{equation}
+Hence, the average $\hat{\alpha}_S$ of $S$ i.i.d. samples has the relative root mean squared error
+\begin{equation}
+  \frac{\sqrt{\E\bigl[(\hat{\alpha}_S - \alpha)^2\bigr]}}{\alpha}
+  = \sqrt{\frac{\E[X^2] - \alpha^2}{S \alpha^2}}
+  \geq \sqrt{\frac{1 - p}{S p}}.
+  \label{eq:mc-error}
+\end{equation}
+Therefore, a relative error of at most $\varepsilon > 0$ requires $S \geq (1 - p) / (p \, \varepsilon^2)$, which diverges as $p \to 0$.
+\Cref{tab:complexity-comparison} reports the resulting time complexity.
 
 \subsection{Gradients under Constraints}
