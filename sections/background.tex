@@ -3,7 +3,7 @@
 
 \subsection{Problem Setup}
 
-Let $f \colon \mathcal{X} \to \R^M$ be the objective function to be minimized defined over a compact search space $\mathcal{X} \subseteq \mathbb{R}^D$, and $g \colon \mathcal{X} \to \R^L$ the outcome constraints that define the feasible region $\Omega \coloneqq \{\xv \in \mathcal{X} | g(\xv) \preceq \zerov\}$~\citep{gardner2014bayesian,gelbart2014bayesian}, where $L = 0$ if there is no constraint.
+Let $f \colon \mathcal{X} \to \R^M$ be the objective function to be minimized defined over a compact search space $\mathcal{X} \subseteq \mathbb{R}^D$, and $g \colon \mathcal{X} \to \R^L$ the outcome constraints that define the feasible region $\{\xv \in \mathcal{X} | g(\xv) \preceq \zerov\}$~\citep{gardner2014bayesian,gelbart2014bayesian}, where $L = 0$ if there is no constraint.
 Here, $\yv \preceq \yv'$ is the element-wise inequality, and $\yv \prec \yv'$ denotes Pareto dominance, i.e., $\yv \preceq \yv'$ and $\yv \neq \yv'$.
 BO iteratively fits a surrogate model to the history $\mathcal{H}_N \coloneqq \{(\xv_n, \yv_n, \bm{c}_n)\}_{n=1}^N$, where $\yv_n = f(\xv_n) + \bm{\epsilon}_y$ and $\bm{c}_n = g(\xv_n) + \bm{\epsilon}_c$ are noisy observations, and maximizes an acquisition function $\alpha(\xv | \mathcal{H}_N)$ to obtain the next candidate.
 For brevity, we omit the conditioning on $\mathcal{H}_N$ in acquisition functions hereafter.
@@ -49,16 +49,11 @@ Major BO frameworks such as Ax/BoTorch~\citep{balandat2020botorch,olson2025ax} a
 Importantly, practitioners need to implement the EHVI family using Monte-Carlo integration, necessitating soft operators such as softmax, softplus, and sigmoid that introduce inherent bias in exchange for differentiability.
 % Recently, \citet{watanabe2026no} reported 
 
-\subsection{Moment of Truncated Multivariate Gaussian Distribution}
+\subsection{Moment of Truncated Multivariate Gaussian Distribution (Orthant Moment)}
 We write $\I[\cdot]$ for the indicator function, and $\phi(\cdot; \Sigma)$ and $\Phi(\cdot; \Sigma)$ for the PDF and CDF of $\N(\zerov, \Sigma)$ with a positive definite covariance $\Sigma$, respectively.
 With a slight abuse of notation, the dimension of $\phi$ and $\Phi$ follows from their input.
 Let $\zv \sim \N(\muv, \Sigma)$ be a $K$-dimensional Gaussian vector.
-\citet{tallis1961moment} derived the moment generating function of a truncated multivariate Gaussian:
-\begin{equation}
-  \E\bigl[\I[\zerov \preceq \zv] \exp(\bm{t}^\top \zv)\bigr] = \exp\Bigl(\bm{t}^\top \muv + \frac{\bm{t}^\top \Sigma \bm{t}}{2}\Bigr) \Phi(\muv + \Sigma \bm{t}; \Sigma).
-  \label{eq:mgf}
-\end{equation}
-Differentiating \Cref{eq:mgf} with respect to $t_m$ for all $m \in \calM \subseteq \{1, \dots, K\}$ at $\bm{t} = \zerov$ yields the \emph{orthant moment} $\Psi_{\calM}(\muv; \Sigma)$
+By differentiating the moment generating function of a truncated multivariate Gaussian~\citep{tallis1961moment}, we obtain the \emph{orthant moment}:
 \begin{equation}
   \begin{split}
     \Psi_{\calM}(\muv; \Sigma) & \coloneqq \E\Biggl[\I[\zerov \preceq \zv] \prod_{m \in \calM} z_m\Biggr] \\
