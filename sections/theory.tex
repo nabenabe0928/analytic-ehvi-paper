@@ -169,7 +169,7 @@ We first bound the cost of evaluating the orthant moment $\Psi_{\calM}(\muv; \Si
 \end{lemma}
 
 \begin{proof}
-  In \Cref{alg:orthant-memo}, each subproblem $(\calM^\prime, \calC)$ evaluates $\Psi_{\calM^\prime}(\muv_{-\calC \mid \calC}; \Sigma_{-\calC \mid \calC})$ with $\calM^\prime \subseteq \calM$, $\calC \subseteq [M] \setminus \calM^\prime$, and $|\calM^\prime| + |\calC| \leq M$.
+  In \Cref{alg:orthant-memo}, each subproblem $(\calM^\prime, \calC)$ evaluates $\Psi_{\calM^\prime}(\muv_{-\calC \mid \calC}; \Sigma_{-\calC \mid \calC})$ with $\calM^\prime \subseteq \calM$, $\calC \subseteq [K] \setminus \calM^\prime$, and $|\calM^\prime| + |\calC| \leq M$.
   Since $\sum_{m=0}^{M} \binom{K}{m} \leq \sum_{m=0}^{M} K^M/m! < e K^M$, there are fewer than $e K^M$ subsets $\calC$, and $\sum_{r=0}^{M} \binom{M}{r} e K^{M-r} = e(K+1)^M \leq e^2 K^M$ reachable states $(\calM^\prime, \calC)$ as $M \leq K$.
   Caching $(\muv_{-\calC \mid \calC}, \Sigma_{-\calC \mid \calC})$ and $\Phi(\muv_{-\calC \mid \calC}; \Sigma_{-\calC \mid \calC})$ per $\calC$ takes $O(K^2 + \tau(K)) = O(\tau(K))$ time each, totaling $O(K^M \tau(K))$.
   Each state $(\calM^\prime, \calC)$ then aggregates $O(K)$ memoized terms in $O(KM) = O(K^2)$ time, yielding $O(K^M \tau(K))$ overall.
