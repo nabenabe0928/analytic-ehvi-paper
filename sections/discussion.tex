@@ -5,36 +5,7 @@ This allows future work to build upon the mature literature on multivariate Gaus
 In addition, the closed form serves as a bias-free ground-truth oracle for benchmarking approximate EHVI methods, especially in rare-event regimes, and its noise-free derivatives (\Cref{prop:grad}) facilitate exact sensitivity analysis with respect to posterior means and correlations.
 Finally, the closed form paves the way for distributional and risk-aware acquisitions via analytical higher-order moments $\mathbb{E}[\mathrm{HVI}^k]$~\citep{kan2017moments,wang2024probability}, as well as $\varepsilon$-global acquisition optimization via branch-and-bound~\citep{schweidtmann2021deterministic,georgiou2025deterministic}.
 
-As surveyed by \citet{sener2018multi,karl2023multi,morales2023survey,zhang2023dependence}, independent GPs remain a strong default for MO and constrained BO.
-Meanwhile, multi-output GP under careful regularization and calibration~\citep{xie2026adapting} can be effective especially when cheap objective information positively transfers to expensive objectives or even modest sample-efficiency improvements are valuable.
-
-For example, invoking the correlated closed form only when candidate rankings are not guaranteed to be preserved
-, while also supporting robustness to covariance estimation errors.
-
-Under such scenarios where , 
-The primary issue of our formulation 
-Although the complexity scales rapidly with $M$, $Q$, $L$, and the Pareto front size; in many-objective or large-batch regimes, combining it with box-decomposition approximations~[6] or greedy batch selection~[7, 8] remains necessary, and approximating orthant moments via numerical integration techniques for Gaussian CDFs~[9, 10] can further reduce the per-term cost in practice.
-Moreover, signed sums in the box decomposition and orthant-moment recurrence can incur catastrophic cancellation in rare-event regimes, and our derivation assumes non-degenerate joint covariances, leaving near-singular posteriors (e.g., nearly collinear objectives or candidates close to observations) as an open numerical issue.
-
-\paragraph{Potential Future Work.}
-
-Second, extending log-space stabilization~[11] to cancellation-free orthant-moment recurrences and near-singular covariances would yield a numerically stable analytic LogEHVI.
-Third, applying Theorem~2 to the joint posterior over observed and candidate points suggests a closed-form extension to noisy Pareto fronts (qNEHVI)~[12], where Bonferroni bounds and certified baseline pruning could control the combinatorial cost.
-
-% =====================================================================
-% References (numbered for temporary mapping to \cite{...})
-% =====================================================================
-% [1]  Zhang et al. (2023). Dependence in constrained Bayesian optimization: When do we need it and how does it help? Optim. Lett.
-% [2]  Xie (2027). Adapting nonstationary multi-output Gaussian processes to Bayesian optimization. ICLR.
-% [6]  Watanabe (2025a). Approximation of box decomposition algorithm for fast hypervolume-based MOO. arXiv:2512.05825.
-% [7]  Wilson et al. (2018). Maximizing acquisition functions for Bayesian optimization. NeurIPS.
-% [8]  Wada & Hino (2019). Bayesian optimization for multi-objective optimization and multi-point search. arXiv:1905.02370.
-% [9]  Genz (1992). Numerical computation of multivariate normal probabilities. JCGS.
-% [10] Botev (2017). The normal law under linear restrictions: simulation and estimation via minimax tilting. JRSS-B.
-% [11] Ament et al. (2023). Unexpected improvements to expected improvement for Bayesian optimization. NeurIPS.
-% [12] Daulton et al. (2021). Parallel Bayesian optimization of multiple noisy objectives with EHVI. NeurIPS.
-
-% [15] Kan & Robotti (2017). On moments of folded and truncated multivariate normal distributions. JCGS.
-% [16] Wang et al. (2024). Probability distribution of hypervolume improvement in bi-objective BO. ICML.
-
-\section{Conclusion}
+\paragraph{Practical Limitations.}
+As reported by \citet{sener2018multi,karl2023multi,morales2023survey,zhang2023dependence,xie2026adapting}, the superiority of BO using multi-output GP is limited to certain scenarios such as when cheap objective information positively transfers to expensive objectives or even modest sample-efficiency improvements are valuable.
+Moreover, signed sums in the box decomposition, the inclusion-exclusion principle, and orthant moment can incur catastrophic cancellation.
+A clever approach for numerically stable computation is ~\citep{ament2023unexpected}.
