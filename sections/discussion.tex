@@ -1,7 +1,7 @@
 \section{Discussion \& Potential Future Work}
 
 \paragraph{Benefits of Closed Forms.} Despite its exponential worst-case complexity, expressing the EHVI family as a finite sum of $\phi$ and $\Phi$ recasts an acquisition-specific integral into standard, well-studied Gaussian primitives.
-This allows future work to build upon the mature literature on multivariate Gaussian computation---for instance, adapting sequential-conditioning and minimax-tilting integration methods~\citep{Genz1992,botev2017normal} to directly approximate orthant moments---rather than designing ad-hoc approximations specific to EHVI.
+This allows future work to directly leverage the mature literature on multivariate Gaussian computation---for instance, adapting sequential-conditioning and minimax-tilting integration methods~\citep{Genz1992,botev2017normal} to directly approximate orthant moments---rather than designing ad-hoc approximations specific to EHVI.
 In addition, the closed form serves as a bias-free ground-truth oracle for benchmarking approximate EHVI methods, especially in rare-event regimes, and its noise-free derivatives (\Cref{prop:grad}) facilitate exact sensitivity analysis with respect to posterior means and correlations.
 Finally, the closed form paves the way for distributional and risk-aware acquisitions via analytical higher-order moments $\mathbb{E}[\mathrm{HVI}^k]$~\citep{kan2017moments,wang2024probability}, as well as $\varepsilon$-global acquisition optimization via branch-and-bound~\citep{schweidtmann2021deterministic,georgiou2025deterministic}.
 

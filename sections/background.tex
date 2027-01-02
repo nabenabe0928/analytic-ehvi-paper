@@ -31,7 +31,7 @@ For a large $M$ (e.g., $M > 4$) where $H$ can be extremely large, EHVI mostly em
 EHVI originates from \citet{emmerich2006single} as an extension of expected improvement to MO.
 \citet{emmerich2008computation} later showed that EHVI is analytically computable when objectives follow independent Gaussian processes (GPs).
 \citet{yang2019multi} then derived the exact gradient of EHVI for two independent objectives.
-Despite the close form of $q$EI by \citet{chevalier2013fast}, no analogous closed form existed for $q$EHVI until \citet{deng2025expected} recently derived one for independent objectives and its gradients for $M=2,3$.
+Despite the close form of $q$EI by \citet{chevalier2013fast,marmin2016efficient}, no analogous closed form existed for $q$EHVI until \citet{deng2025expected} recently derived one for independent objectives and its gradients for $M=2,3$.
 Other lines of work~\citep{zhao2018fast,yang2019efficient} have focused on accelerating exact EHVI computation using box decompositions, yet still rely on the independence assumption.
 \Cref{tab:method-comparison} summarizes the theoretical deltas of our framework.
 
