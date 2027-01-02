@@ -67,8 +67,11 @@ SPINE_DARK, SPINE_LIGHT = MUTED, "#CBD5E1"
 HATCH_BG, HATCH_LINE, WHITE = "#F8FAFC", "#DCE3EC", "#FFFFFF"
 TEAL, TEAL_FILL = "#0F766E", "#CCFBF1"
 NON_DOMINATED_FILL = "#E4F3EF"
-BLUE, BLUE_FILL, BLUE_SOFT = "#1D4ED8", "#DBEAFE", "#EFF6FF"
-ORANGE, ORANGE_FILL, ORANGE_SOFT = "#C2410C", "#FFEDD5", "#FFF7ED"
+BLUE, BLUE_FILL = "#1D4ED8", "#DBEAFE"
+ORANGE, ORANGE_FILL = "#C2410C", "#FFEDD5"
+# Objective colors stay distinct from BLUE/ORANGE, which encode the +/- signs on the left.
+VIOLET, VIOLET_FILL, VIOLET_SOFT, VIOLET_BAR = "#7E22CE", "#F3E8FF", "#FAF5FF", "#C084FC"
+OLIVE, OLIVE_FILL, OLIVE_SOFT, OLIVE_BAR = "#4D7C0F", "#ECFCCB", "#F7FEE7", "#A3E635"
 DASH = (0, (3, 2.5))
 
 SELECTED_PATTERN = (1, 2)
@@ -85,8 +88,8 @@ S = 1.84
 OBJECTIVE_2_X = 5.17
 OBJECTIVE_1_X = OBJECTIVE_2_X - S - OBJECTIVE_GAP
 OBJECTIVES = [
-    (OBJECTIVE_1_X, BLUE, BLUE_FILL, BLUE_SOFT),
-    (OBJECTIVE_2_X, ORANGE, ORANGE_FILL, ORANGE_SOFT),
+    (OBJECTIVE_1_X, VIOLET, VIOLET_FILL, VIOLET_SOFT),
+    (OBJECTIVE_2_X, OLIVE, OLIVE_FILL, OLIVE_SOFT),
 ]
 top_y, top_h = 1.56, 1.04
 bot_y, bot_h = 0.27, 0.82
@@ -695,7 +698,7 @@ def draw_patterns():
         if chosen:
             chosen_cx = tx + tile_w / 2
             bar_w = tile_w / 2 - 0.045
-            for bx, c in [(tx + 0.038, "#60A5FA"), (tx + tile_w / 2 + 0.007, "#FB923C")]:
+            for bx, c in [(tx + 0.038, VIOLET_BAR), (tx + tile_w / 2 + 0.007, OLIVE_BAR)]:
                 fig_rect(bx, tile_y + 0.020, bar_w, 0.022, fc=c, z=4)
         ft(
             tx + tile_w / 2,
