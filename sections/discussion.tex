@@ -1,37 +1,40 @@
 \section{Discussion \& Potential Future Work}
 
-\paragraph{Limitations.}
-While our formulation expresses the EHVI family in closed form, evaluating high-dimensional multivariate Gaussian CDFs still relies on numerical approximations~\citep{Genz1992,botev2017normal}, and the complexity scales rapidly with $M$, $Q$, and the Pareto front size; in many-objective or large-batch regimes, combining our result with box-decomposition approximations~\citep{watanabe2025approximation} or greedy batch selection~\citep{wilson2018maximizing,wada2019bayesian} remains necessary.
-Furthermore, signed sums in the box decomposition and orthant-moment recurrence can suffer from catastrophic cancellation in rare-event regimes, and our derivation assumes non-degenerate joint covariances, requiring numerical safeguards near singularity.
-Finally, although multi-output GPs are beneficial under strong objective dependencies or heterogeneous evaluation costs~[6, 7, 8, 9], modeling correlations incurs overhead and covariance estimation error~[10], so capturing correlation does not always alter acquisition decisions.
+\paragraph{Benefits of Closed Forms.} Despite the exponential time complexity, expressing the EHVI family as a finite sum of $\phi$ and $\Phi$ recasts an acquisition-specific integral into standard, well-studied Gaussian primitives.
+This allows future work to build upon the mature literature on multivariate Gaussian computation---for instance, adapting sequential-conditioning and minimax-tilting integration methods~\citep{Genz1992,botev2017normal} to directly approximate orthant moments---rather than designing ad-hoc approximations specific to EHVI.
+For example, risk-aware acquisitions~\citep{wang2024probability} would be possible using analytical higher-order moments $\mathbb{E}[\mathrm{HVI}^k]$~\citep{kan2017moments}.
+Furthermore,  our deterministic closed form enables $\varepsilon$-global acquisition optimization via branch-and-bound~\citep{schweidtmann2021deterministic,georgiou2025deterministic}.
+
+As surveyed by \citet{sener2018multi,karl2023multi,morales2023survey,zhang2023dependence}, independent GPs remain a strong default for MO and constrained BO.
+Meanwhile, multi-output GP under careful regularization and calibration~\citep{xie2026adapting} can be effective especially when cheap objective information positively transfers to expensive objectives or even modest sample-efficiency improvements are valuable.
+
+For example, invoking the correlated closed form only when candidate rankings are not guaranteed to be preserved
+, while also supporting robustness to covariance estimation errors.
+
+Under such scenarios where , 
+The primary issue of our formulation 
+Although the complexity scales rapidly with $M$, $Q$, $L$, and the Pareto front size; in many-objective or large-batch regimes, combining it with box-decomposition approximations~[6] or greedy batch selection~[7, 8] remains necessary, and approximating orthant moments via numerical integration techniques for Gaussian CDFs~[9, 10] can further reduce the per-term cost in practice.
+Moreover, signed sums in the box decomposition and orthant-moment recurrence can incur catastrophic cancellation in rare-event regimes, and our derivation assumes non-degenerate joint covariances, leaving near-singular posteriors (e.g., nearly collinear objectives or candidates close to observations) as an open numerical issue.
 
 \paragraph{Potential Future Work.}
-Recasting EHVI into algebraic operations over Gaussian PDFs, CDFs, and orthant moments opens several concrete directions.
-First, analytical covariance sensitivity (Proposition~1) enables \emph{certified adaptive correlation-aware EHVI}, which cheaply evaluates independent EHVI and invokes the correlated closed form only when candidate rankings are not guaranteed to be preserved, while also supporting robustness against covariance estimation errors.
-Second, developing cancellation-free, log-space orthant-moment evaluations with tail asymptotics would yield a numerically stable analytic LogEHVI~[11].
-Third, Theorem~2 naturally extends to noisy Pareto fronts (qNEHVI)~[12] via the joint posterior over observed and candidate points, where Bonferroni bounds and certified baseline pruning could control the combinatorial cost.
-Finally, our deterministic closed form enables certified $\varepsilon$-global acquisition optimization via branch-and-bound~[13, 14], as well as analytical higher-order moments $\mathbb{E}[\mathrm{HVI}^k]$~[15] for risk-aware acquisitions and distributional HVI analysis~[16].
 
-Discuss limitations as well
-\citep{zhang2023dependence}
-\citep{sener2018multi}
-\citep{karl2023multi}
-\citep{morales2023survey}
-\citep{xie2026adapting}
-
-\section{Conclusion}
+Second, extending log-space stabilization~[11] to cancellation-free orthant-moment recurrences and near-singular covariances would yield a numerically stable analytic LogEHVI.
+Third, applying Theorem~2 to the joint posterior over observed and candidate points suggests a closed-form extension to noisy Pareto fronts (qNEHVI)~[12], where Bonferroni bounds and certified baseline pruning could control the combinatorial cost.
 
 % =====================================================================
 % References (numbered for temporary mapping to \cite{...})
 % =====================================================================
-% [6]  Sener & Koltun (2018). Multi-task learning as multi-objective optimization. NeurIPS.
-% [7]  Karl et al. (2023). Multi-objective hyperparameter optimization in ML. TELO.
-% [8]  Morales-Hernández et al. (2023). A survey on multi-objective HPO algorithms. AIR.
-% [9]  Xie (2027). Adapting nonstationary multi-output GPs to BO. ICLR.
-% [10] Zhang et al. (2023). Dependence in constrained BO: When do we need it? Optim. Lett.
-% [11] Ament et al. (2023). Unexpected improvements to expected improvement for BO. NeurIPS.
-% [12] Daulton et al. (2021). Parallel BO of multiple noisy objectives with EHVI. NeurIPS.
-% [13] Xie et al. (2025). Global optimization of GP acquisition functions. AISTATS.
-% [14] Georgiou et al. (2025). Deterministic global optimization of the acquisition function in BO. arXiv:2503.03625.
+% [1]  Zhang et al. (2023). Dependence in constrained Bayesian optimization: When do we need it and how does it help? Optim. Lett.
+% [2]  Xie (2027). Adapting nonstationary multi-output Gaussian processes to Bayesian optimization. ICLR.
+% [6]  Watanabe (2025a). Approximation of box decomposition algorithm for fast hypervolume-based MOO. arXiv:2512.05825.
+% [7]  Wilson et al. (2018). Maximizing acquisition functions for Bayesian optimization. NeurIPS.
+% [8]  Wada & Hino (2019). Bayesian optimization for multi-objective optimization and multi-point search. arXiv:1905.02370.
+% [9]  Genz (1992). Numerical computation of multivariate normal probabilities. JCGS.
+% [10] Botev (2017). The normal law under linear restrictions: simulation and estimation via minimax tilting. JRSS-B.
+% [11] Ament et al. (2023). Unexpected improvements to expected improvement for Bayesian optimization. NeurIPS.
+% [12] Daulton et al. (2021). Parallel Bayesian optimization of multiple noisy objectives with EHVI. NeurIPS.
+
 % [15] Kan & Robotti (2017). On moments of folded and truncated multivariate normal distributions. JCGS.
-% [16] Wang et al. (2024). Probability distribution of HVI in bi-objective BO. ICML.
+% [16] Wang et al. (2024). Probability distribution of hypervolume improvement in bi-objective BO. ICML.
+
+\section{Conclusion}
