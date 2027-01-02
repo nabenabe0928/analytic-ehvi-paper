@@ -10,6 +10,7 @@ qCEHVI (minimization, feasible iff `g <= 0`) computed by MC, QMC, and the closed
 | `qcehvi_analytic.py` | Closed-form qCEHVI. |
 | `orthant_moment.py`, `mvn_cdf.py` | Orthant moments and the Gaussian CDF used by the closed form. |
 | `fig1.py` | Conceptual figure. |
+| `exp_accuracy_cost.py` | Accuracy-cost trade-offs of the closed form, MC, and QMC (`uv run python -m src.exp_accuracy_cost`). |
 
 The posterior is `mean` of shape `(*batch, Q, M + L)` (objectives first) and `cov` of shape `(*batch, Q(M + L), Q(M + L))` with flat index `q * (M + L) + j`.
 
