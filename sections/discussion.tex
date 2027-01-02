@@ -6,6 +6,8 @@ In addition, the closed form serves as a bias-free ground-truth oracle for bench
 Finally, the closed form paves the way for distributional and risk-aware acquisitions via analytical higher-order moments $\mathbb{E}[\mathrm{HVI}^k]$~\citep{kan2017moments,wang2024probability}, as well as $\varepsilon$-global acquisition optimization via branch-and-bound~\citep{schweidtmann2021deterministic,georgiou2025deterministic}.
 
 \paragraph{Practical Limitations.}
-As reported by \citet{sener2018multi,karl2023multi,morales2023survey,zhang2023dependence,xie2026adapting}, the superiority of BO using multi-output GP is limited to certain scenarios such as when cheap objective information positively transfers to expensive objectives or even modest sample-efficiency improvements are valuable.
-Moreover, signed sums in the box decomposition, the inclusion-exclusion principle, and orthant moment can incur catastrophic cancellation.
-A clever approach for numerically stable computation is ~\citep{ament2023unexpected}.
+As discussed in prior work~\citep{sener2018multi,karl2023multi,morales2023survey,zhang2023dependence,xie2026adapting}, the advantage of BO with multi-output GPs is often limited to specific regimes, such as when cheap objective information transfers positively to expensive objectives or when even modest gains in sample efficiency are valuable.
+Moreover, signed sums in the box decomposition, the inclusion-exclusion principle, and orthant moments can incur catastrophic cancellation.
+Developing numerically stable evaluation---for example, by extending log-space formulations~\citep{ament2023unexpected} to our closed form---remains important future work.
+
+\section{Conclusion}
