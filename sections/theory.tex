@@ -201,7 +201,8 @@ The time complexity of CDF evaluations for EHVI in \Cref{eq:complexity} reduces 
 
 \begin{corollary}
   \label{cor:grad-complexity}
-  Under the setup of \Cref{lem:orthant-complexity,prop:complexity}, $\nabla_{\muv} \aqCEHVI(\xv^{(1:Q)})$ and $\nabla_{\Sigma} \aqCEHVI(\xv^{(1:Q)})$ are computed via reverse-mode automatic differentiation in the same asymptotic time complexity as \Cref{eq:complexity}.
+  Assume evaluating the gradients of a $K$-dimensional Gaussian CDF with respect to its mean and covariance takes $O(\tau(K))$ time.
+  Then both gradients of $\aqCEHVI(\xv^{(1:Q)})$ are computed with the same asymptotic time complexity as \Cref{eq:complexity}.
 \end{corollary}
 
 \begin{proof}
